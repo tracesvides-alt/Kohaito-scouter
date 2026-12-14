@@ -86,7 +86,7 @@ export function Alerts({ close }) {
   )
 }
 export function Settings({ close }) {
-  const { dividends, stocks, prefs, replace, notify, put, p, open } = useApp()
+  const { dividends, original: stocks, universe, prefs, replace, notify, put, p, open } = useApp()
   const [note, message] = useState(''),
     [busy, running] = useState(false),
     [query, setQuery] = useState(''),
@@ -211,9 +211,18 @@ export function Settings({ close }) {
       }}
       wide
     >
+      <button className="primary full" onClick={() => open('universe')}>
+        <RefreshCw />
+        全銘柄を更新
+      </button>
+      {universe.active && (
+        <p className="hint">
+          現在は全銘柄の集計を表示中です。下の個別データ・CSVをランキングに反映するには、全銘柄の更新画面で「固定例・個別データの表示に戻す」を選んでください。
+        </p>
+      )}
       <div className="hint">
         <b>
-          保有登録用 {directory.size.toLocaleString('ja-JP')}銘柄 ・ 分析 {stocks.length}銘柄（更新・追加{' '}
+          保有登録用 {directory.size.toLocaleString('ja-JP')}銘柄 ・ 個別分析 {stocks.length}銘柄（更新・追加{' '}
           {remote}）
         </b>
         <p>
@@ -239,7 +248,7 @@ export function Settings({ close }) {
           <a href="https://zenithcode.net/docs/dividends" target="_blank" rel="noreferrer">
             ZENITH Code
           </a>
-          またはJ-Quantsのキーで年間予想と終値を更新できます。更新結果は保有画面と業種分散の計算に使います。ランキングや個別分析の元データは下のJ-Quants接続やCSVで更新できます。
+          またはJ-Quantsのキーで年間予想と終値を更新できます。保有画面の個別更新は保有株と業種分散の計算に使います。ランキングと候補の全体を更新する場合は「全銘柄を更新」を使います。
         </p>
         <p>
           分析用の固定例に加え、保有銘柄の年間配当には、決算短信・修正資料で確認した{forecastCount}

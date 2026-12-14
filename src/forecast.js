@@ -90,6 +90,7 @@ export function applyQuote(stock, quote, day) {
   const out = { ...stock }
   if (
     close &&
+    !stock.manualPrice &&
     validPrice(close.price, close.date, day) &&
     (!stock.date || close.date >= stock.date) &&
     !(['listing', 'manual', 'csv'].includes(stock.source) && stock.price > 0)
@@ -98,7 +99,10 @@ export function applyQuote(stock, quote, day) {
     out.priceDate = close.date
   }
   const previous =
-    stock.disclosure?.published ?? (stock.source === 'jquants' ? (stock.dividendDate ?? stock.date) : null)
+    stock.disclosure?.published ??
+    (stock.source === 'jquants' || stock.source?.startsWith('market-')
+      ? (stock.dividendDate ?? stock.date)
+      : null)
   const staleSnapshot =
     stock.source === 'snapshot' &&
     stock.dps != null &&

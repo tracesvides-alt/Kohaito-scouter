@@ -52,8 +52,8 @@ export function enrich(row) {
   const yld = dy == null ? null : dy * 100
   const payout = ratio(row.dps, row.eps) == null ? null : (100 * row.dps) / row.eps
   const pe = ratio(row.price, row.eps),
-    epsYoY = change(row.eps, row.prevEPS),
-    profitYoY = change(row.profit, row.prevProfit)
+    epsYoY = row.reportedEpsGrowth ?? change(row.eps, row.prevEPS),
+    profitYoY = row.reportedProfitGrowth ?? change(row.profit, row.prevProfit)
   const streak = row.streak ?? consecutive(h)
   const noCut =
     mean(streak, consecutive(h, true)) == null ? null : Math.max(streak ?? 0, consecutive(h, true) ?? 0)

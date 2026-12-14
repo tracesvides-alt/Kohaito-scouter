@@ -29,6 +29,7 @@ import {
   yenInt,
 } from './ui.jsx'
 import { periodName, annualEligible } from './dividends.js'
+import { UniverseBar } from './Universe.jsx'
 import { lookup, normalizeCode } from './directory.js'
 export function Holding({ code, close, initialQuery = '' }) {
   const { dividends, all, prefs, update, notify, put } = useApp()
@@ -42,6 +43,7 @@ export function Holding({ code, close, initialQuery = '' }) {
   const estimate = s ? dividends.resolve(s) : null
   const forecast = estimate?.latestForecast ?? estimate?.disclosure
   const listed = s?.source === 'listing'
+  const market = s?.source?.startsWith('market-')
   const hits = useMemo(() => lookup(all, q), [all, q])
   const proposed = normalizeCode(q)
   const isCode = /^[0-9][A-Z0-9]{3,4}$/.test(proposed)
@@ -63,7 +65,14 @@ export function Holding({ code, close, initialQuery = '' }) {
     const c = custom ? normalizeCode(r.code) : selected
     if (!c) return
     const position = { qty: Number(r.qty), cost: r.cost ? Number(r.cost) : null }
-    if (!custom && !listed && old?.entry) {
+    if (market && !custom)
+      position.entry = {
+        name: s.name,
+        sector: s.sector,
+        price: r.price ? Number(r.price) : null,
+        dps: r.dps ? Number(r.dps) : null,
+      }
+    else if (!custom && !listed && old?.entry) {
       position.entry = { ...old.entry, dps: r.dps ? Number(r.dps) : null }
     }
     if (custom || listed) {
@@ -258,7 +267,7 @@ export function Holding({ code, close, initialQuery = '' }) {
               placeholder="未入力でも登録できます"
             />
           </label>
-          {!custom && !listed && old?.entry && (
+          {!custom && !listed && !market && old?.entry && (
             <label>
               予想配当の手入力（円／株・任意）
               <input
@@ -273,7 +282,7 @@ export function Holding({ code, close, initialQuery = '' }) {
               />
             </label>
           )}
-          {(custom || listed) && (
+          {(custom || listed || market) && (
             <div>
               <div className="fields">
                 <label>
@@ -285,7 +294,7 @@ export function Holding({ code, close, initialQuery = '' }) {
                     min="0.0001"
                     max="100000000"
                     step=".0001"
-                    defaultValue={s?.price ?? ''}
+                    defaultValue={(market ? old?.entry?.price : s?.price) ?? ''}
                     placeholder={estimate?.priceDate ? '自動 ' + money(estimate.price) : '現在の株価'}
                   />
                 </label>
@@ -298,8 +307,14 @@ export function Holding({ code, close, initialQuery = '' }) {
                     min="0"
                     max="1000000"
                     step=".0001"
-                    defaultValue={s?.dps ?? ''}
-                    placeholder={forecast?.dps != null ? '自動 ' + money(forecast.dps) : '1株あたり年額'}
+                    defaultValue={(market ? old?.entry?.dps : s?.dps) ?? ''}
+                    placeholder={
+                      forecast?.dps != null
+                        ? '自動 ' + money(forecast.dps)
+                        : market && s.dps != null
+                          ? '自動 ' + money(s.dps)
+                          : '1株あたり年額'
+                    }
                   />
                 </label>
               </div>
@@ -641,6 +656,7 @@ export function Suggest() {
           </button>
         )}
       </div>
+      <UniverseBar />
       {(p.missing > 0 || p.missingPrice > 0) && (
         <p className="hint">
           未入力の株価・配当がある項目は、業種別の銘柄数の比率で分散を評価します。金額の上限判定には全銘柄の株価・配当が必要です。{' '}

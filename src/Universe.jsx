@@ -1,0 +1,230 @@
+import React, { useState, useRef } from 'react'
+import { RefreshCw, Pause, ExternalLink } from 'lucide-react'
+import { useApp, Dialog, fmt } from './ui.jsx'
+import { sources } from './forecast.js'
+import { domestic } from './universe.js'
+
+export function UniverseBar() {
+  const { universe: u, stocks, open } = useApp()
+  const size = stocks.length
+  const count = stocks.filter((s) => s.eligible).length
+  return (
+    <div className="market-status">
+      <div>
+        <b>
+          {u.active
+            ? '全銘柄の集計'
+            : stocks.every((s) => s.source === 'snapshot')
+              ? '初期データ'
+              : '個別データ'}
+          {' ・ '}
+          {fmt(size)}銘柄
+        </b>
+        <small>
+          {u.busy
+            ? u.progress
+            : u.pending
+              ? '全銘柄の更新を再開できます'
+              : u.active
+                ? '対象 ' + fmt(u.active.total) + '銘柄 ・ 候補の基本条件を満たす ' + fmt(count) + '銘柄'
+                : '未保有の国内株もまとめて比較できます'}
+        </small>
+      </div>
+      <button className="secondary" onClick={() => open('universe')}>
+        <RefreshCw />
+        {u.busy ? '進捗を見る' : u.pending ? '更新を再開' : '全銘柄を更新'}
+      </button>
+    </div>
+  )
+}
+export function UniverseDialog({ close }) {
+  const {
+    universe: u,
+    dividends: { sync },
+    stocks,
+  } = useApp()
+  const [choice, setChoice] = useState(u.pending?.provider || sync.auto || u.saved?.provider || 'jquants')
+  const [free, setFree] = useState(u.pending?.free ?? u.saved?.free ?? true)
+  const [useSaved, setUseSaved] = useState(true)
+  const [validation, message] = useState('')
+  const field = useRef()
+  const source = sources[choice]
+  const zen = choice === 'zenith'
+  const saved = sync.auto === choice && useSaved
+  const resume = u.pending?.provider === choice && u.pending?.free === free
+  const blocked = u.busy || !u.started || sync.busy
+  function start(restart) {
+    const key = saved ? '' : field.current?.value.trim() || ''
+    if (!saved && (!/^[\x21-\x7e]{8,512}$/.test(key) || zen !== key.startsWith('zenith_')))
+      return message('取得先とAPIキーを確認してください。')
+    if (field.current) field.current.value = ''
+    message('')
+    u.run({ provider: choice, key, free, resume: resume && !restart })
+  }
+  const stats = u.active && {
+    prices: stocks.length,
+    forecasts: stocks.filter((s) => s.dps != null).length,
+    eps: stocks.filter((s) => s.dps != null && s.eps != null).length,
+    eligible: stocks.filter((s) => s.eligible).length,
+  }
+  return (
+    <Dialog title="全銘柄を更新" close={close}>
+      <div className="stack forecast-form">
+        {stats && (
+          <section className="universe-summary">
+            <b>
+              {sources[u.active.provider].name} ・ 株価基準日 {u.active.asOf}
+            </b>
+            <div>
+              <span>対象の国内株</span>
+              <strong>{fmt(u.active.total)}銘柄</strong>
+            </div>
+            <div>
+              <span>終値あり</span>
+              <strong>{fmt(stats.prices)}銘柄</strong>
+            </div>
+            <div>
+              <span>年間配当予想あり（無配含む）</span>
+              <strong>{fmt(stats.forecasts)}銘柄</strong>
+            </div>
+            <div>
+              <span>配当予想・予想EPSあり</span>
+              <strong>{fmt(stats.eps)}銘柄</strong>
+            </div>
+            <div>
+              <span>候補の基本条件を通過</span>
+              <strong>{fmt(stats.eligible)}銘柄</strong>
+            </div>
+            <small>
+              配当予想がない{fmt(stats.prices - stats.forecasts)}
+              銘柄は候補から除外。予算・業種などの条件は診断時に適用します。
+            </small>
+          </section>
+        )}
+        <div className="forecast-notes">
+          保有・未保有を問わず国内普通株を対象にします。ETFやREITなどは対象外です。完了後、ランキング・買い候補・保有株にまとめて反映します。
+        </div>
+        <div className="fields">
+          <label>
+            取得先
+            <select
+              disabled={u.busy}
+              value={choice}
+              onChange={(e) => {
+                setChoice(e.target.value)
+                setFree(true)
+                message('')
+              }}
+            >
+              <option value="jquants">J-Quants</option>
+              <option value="zenith">ZENITH Code</option>
+            </select>
+          </label>
+          <label>
+            契約プラン
+            <select
+              disabled={u.busy}
+              value={free ? 'free' : 'paid'}
+              onChange={(e) => setFree(e.target.value === 'free')}
+            >
+              <option value="free">Free</option>
+              <option value="paid">{zen ? 'Pro以上' : 'Light以上'}</option>
+            </select>
+          </label>
+        </div>
+        <div className="forecast-notes">
+          {zen ? (
+            <>
+              <b>{fmt(domestic.length)}銘柄 ・ 数千トークンを消費</b>
+              <br />
+              全銘柄の終値と年間配当を取得後、配当予想がプラスの銘柄の業績予想を照合します。
+              {free ? '数時間かかり、月間の無料枠を超える場合があります。' : ''}
+              開示後24時間は反映待ちです。キーは取得先に直接送ります。
+            </>
+          ) : (
+            <>
+              <b>{free ? '約12週間遅れ ・ 初回約26分〜' : '直近の取引日 ・ 初回数分〜'}</b>
+              <br />
+              125日分の決算・配当修正を確認します。期間内の開示がなければ予想は空欄です。過去の配当実績には分割未調整の値を含みます。キーはサーバー経由でJ-Quantsに送ります。
+            </>
+          )}
+          <small>
+            取得先の利用枠を消費します。保有情報は送りません。この画面で入力したキーは保存しません。
+          </small>
+        </div>
+        {!u.busy && (
+          <>
+            {sync.auto === choice && (
+              <label className="check">
+                <input type="checkbox" checked={useSaved} onChange={(e) => setUseSaved(e.target.checked)} />
+                保有株の更新用に保存したキーを使う
+              </label>
+            )}
+            {!saved && (
+              <div>
+                <label>
+                  {source.name} のAPIキー
+                  <input
+                    key={choice}
+                    ref={field}
+                    type="password"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    maxLength={512}
+                    placeholder={zen ? 'zenith_…' : 'J-Quants V2 APIキー'}
+                  />
+                </label>
+                <a className="signup" target="_blank" href={source.signup} rel="noreferrer">
+                  キーを取得 <ExternalLink size={13} />
+                </a>
+              </div>
+            )}
+          </>
+        )}
+        {(validation || u.error) && (
+          <div className="warning" role="alert">
+            {validation || u.error}
+          </div>
+        )}
+        {u.progress && (
+          <div className="sync-state" role="status">
+            {u.progress}
+          </div>
+        )}
+        {u.busy ? (
+          <>
+            <small>画面を閉じてもアプリ内で処理を続けます。中断後は保存した分から再開できます。</small>
+            <button className="secondary full" onClick={u.stop}>
+              <Pause />
+              更新を中断
+            </button>
+          </>
+        ) : (
+          <>
+            {sync.busy && <small>保有株の更新が完了したら開始できます。</small>}
+            {u.pending && (
+              <small>
+                {sources[u.pending.provider].name}（{u.pending.day}開始）の途中データがあります。
+                {resume ? '' : '別条件で開始すると再開用データを置き換えます。'}
+              </small>
+            )}
+            <button className="primary full" disabled={blocked} onClick={() => start(false)}>
+              <RefreshCw />
+              {resume ? '続きから取得' : '全銘柄の取得を開始'}
+            </button>
+            {resume && (
+              <button className="link" disabled={blocked} onClick={() => start(true)}>
+                最初から取得し直す
+              </button>
+            )}
+            {u.saved && (
+              <button className="secondary full" onClick={() => u.activate(!u.active)}>
+                {u.active ? '固定例・個別データの表示に戻す' : '前回の全銘柄データを表示'}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </Dialog>
+  )
+}

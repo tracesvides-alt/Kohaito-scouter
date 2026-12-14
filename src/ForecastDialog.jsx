@@ -36,6 +36,11 @@ export function ForecastDialog({ close }) {
   return (
     <Dialog title="予想配当と株価の更新" close={close}>
       <form className="stack forecast-form" onSubmit={submit}>
+        {!sync.busy && (
+          <button type="button" className="link" onClick={() => open('universe')}>
+            未保有株も含めて全銘柄を更新 →
+          </button>
+        )}
         {total > 0 ? (
           <>
             <label>

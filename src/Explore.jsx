@@ -1,4 +1,5 @@
 import { lookup } from './directory.js'
+import { UniverseBar } from './Universe.jsx'
 import React, { useState, useMemo } from 'react'
 import {
   Search,
@@ -179,6 +180,7 @@ export function Explore({ favorites = false }) {
           <ChevronDown size={15} />
         </button>
       </div>
+      {!favorites && <UniverseBar />}
       {!favorites && <Feature s={featured} />}
       <section className="panel listing">
         <div className="listtop">
@@ -438,6 +440,11 @@ export function Detail({ s, close }) {
       ))}
       {s.policy && <p className="good">{s.policy}</p>}
       <DivChart s={s} />
+      {s.reportedHistory && (
+        <p className="subtle">
+          実績はEDINETの開示時点の1株配当です。株式分割や併合を遡って調整していないため、増配率や連続年数に影響する場合があります。
+        </p>
+      )}
       <div className="gridinfo">
         {[
           ['連続増配', s.streak == null ? '—' : s.streak + '年' + (s.minStreak ? '以上' : '')],
@@ -570,6 +577,8 @@ export function Detail({ s, close }) {
           {
             snapshot: '公開情報の固定例（2027年3月期予想）',
             jquants: 'J-Quants',
+            'market-jq': 'J-Quants 全銘柄・開示直近125日分',
+            'market-zenith': 'ZENITH Code 全銘柄',
             csv: 'CSV',
             manual: '手入力',
           }[s.source]

@@ -36,12 +36,13 @@ export function holdingDividend(stock, entry, reported, today = tokyoDay()) {
   let actual = validActual(reported, today) ? reported : null
   if (stock.code === '7552' && actual?.[0] === '2026-03-31') actual = [actual[0], filing.adjustedActual]
   const custom = entry?.dps ?? (['listing', 'manual'].includes(stock.source) ? stock.dps : null)
-  const newer =
-    disclosure && stock.source === 'jquants' && (stock.dividendDate ?? stock.date) >= disclosure.published
+  const market = stock.source?.startsWith('market-')
+  const fromApi = stock.source === 'jquants' || market
+  const newer = disclosure && fromApi && (stock.dividendDate ?? stock.date) >= disclosure.published
   let dps = stock.dps ?? null
   let source = { jquants: 'J-Quants', csv: 'CSV', snapshot: '固定例', manual: '手入力' }[stock.source]
-  if (stock.source === 'jquants' && (stock.review || stock.forecastEnd?.slice(0, 7) < today.slice(0, 7)))
-    dps = null
+  if (market) source = stock.source === 'market-jq' ? 'J-Quants' : 'ZENITH Code'
+  if (fromApi && (stock.review || stock.forecastEnd?.slice(0, 7) < today.slice(0, 7))) dps = null
   if (disclosure && !newer && stock.source !== 'csv') {
     dps = disclosure.dps
     source = '会社予想'
@@ -50,9 +51,13 @@ export function holdingDividend(stock, entry, reported, today = tokyoDay()) {
     dps = custom
     source = '手入力'
   }
-  const yld = stock.price > 0 && dps != null ? (100 * dps) / stock.price : null
+  const price = market && entry?.price > 0 ? entry.price : stock.price
+  const yld = price > 0 && dps != null ? (100 * dps) / price : null
   return {
     ...stock,
+    price,
+    manualPrice: market && entry?.price > 0,
+    priceDate: market && !entry?.price ? stock.date : undefined,
     dps,
     yld,
     actual,

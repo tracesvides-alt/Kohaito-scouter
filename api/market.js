@@ -10,6 +10,26 @@ export default async function handler(req, res) {
     return fail(403, '同一サイトからのみ利用できます')
   const { key, code, name, sector } = req.body || {}
   const holdings = req.body?.holdings === true
+  const { series, day } = req.body || {}
+  const daily = {
+    prices: ['equities/bars/daily', 'Code Date C AdjFactor'],
+    values: ['equities/valuation', 'Code Date FwdEPS ROE'],
+    reports: [
+      'fins/summary',
+      'Code DiscDate DiscTime DiscNo DocType CurPerType CurFYSt CurFYEn NxtFYEn DivAnn EPS NP FDivAnn NxFDivAnn FEPS NxFEPS FNP NxFNp NxFNP EqAR PayoutRatioAnn',
+    ],
+  }
+  if (
+    series != null &&
+    (typeof series !== 'string' ||
+      !Object.hasOwn(daily, series) ||
+      typeof day !== 'string' ||
+      code != null ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+      !Number.isFinite(Date.parse(day)) ||
+      new Date(day).toISOString().slice(0, 10) !== day)
+  )
+    return fail(400, '取得条件を確認してください')
   if (typeof key !== 'string' || !/^\S{8,512}$/.test(key)) return fail(400, 'APIキーの形式を確認してください')
   if (
     (holdings || code != null) &&
@@ -22,6 +42,7 @@ export default async function handler(req, res) {
     const list = []
     const url = new URL('https://api.jquants.com/v2/' + path)
     if (code) url.searchParams.set('code', code)
+    if (series) url.searchParams.set('date', day)
     for (let n = 0; n < 20; n++) {
       const response = await fetch(url, {
         headers: { 'x-api-key': key },
@@ -39,6 +60,21 @@ export default async function handler(req, res) {
     throw Error('未完了')
   }
   try {
+    if (series) {
+      const [path, columns] = daily[series]
+      const items = await get(path)
+      const fields = columns.split(' ')
+      const rows = items.filter(
+        (r) => /^\d[A-Z0-9]{3}0$/.test(r.Code) && (series === 'reports' ? r.DiscDate : r.Date) === day,
+      )
+      if (items.length && !items.some((r) => (series === 'reports' ? r.DiscDate : r.Date) === day))
+        return fail(422, '日付と銘柄を照合できません')
+      return res.json(
+        rows.map((r) =>
+          Object.fromEntries(fields.filter((f) => r[f] != null && r[f] !== '').map((f) => [f, r[f]])),
+        ),
+      )
+    }
     if (code == null) {
       const stocks = master(await get('equities/master'))
       if (!stocks.length) return fail(422, '銘柄一覧が空です')

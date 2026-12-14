@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { Bell, Search, Wallet, Star, Radar, Settings, Database, Info } from 'lucide-react'
 import snapshot from './snapshot.json'
 import { useDividends } from './useDividends.js'
+import { useUniverse } from './useUniverse.js'
+import { UniverseDialog } from './Universe.jsx'
 import { catalog } from './directory.js'
 import { load, save, storage } from './store.js'
 import { enrich, alerts, portfolio } from './finance.js'
@@ -73,17 +75,41 @@ function App() {
       return () => clearTimeout(id)
     }
   }, [toast])
-  const stocks = useMemo(
+  const universe = useUniverse()
+  const original = useMemo(
     () => [...new Map([...snapshot, ...Object.values(market)].map((s) => [s.code, s])).values()].map(enrich),
     [market],
   )
-  const all = useMemo(() => catalog(stocks, prefs.hold), [stocks, prefs.hold])
+  const stocks = useMemo(
+    () => (universe.active ? universe.active.rows.map(enrich) : original),
+    [original, universe.active],
+  )
+  const all = useMemo(() => {
+    const result = catalog(stocks, prefs.hold)
+    // Keep custom holdings accessible if they do not trade in the selected universe.
+    for (const s of original) if (prefs.hold[s.code] && !result.has(s.code)) result.set(s.code, s)
+    return result
+  }, [stocks, original, prefs.hold])
   const dividends = useDividends(all, prefs.hold, ready)
   const p = portfolio(dividends.positions, prefs.hold)
   const marker = alerts(stocks, prefs.targets)
     .map((s) => s.code + '-' + s.date + '-' + s.price)
     .join(',')
-  const ctx = { dividends, prefs, update, replace: setPrefs, p, stocks, all, go, open, notify, put }
+  const ctx = {
+    universe,
+    original,
+    dividends,
+    prefs,
+    update,
+    replace: setPrefs,
+    p,
+    stocks,
+    all,
+    go,
+    open,
+    notify,
+    put,
+  }
   return (
     <AppContext.Provider value={ctx}>
       <header className="top">
@@ -137,7 +163,11 @@ function App() {
         <footer>
           <button className="link" onClick={() => open('settings')}>
             <Database size={14} />
-            {Object.keys(market).length ? '端末データを含む' : '固定例'}・分析 {stocks.length}銘柄
+            {universe.active
+              ? '全銘柄'
+              : Object.keys(market).length
+                ? '端末データを含む'
+                : '固定例'}・分析 {stocks.length}銘柄
           </button>
           <span>投資判断の参考情報です。最新の開示をご確認ください。</span>
           <button className="link" onClick={() => open('method')}>
@@ -146,7 +176,10 @@ function App() {
           </button>
         </footer>
       </main>
-      {modal?.type === 'detail' && <Detail close={close} s={stocks.find((s) => s.code === modal.code)} />}
+      {modal?.type === 'detail' && all.get(modal.code)?.history && (
+        <Detail close={close} s={all.get(modal.code)} />
+      )}
+      {modal?.type === 'universe' && <UniverseDialog close={close} />}
       {modal?.type === 'holding' && <Holding close={close} code={modal.code} initialQuery={modal.query} />}
       {modal?.type === 'settings' && <DataPanel close={close} />}
       {modal?.type === 'forecasts' && <ForecastDialog close={close} />}

@@ -1696,7 +1696,7 @@ details label {
   .chart.compact .bar b {
     font-size: 10px;
   }
-  .chart.compact .bar:nth-child(-n + 2) {
+  .chart.compact .bar:nth-last-child(n + 5) {
     display: none;
   }
   .chart.compact .bar span {
@@ -2060,5 +2060,62 @@ details label {
   }
   .forecast-form select {
     text-overflow: ellipsis;
+  }
+}
+
+.market-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+.market-status small {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.market-status .secondary {
+  color: var(--primary);
+  border-color: #dedbfc;
+  background: #fafaff;
+  flex-shrink: 0;
+}
+.universe-summary {
+  background: #f4f6ff;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 13px;
+}
+.universe-summary div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 8px;
+}
+.universe-summary strong {
+  color: var(--primary);
+}
+@media (max-width: 530px) {
+  .market-status {
+    gap: 6px;
+    font-size: 12px;
+    padding: 12px;
+  }
+  .market-status .secondary {
+    padding: 7px 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .market-status small {
+    font-size: 11px;
   }
 }
