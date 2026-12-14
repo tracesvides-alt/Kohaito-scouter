@@ -9,10 +9,13 @@ export default async function handler(req, res) {
   if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin')
     return fail(403, '同一サイトからのみ利用できます')
   const { key, code, name, sector } = req.body || {}
+  const holdings = req.body?.holdings === true
   if (typeof key !== 'string' || !/^\S{8,512}$/.test(key)) return fail(400, 'APIキーの形式を確認してください')
   if (
-    code != null &&
-    (!/^[0-9][A-Z0-9]{3}$/.test(code) || typeof name !== 'string' || typeof sector !== 'string')
+    (holdings || code != null) &&
+    (typeof code !== 'string' ||
+      !/^[0-9][A-Z0-9]{3}$/.test(code) ||
+      (!holdings && (typeof name !== 'string' || typeof sector !== 'string')))
   )
     return fail(400, '銘柄コードを確認してください')
   async function get(path) {
@@ -45,6 +48,14 @@ export default async function handler(req, res) {
     if (!bars.length) return fail(422, '株価データがありません')
     const reports = await get('fins/summary')
     if (!reports.length) return fail(422, '決算データがありません')
+    if (holdings) {
+      const matches = (r) => r.Code === code + '0' || r.Code === code
+      const prices = bars.filter(matches)
+      const filings = reports.filter(matches)
+      if (!prices.length || !filings.length) return fail(422, '対応する国内普通株がありません')
+      const { price, date, dps, forecastEnd, dividendDate, review } = prepare({ code }, prices, filings)
+      return res.json({ code, price, date, dps, forecastEnd, dividendDate, review })
+    }
     return res.json(prepare({ code, name: name.slice(0, 80), sector: sector.slice(0, 30) }, bars, reports))
   } catch (e) {
     if (e.status === 429) return fail(429, 'APIの回数制限です。1分後に再試行してください。')

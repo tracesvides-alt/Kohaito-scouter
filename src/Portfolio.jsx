@@ -10,6 +10,7 @@ import {
   Search,
   Radar,
   RotateCcw,
+  RefreshCw,
 } from 'lucide-react'
 import { recommend, objectives, sectors } from './finance.js'
 import {
@@ -39,7 +40,7 @@ export function Holding({ code, close, initialQuery = '' }) {
   const old = prefs.hold[selected]
   const s = all.get(selected)
   const estimate = s ? dividends.resolve(s) : null
-  const forecast = estimate?.disclosure
+  const forecast = estimate?.latestForecast ?? estimate?.disclosure
   const listed = s?.source === 'listing'
   const hits = useMemo(() => lookup(all, q), [all, q])
   const proposed = normalizeCode(q)
@@ -211,8 +212,25 @@ export function Holding({ code, close, initialQuery = '' }) {
                   株価を更新
                 </button>
               ) : !listed ? (
-                <small>{money(s.price)}</small>
+                <small>{money(estimate.price)}</small>
               ) : null}
+            </div>
+          )}
+          {estimate && (estimate.latestForecast || estimate.priceDate) && (
+            <div className="divinfo quote-info">
+              {estimate.latestForecast && (
+                <div>
+                  {estimate.dividendSource}　{estimate.latestForecast.published} 開示
+                  <br />
+                  {periodName(estimate.latestForecast.period)}　
+                  {estimate.dps == null ? '年間予想未定' : '年 ' + money(estimate.dps) + '/株'}
+                </div>
+              )}
+              {estimate.priceDate && (
+                <div>
+                  {estimate.priceDate} 終値　{money(estimate.price)}
+                </div>
+              )}
             </div>
           )}
           <label>
@@ -268,7 +286,7 @@ export function Holding({ code, close, initialQuery = '' }) {
                     max="100000000"
                     step=".0001"
                     defaultValue={s?.price ?? ''}
-                    placeholder="現在の株価"
+                    placeholder={estimate?.priceDate ? '自動 ' + money(estimate.price) : '現在の株価'}
                   />
                 </label>
                 <label>
@@ -287,7 +305,7 @@ export function Holding({ code, close, initialQuery = '' }) {
               </div>
               {listed && (
                 <div className="divinfo">
-                  {forecast && (
+                  {forecast?.url && (
                     <div>
                       <b>
                         {periodName(forecast.period)} 会社予想　
@@ -370,6 +388,7 @@ export function Holding({ code, close, initialQuery = '' }) {
 const colors = ['#6255e8', '#1ab5a5', '#649cf7', '#ecad45', '#dd799e', '#8892b6', '#b980e8', '#398c99']
 export function Portfolio() {
   const { dividends, p, open, go, prefs } = useApp()
+  const { sync } = dividends
   const [metric, toggle] = useState(null)
   const key = metric ?? (p.missingPrice || p.missing ? 'count' : 'value')
   const groups = Object.values(p.groups).sort((a, b) => b[key] - a[key])
@@ -422,8 +441,22 @@ export function Portfolio() {
                   </div>
                 )}
                 {p.missingPrice > 0 && <div>株価がない{p.missingPrice}銘柄は評価額に含めていません。</div>}
-                <button className="link" onClick={() => open('settings')}>
-                  株価・予想配当を取得 <ArrowRight size={15} />
+              </div>
+            )}
+            {sync.codes.length > 0 && (
+              <div className="forecast-strip">
+                <div aria-live="polite">
+                  <b>{sync.auto ? '自動更新オン' : '予想配当・終値'}</b>
+                  <small>
+                    {sync.progress ||
+                      sync.error ||
+                      sync.summary ||
+                      (sync.last ? '最終取得 ' + sync.last : '一括・個別に取得できます')}
+                  </small>
+                </div>
+                <button className="secondary" onClick={() => open('forecasts')}>
+                  <RefreshCw />
+                  {sync.busy ? '進捗を確認' : '予想配当を更新'}
                 </button>
               </div>
             )}
@@ -441,6 +474,7 @@ export function Portfolio() {
                 <div className="num">
                   <b>{fmt(s.qty)}株</b>
                   <small>{s.value == null ? '株価未入力' : yenInt(s.value)}</small>
+                  {s.priceDate && <small>{s.priceDate.slice(5).replace('-', '/')} 終値</small>}
                 </div>
                 <div className="num divnum">
                   {s.income != null ? (
@@ -460,12 +494,12 @@ export function Portfolio() {
                     <>
                       <b>実績 {money(s.actual[1])}/株</b>
                       <small>{periodName(s.actual[0])}</small>
-                      {s.disclosure && <small>年間予想未定</small>}
+                      {(s.disclosure || s.latestForecast) && <small>年間予想未定</small>}
                     </>
                   ) : (
                     <>
                       <b>
-                        {s.disclosure
+                        {s.disclosure || s.latestForecast
                           ? '年間予想未定'
                           : !annualEligible(s)
                             ? '対象外'
@@ -475,6 +509,12 @@ export function Portfolio() {
                       </b>
                       <small>{annualEligible(s) ? '年間配当' : '自動取得'}</small>
                     </>
+                  )}
+                  {s.latestForecast && (
+                    <small className="quote-source" title={s.latestForecast.published + ' 開示'}>
+                      {s.dividendSource === 'ZENITH Code' ? 'ZENITH' : s.dividendSource}{' '}
+                      {periodName(s.latestForecast.period)}
+                    </small>
                   )}
                   {s.disclosure && (
                     <a href={s.disclosure.url} target="_blank" rel="noreferrer">

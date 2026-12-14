@@ -1946,3 +1946,119 @@ details label {
     white-space: normal;
   }
 }
+
+.forecast-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13px;
+}
+.forecast-strip .secondary {
+  color: var(--primary);
+  border-color: #d6d4fc;
+  background: #fafaff;
+  flex-shrink: 0;
+}
+.forecast-strip small,
+.forecast-form small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.quote-info {
+  margin-top: 0;
+}
+.holdingrow .divnum .quote-source {
+  color: var(--primary);
+  font-size: 10px;
+}
+.forecast-form {
+  gap: 15px;
+}
+.forecast-form .signup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.forecast-form .check {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  cursor: pointer;
+}
+.forecast-form .check input {
+  margin: 0 2px 0 0;
+}
+.forecast-notes,
+.auto-box,
+.sync-state {
+  padding: 11px 13px;
+  border-radius: 11px;
+  line-height: 1.65;
+  background: #f5f6fb;
+  font-size: 12px;
+  color: #47536d;
+}
+.forecast-form [aria-live]:empty {
+  display: none;
+}
+.forecast-form .auto-box .link {
+  font-size: 12px;
+  margin-top: 10px;
+}
+.sync-state {
+  color: var(--primary);
+  background: #f4f4ff;
+  font-weight: 600;
+}
+.forecast-results {
+  font-size: 13px;
+}
+.forecast-results div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.forecast-results strong {
+  flex-shrink: 0;
+}
+.forecast-results small {
+  margin: 12px 0;
+}
+@media (max-width: 500px) {
+  .forecast-strip {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .forecast-strip small {
+    font-size: 11px;
+  }
+  .forecast-strip .secondary {
+    padding: 8px 10px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .forecast-form .check {
+    font-size: 13px;
+  }
+  .forecast-form input:not([type='checkbox']),
+  .forecast-form select {
+    font-size: 16px;
+  }
+  .forecast-form select {
+    text-overflow: ellipsis;
+  }
+}

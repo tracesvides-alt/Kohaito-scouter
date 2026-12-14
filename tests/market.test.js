@@ -148,3 +148,31 @@ test('API bridge validates input, only calls J-Quants, and traverses pagination'
   assert.ok(!JSON.stringify(response).includes(key))
   assert.equal(calls, 4)
 })
+
+test('holdings mode skips master and only returns the requested ordinary share close and forecast', async (t) => {
+  const key = 'test-only'
+  const code = record.code
+  const request = { key, holdings: true, code }
+  let calls = 0,
+    ticker = code + '0'
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    calls++
+    assert.equal(url.searchParams.get('code'), code)
+    const data = url.pathname.endsWith('/daily') ? bars : [fy, q]
+    return Response.json({ data: data.map((row) => ({ ...row, Code: ticker })) })
+  })
+  assert.equal((await call({ holdings: true, key })).status, 400)
+  const r = await call(request)
+  assert.deepEqual(r.data, {
+    code,
+    price: 1000,
+    date: '2025-11-14',
+    dps: 30,
+    forecastEnd: '2026-03-31',
+    dividendDate: q.DiscDate,
+    review: false,
+  })
+  assert.equal(calls, 2)
+  ticker = code + '1'
+  assert.equal((await call(request)).status, 422)
+})

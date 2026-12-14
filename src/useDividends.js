@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { annualEligible, holdingDividend, tokyoDay, validActual } from './dividends.js'
+import { applyQuote } from './forecast.js'
+import { useForecastSync } from './useForecastSync.js'
 
 const cacheKey = 'kohaito_annual_v1'
 function readCache() {
@@ -17,6 +19,7 @@ export function useDividends(all, hold, ready) {
   const [request, force] = useState(0)
   const consumed = useRef(0)
   const [day, today] = useState(tokyoDay)
+  const sync = useForecastSync(all, hold, ready, day)
   useEffect(() => {
     const onFocus = () => today(tokyoDay())
     window.addEventListener('focus', onFocus)
@@ -44,7 +47,7 @@ export function useDividends(all, hold, ready) {
     const row = bundle?.rows[s.code],
       refreshed = live[s.code]?.actual
     const latest = validActual(refreshed, day) && (!row || refreshed[0] >= row[0]) ? refreshed : row
-    return holdingDividend(s, hold[s.code]?.entry, latest, day)
+    return applyQuote(holdingDividend(s, hold[s.code]?.entry, latest, day), sync.quotes[s.code], day)
   }
   const positions = Object.keys(hold)
     .map((c) => all.get(c))
@@ -119,6 +122,7 @@ export function useDividends(all, hold, ready) {
     return () => abort.abort()
   }, [ready, bundle, queue, day, request])
   return {
+    sync,
     positions,
     resolve,
     running,

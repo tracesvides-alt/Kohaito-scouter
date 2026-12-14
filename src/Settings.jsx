@@ -86,7 +86,7 @@ export function Alerts({ close }) {
   )
 }
 export function Settings({ close }) {
-  const { dividends, stocks, prefs, replace, notify, put, p } = useApp()
+  const { dividends, stocks, prefs, replace, notify, put, p, open } = useApp()
   const [note, message] = useState(''),
     [busy, running] = useState(false),
     [query, setQuery] = useState(''),
@@ -227,8 +227,20 @@ export function Settings({ close }) {
           ランキングの初期表示は2026年12月14日を基準にした24銘柄の固定例です。自動で最新値にはなりません。保有株・更新データはこの端末のブラウザ内に保存されます。
         </p>
       </div>
+      {(dividends.sync.codes.length > 0 || dividends.sync.auto) && (
+        <button className="secondary full" onClick={() => open('forecasts')}>
+          保有株の予想配当を更新・自動更新の設定
+        </button>
+      )}
       <details>
         <summary>配当データの出典と取得方法</summary>
+        <p>
+          保有画面の「予想配当を更新」から、本人用の
+          <a href="https://zenithcode.net/docs/dividends" target="_blank" rel="noreferrer">
+            ZENITH Code
+          </a>
+          またはJ-Quantsのキーで年間予想と終値を更新できます。更新結果は保有画面と業種分散の計算に使います。ランキングや個別分析の元データは下のJ-Quants接続やCSVで更新できます。
+        </p>
         <p>
           分析用の固定例に加え、保有銘柄の年間配当には、決算短信・修正資料で確認した{forecastCount}
           銘柄の会社予想を収録しています（2026年12月15日時点の固定資料）。
@@ -262,7 +274,7 @@ export function Settings({ close }) {
       <details open>
         <summary>J-Quantsで株価・予想配当を取得</summary>
         <p className="subtle">
-          個人用APIキーは入力中だけ使い、このアプリのサーバーを経由してJ-Quantsへ送信します。保存しません。保有株数・取得単価は送りません。
+          この欄のキーは入力中だけ使い、このアプリのサーバーを経由してJ-Quantsへ送信します。ここで入力したキーは保存しません。保有株数・取得単価は送りません。
           <a href="https://jpx-jquants.com/ja/" target="_blank" rel="noreferrer">
             利用登録 <ExternalLink size={13} />
           </a>

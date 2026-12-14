@@ -8,6 +8,7 @@ import { load, save, storage } from './store.js'
 import { enrich, alerts, portfolio } from './finance.js'
 import { Explore, Detail } from './Explore.jsx'
 import { Holding, Portfolio, Suggest } from './Portfolio.jsx'
+import { ForecastDialog } from './ForecastDialog.jsx'
 import { Settings as DataPanel, Alerts, Method } from './Settings.jsx'
 import { AppContext } from './ui.jsx'
 import './style.css'
@@ -148,6 +149,7 @@ function App() {
       {modal?.type === 'detail' && <Detail close={close} s={stocks.find((s) => s.code === modal.code)} />}
       {modal?.type === 'holding' && <Holding close={close} code={modal.code} initialQuery={modal.query} />}
       {modal?.type === 'settings' && <DataPanel close={close} />}
+      {modal?.type === 'forecasts' && <ForecastDialog close={close} />}
       {modal?.type === 'alerts' && <Alerts close={close} />}
       {modal?.type === 'method' && <Method close={close} />}
       {toast && (
