@@ -1883,3 +1883,66 @@ details label {
   font-weight: 600;
   font-size: 12px;
 }
+
+.divinfo,
+.divsync {
+  font-size: 13px;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+.divinfo {
+  background: #f4f5ff;
+  border-radius: 12px;
+  padding: 12px;
+}
+.divinfo small,
+.divsync small {
+  display: block;
+  line-height: 1.6;
+  font-size: 12px;
+  white-space: normal;
+}
+.divinfo a {
+  font-size: 12px;
+  margin-left: 8px;
+}
+.divsync {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.divsync .split {
+  margin-top: 8px;
+}
+.divnum a {
+  font-size: 11px;
+  font-weight: 500;
+}
+.contribution {
+  margin-top: 15px;
+  font-size: 13px;
+}
+.contribution button {
+  margin-top: 8px;
+}
+.divnum b,
+.divnum small {
+  white-space: nowrap;
+}
+@media (max-width: 500px) {
+  .divsync .link {
+    font-size: 12px;
+  }
+  .divnum b {
+    font-size: 11.5px;
+  }
+  .holdingrow {
+    grid-template-columns: minmax(0, 1fr) auto auto 28px;
+    gap: 9px;
+  }
+  .holdingrow .num {
+    font-size: 12px;
+  }
+  .holdingrow .ident span {
+    white-space: normal;
+  }
+}

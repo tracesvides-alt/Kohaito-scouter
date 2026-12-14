@@ -27,9 +27,10 @@ import {
   tone,
   yenInt,
 } from './ui.jsx'
+import { periodName, annualEligible } from './dividends.js'
 import { lookup, normalizeCode } from './directory.js'
 export function Holding({ code, close, initialQuery = '' }) {
-  const { all, prefs, update, notify, put } = useApp()
+  const { dividends, all, prefs, update, notify, put } = useApp()
   const [custom, manual] = useState(() => !!initialQuery && lookup(all, initialQuery).length === 0),
     [q, query] = useState(initialQuery),
     [limit, setLimit] = useState(30)
@@ -37,6 +38,8 @@ export function Holding({ code, close, initialQuery = '' }) {
     [error, setError] = useState('')
   const old = prefs.hold[selected]
   const s = all.get(selected)
+  const estimate = s ? dividends.resolve(s) : null
+  const forecast = estimate?.disclosure
   const listed = s?.source === 'listing'
   const hits = useMemo(() => lookup(all, q), [all, q])
   const proposed = normalizeCode(q)
@@ -59,6 +62,9 @@ export function Holding({ code, close, initialQuery = '' }) {
     const c = custom ? normalizeCode(r.code) : selected
     if (!c) return
     const position = { qty: Number(r.qty), cost: r.cost ? Number(r.cost) : null }
+    if (!custom && !listed && old?.entry) {
+      position.entry = { ...old.entry, dps: r.dps ? Number(r.dps) : null }
+    }
     if (custom || listed) {
       if (custom && all.has(c) && s?.source !== 'manual') {
         setError('')
@@ -234,6 +240,21 @@ export function Holding({ code, close, initialQuery = '' }) {
               placeholder="未入力でも登録できます"
             />
           </label>
+          {!custom && !listed && old?.entry && (
+            <label>
+              予想配当の手入力（円／株・任意）
+              <input
+                name="dps"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                max="1000000"
+                step=".0001"
+                defaultValue={old.entry.dps ?? ''}
+                placeholder="空欄で取得データを使用"
+              />
+            </label>
+          )}
           {(custom || listed) && (
             <div>
               <div className="fields">
@@ -260,12 +281,50 @@ export function Holding({ code, close, initialQuery = '' }) {
                     max="1000000"
                     step=".0001"
                     defaultValue={s?.dps ?? ''}
-                    placeholder="1株あたり年額"
+                    placeholder={forecast?.dps != null ? '自動 ' + money(forecast.dps) : '1株あたり年額'}
                   />
                 </label>
               </div>
+              {listed && (
+                <div className="divinfo">
+                  {forecast && (
+                    <div>
+                      <b>
+                        {periodName(forecast.period)} 会社予想　
+                        {forecast.dps == null ? '年間未定' : money(forecast.dps) + '/株'}
+                      </b>
+                      <a href={forecast.url} target="_blank" rel="noreferrer">
+                        開示資料 ↗
+                      </a>
+                    </div>
+                  )}
+                  {forecast?.interim != null && (
+                    <div>中間配当は{money(forecast.interim)}/株。期末は未定です。</div>
+                  )}
+                  {estimate.actual && (
+                    <div>
+                      {periodName(estimate.actual[0])} 実績　{money(estimate.actual[1])}/株
+                    </div>
+                  )}
+                  {forecast?.dps != null ? (
+                    <small>配当欄が空なら会社予想を使います。入力すると、その金額を優先します。</small>
+                  ) : estimate.actual ? (
+                    <small>実績は当時の1株あたりの額です。年間予想配当には含みません。</small>
+                  ) : (
+                    <small>
+                      {!dividends.loaded
+                        ? '配当を確認中…'
+                        : annualEligible(s)
+                          ? '収録データに年間配当がありません。登録後に配当実績を確認します。'
+                          : '実績の自動取得対象外です。'}
+                    </small>
+                  )}
+                </div>
+              )}
               <p className="subtle">
-                株価と配当はあとから編集できます。未入力の項目は金額の集計から除きます。
+                {listed &&
+                  annualEligible(s) &&
+                  '会社予想がないときは証券コードだけを送信し、配当実績を取得します。'}
                 {s && (
                   <>
                     {' '}
@@ -310,7 +369,7 @@ export function Holding({ code, close, initialQuery = '' }) {
 }
 const colors = ['#6255e8', '#1ab5a5', '#649cf7', '#ecad45', '#dd799e', '#8892b6', '#b980e8', '#398c99']
 export function Portfolio() {
-  const { p, open, go, prefs } = useApp()
+  const { dividends, p, open, go, prefs } = useApp()
   const [metric, toggle] = useState(null)
   const key = metric ?? (p.missingPrice || p.missing ? 'count' : 'value')
   const groups = Object.values(p.groups).sort((a, b) => b[key] - a[key])
@@ -341,8 +400,9 @@ export function Portfolio() {
             <div className="stats four">
               <Metric title="時価評価額" value={p.count === p.missingPrice ? '—' : yenInt(p.value)} />
               <Metric
-                title="年間予想配当"
+                title={p.missing ? '年間予想配当（判明分）' : '年間予想配当'}
                 value={p.count === p.missing ? '—' : yenInt(p.income)}
+                info={p.missing ? p.count - p.missing + ' / ' + p.count + '銘柄を集計' : undefined}
                 color="accent"
               />
               <Metric title="時価配当利回り" value={pct(p.rate)} />
@@ -354,9 +414,18 @@ export function Portfolio() {
               />
             </div>
             {(p.missing > 0 || p.missingPrice > 0) && (
-              <p className="warning">
-                株価や配当が空欄の銘柄は、入力済みの項目だけ集計します。金額は鉛筆マークから追加できます。
-              </p>
+              <div className="hint contribution">
+                {p.missing > 0 && (
+                  <div>
+                    年間予想配当が不明な{p.missing}
+                    銘柄は合計から除外しています。実績は当時の1株あたりの金額です。
+                  </div>
+                )}
+                {p.missingPrice > 0 && <div>株価がない{p.missingPrice}銘柄は評価額に含めていません。</div>}
+                <button className="link" onClick={() => open('settings')}>
+                  株価・予想配当を取得 <ArrowRight size={15} />
+                </button>
+              </div>
             )}
           </div>
           <div className="panel padded">
@@ -373,9 +442,45 @@ export function Portfolio() {
                   <b>{fmt(s.qty)}株</b>
                   <small>{s.value == null ? '株価未入力' : yenInt(s.value)}</small>
                 </div>
-                <div className="num">
-                  <b>{s.income == null ? '配当未入力' : '年 ' + yenInt(s.income)}</b>
-                  <small>{pct(s.yld)}</small>
+                <div className="num divnum">
+                  {s.income != null ? (
+                    <>
+                      <b>年 {yenInt(s.income)}</b>
+                      <small>
+                        {s.dividendSource === '手入力'
+                          ? '手入力'
+                          : s.dividendSource === 'CSV'
+                            ? 'CSV'
+                            : '予想'}{' '}
+                        {money(s.dps)}/株
+                      </small>
+                      {s.yld != null && <small>{pct(s.yld)}</small>}
+                    </>
+                  ) : s.actual ? (
+                    <>
+                      <b>実績 {money(s.actual[1])}/株</b>
+                      <small>{periodName(s.actual[0])}</small>
+                      {s.disclosure && <small>年間予想未定</small>}
+                    </>
+                  ) : (
+                    <>
+                      <b>
+                        {s.disclosure
+                          ? '年間予想未定'
+                          : !annualEligible(s)
+                            ? '対象外'
+                            : !dividends.loaded || dividends.running
+                              ? '確認中…'
+                              : 'データなし'}
+                      </b>
+                      <small>{annualEligible(s) ? '年間配当' : '自動取得'}</small>
+                    </>
+                  )}
+                  {s.disclosure && (
+                    <a href={s.disclosure.url} target="_blank" rel="noreferrer">
+                      {periodName(s.disclosure.period)} ↗
+                    </a>
+                  )}
                 </div>
                 <button
                   className="icon"
@@ -386,6 +491,22 @@ export function Portfolio() {
                 </button>
               </div>
             ))}
+            {dividends.canCheck && (
+              <div className="divsync">
+                <small role="status">
+                  {dividends.status ||
+                    '年間配当実績はEDINETの開示を参照。株式分割等で現在の1株あたりの額と異なる場合があります。'}
+                </small>
+                <div className="split">
+                  <button className="link" disabled={dividends.running} onClick={dividends.refresh}>
+                    配当実績を更新
+                  </button>
+                  <button className="link" onClick={() => open('settings')}>
+                    出典・データ設定
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
           <div className="panel padded">
             <div className="split alloc-head">

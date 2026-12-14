@@ -82,6 +82,7 @@ export function prepare(record, prices, reports) {
       time: r.DiscTime || '16:00',
       eps: eps ?? (dividendOnly ? same?.eps : null),
       dps: dps ?? (forecastOnly ? same?.dps : null),
+      dividendDate: dps == null && forecastOnly ? same?.dividendDate : r.DiscDate,
       net: net ?? (dividendOnly ? same?.net : null),
     })
   }
@@ -135,6 +136,8 @@ export function prepare(record, prices, reports) {
     year: fi ? +fi.end.slice(0, 4) : null,
     dates,
     price,
+    forecastEnd: curr.year ?? null,
+    dividendDate: curr.dividendDate ?? null,
     dps: curr.dps ?? null,
     history,
     streak,

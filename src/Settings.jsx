@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Upload, Download, ExternalLink, ChevronRight, RefreshCw, Pause } from 'lucide-react'
+import { forecastCount } from './dividends.js'
 import { directory, listingDate, listingSource } from './directory.js'
 import { csvExample, download, parseCSV, restore } from './store.js'
 import { objectives, weights, categories, alerts } from './finance.js'
@@ -85,7 +86,7 @@ export function Alerts({ close }) {
   )
 }
 export function Settings({ close }) {
-  const { stocks, prefs, replace, notify, put, p } = useApp()
+  const { dividends, stocks, prefs, replace, notify, put, p } = useApp()
   const [note, message] = useState(''),
     [busy, running] = useState(false),
     [query, setQuery] = useState(''),
@@ -226,8 +227,40 @@ export function Settings({ close }) {
           ランキングの初期表示は2026年12月14日を基準にした24銘柄の固定例です。自動で最新値にはなりません。保有株・更新データはこの端末のブラウザ内に保存されます。
         </p>
       </div>
+      <details>
+        <summary>配当データの出典と取得方法</summary>
+        <p>
+          分析用の固定例に加え、保有銘柄の年間配当には、決算短信・修正資料で確認した{forecastCount}
+          銘柄の会社予想を収録しています（2026年12月15日時点の固定資料）。
+        </p>
+        <p>
+          年間予想のない国内株は1株配当の実績を表示します。
+          {dividends.asOf && '収録実績の取得日 ' + dividends.asOf + '。'}{' '}
+          銘柄登録後・アプリ起動時に、原則1日1回、証券コードのみをアプリのサーバー経由でjfinanceへ送信します。保有株数や取得単価は送信しません。実績は開示時の金額で、分割・併合などにより現在の株数で換算できない場合があります。
+        </p>
+        <p>
+          出典　
+          <a href="https://disclosure2.edinet-fsa.go.jp/" target="_blank" rel="noreferrer">
+            EDINET閲覧（提出）サイト
+          </a>
+          、
+          <a
+            href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+            target="_blank"
+            rel="noreferrer"
+          >
+            PDL1.0
+          </a>
+          <br />
+          EDINET閲覧（提出）サイトをもとに{' '}
+          <a href="https://jfnc.org/ja/" target="_blank" rel="noreferrer">
+            jfinance
+          </a>{' '}
+          作成。高配当スカウターで抽出・加工。
+        </p>
+      </details>
       <details open>
-        <summary>J-Quantsで更新する</summary>
+        <summary>J-Quantsで株価・予想配当を取得</summary>
         <p className="subtle">
           個人用APIキーは入力中だけ使い、このアプリのサーバーを経由してJ-Quantsへ送信します。保存しません。保有株数・取得単価は送りません。
           <a href="https://jpx-jquants.com/ja/" target="_blank" rel="noreferrer">
@@ -288,7 +321,7 @@ export function Settings({ close }) {
                   保有銘柄のデータだけ取得
                 </button>
                 <p className="subtle">
-                  対象の国内普通株のコード・名称・業種を1銘柄ずつ送信します。取得したデータが手入力の株価・配当より優先されます。
+                  対象の国内普通株のコード・名称・業種を1銘柄ずつ送信します。取得した株価を優先し、保有登録時に手入力した配当は維持します。
                 </p>
               </>
             )}

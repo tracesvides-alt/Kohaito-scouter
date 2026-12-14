@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Bell, Search, Wallet, Star, Radar, Settings, Database, Info } from 'lucide-react'
 import snapshot from './snapshot.json'
+import { useDividends } from './useDividends.js'
 import { catalog } from './directory.js'
 import { load, save, storage } from './store.js'
 import { enrich, alerts, portfolio } from './finance.js'
@@ -76,20 +77,12 @@ function App() {
     [market],
   )
   const all = useMemo(() => catalog(stocks, prefs.hold), [stocks, prefs.hold])
-  const p = useMemo(
-    () =>
-      portfolio(
-        Object.keys(prefs.hold)
-          .map((c) => all.get(c))
-          .filter(Boolean),
-        prefs.hold,
-      ),
-    [all, prefs.hold],
-  )
+  const dividends = useDividends(all, prefs.hold, ready)
+  const p = portfolio(dividends.positions, prefs.hold)
   const marker = alerts(stocks, prefs.targets)
     .map((s) => s.code + '-' + s.date + '-' + s.price)
     .join(',')
-  const ctx = { prefs, update, replace: setPrefs, p, stocks, all, go, open, notify, put }
+  const ctx = { dividends, prefs, update, replace: setPrefs, p, stocks, all, go, open, notify, put }
   return (
     <AppContext.Provider value={ctx}>
       <header className="top">

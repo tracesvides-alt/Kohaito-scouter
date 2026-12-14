@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState } from 'react'
+import { annualEligible, holdingDividend, tokyoDay, validActual } from './dividends.js'
+
+const cacheKey = 'kohaito_annual_v1'
+function readCache() {
+  try {
+    return JSON.parse(localStorage.getItem(cacheKey) || '{}') ?? {}
+  } catch {
+    return {}
+  }
+}
+export function useDividends(all, hold, ready) {
+  const [bundle, setBundle] = useState(null)
+  const [live, setLive] = useState(readCache)
+  const [status, setStatus] = useState('')
+  const [running, start] = useState(false)
+  const [request, force] = useState(0)
+  const consumed = useRef(0)
+  const [day, today] = useState(tokyoDay)
+  useEffect(() => {
+    const onFocus = () => today(tokyoDay())
+    window.addEventListener('focus', onFocus)
+    const timer = setInterval(onFocus, 60000)
+    return () => {
+      window.removeEventListener('focus', onFocus)
+      clearInterval(timer)
+    }
+  }, [])
+  useEffect(() => {
+    let done = false
+    fetch('/annual-dividends.json', { signal: AbortSignal.timeout(10000) })
+      .then((res) => res.json())
+      .then((data) => {
+        if (!done) setBundle(data.rows ? data : { rows: {} })
+      })
+      .catch(() => {
+        if (!done) setBundle({ rows: {} })
+      })
+    return () => {
+      done = true
+    }
+  }, [])
+  function resolve(s) {
+    const row = bundle?.rows[s.code],
+      refreshed = live[s.code]?.actual
+    const latest = validActual(refreshed, day) && (!row || refreshed[0] >= row[0]) ? refreshed : row
+    return holdingDividend(s, hold[s.code]?.entry, latest, day)
+  }
+  const positions = Object.keys(hold)
+    .map((c) => all.get(c))
+    .filter(Boolean)
+    .map(resolve)
+  const queue = positions
+    .filter((s) => s.dps == null && annualEligible(s))
+    .map((s) => s.code)
+    .sort()
+    .join(',')
+  useEffect(() => {
+    if (!ready || !bundle || !queue) {
+      setStatus('')
+      start(false)
+      return
+    }
+    const abort = new AbortController()
+    const manual = request !== consumed.current
+    consumed.current = request
+    const codes = queue.split(',')
+    async function run() {
+      const cache = readCache()
+      let errors = 0,
+        changed = 0,
+        checked = 0
+      start(true)
+      for (const code of codes) {
+        if (abort.signal.aborted) return
+        if (cache[code]?.day === day && !manual) continue
+        if (checked) await new Promise((r) => setTimeout(r, 2100))
+        if (abort.signal.aborted) return
+        checked++
+        setStatus(code + ' の配当実績を確認中…')
+        try {
+          const response = await fetch('/api/dividend?code=' + code, {
+            signal: AbortSignal.any([abort.signal, AbortSignal.timeout(18000)]),
+          })
+          if (response.status === 429) {
+            errors++
+            break
+          }
+          if (!response.ok) throw Error()
+          const { actual, code: resultCode } = await response.json()
+          if (resultCode !== code || (actual != null && !validActual(actual, day))) throw Error()
+          if (abort.signal.aborted) return
+          const before = cache[code]?.actual
+          cache[code] = {
+            actual: actual && (!before || actual[0] >= before[0]) ? actual : (before ?? null),
+            day,
+          }
+          if (actual) changed++
+          setLive({ ...cache })
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(cache))
+          } catch {}
+        } catch {
+          if (abort.signal.aborted) return
+          errors++
+        }
+      }
+      if (abort.signal.aborted) return
+      start(false)
+      setStatus(
+        errors
+          ? '一部の配当実績を更新できませんでした。保存済みの実績があれば表示します。'
+          : manual
+            ? '配当実績を確認しました（取得 ' + changed + '件）。'
+            : '',
+      )
+    }
+    run()
+    return () => abort.abort()
+  }, [ready, bundle, queue, day, request])
+  return {
+    positions,
+    resolve,
+    running,
+    status,
+    canCheck: !!queue,
+    refresh: () => force((n) => n + 1),
+    asOf: bundle?.asOf,
+    loaded: !!bundle,
+  }
+}

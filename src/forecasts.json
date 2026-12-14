@@ -1,0 +1,262 @@
+{
+  "1605": {
+    "period": "2026-12",
+    "dps": 112,
+    "published": "2026-11-12",
+    "url": "https://www2.jpx.co.jp/disc/16050/140120261111573863.pdf"
+  },
+  "2502": {
+    "period": "2026-12",
+    "dps": 57,
+    "published": "2026-11-13",
+    "url": "https://www2.jpx.co.jp/disc/25020/140120261112575238.pdf"
+  },
+  "2503": {
+    "period": "2026-12",
+    "dps": 76,
+    "published": "2026-11-11",
+    "url": "https://www2.jpx.co.jp/disc/25030/140120261109569874.pdf"
+  },
+  "2914": {
+    "period": "2026-12",
+    "dps": 204,
+    "published": "2026-11-19",
+    "url": "https://www.jti.co.jp/investors/library/press_releases/pdf/2026/20261119_02.pdf"
+  },
+  "3105": {
+    "period": "2026-12",
+    "dps": 36,
+    "published": "2026-11-10",
+    "url": "https://www2.jpx.co.jp/disc/31050/140120261110570348.pdf"
+  },
+  "3407": {
+    "period": "2027-03",
+    "dps": 48,
+    "published": "2026-11-05",
+    "url": "https://www2.jpx.co.jp/disc/34070/140120261102563247.pdf"
+  },
+  "3741": {
+    "period": "2027-03",
+    "dps": 62,
+    "published": "2026-11-12",
+    "url": "https://www2.jpx.co.jp/disc/37410/140120261110570591.pdf"
+  },
+  "4503": {
+    "period": "2027-03",
+    "dps": 80,
+    "published": "2026-11-04",
+    "url": "https://www2.jpx.co.jp/disc/45030/140120261102562580.pdf"
+  },
+  "4507": {
+    "period": "2027-03",
+    "dps": 86,
+    "published": "2026-10-29",
+    "url": "https://www2.jpx.co.jp/disc/45070/140120261029559017.pdf"
+  },
+  "5020": {
+    "period": "2027-03",
+    "dps": 38,
+    "published": "2026-11-11",
+    "url": "https://www2.jpx.co.jp/disc/50200/140120261111572717.pdf"
+  },
+  "5108": {
+    "period": "2026-12",
+    "dps": 125,
+    "published": "2026-11-12",
+    "url": "https://www2.jpx.co.jp/disc/51080/140120261110570973.pdf"
+  },
+  "5801": {
+    "period": "2027-03",
+    "dps": 22,
+    "published": "2026-11-09",
+    "url": "https://www2.jpx.co.jp/disc/58010/140120261106567992.pdf"
+  },
+  "6178": {
+    "period": "2027-03",
+    "dps": 60,
+    "published": "2026-11-13",
+    "url": "https://www2.jpx.co.jp/disc/61780/140120261113578111.pdf"
+  },
+  "6503": {
+    "period": "2027-03",
+    "dps": 60,
+    "published": "2026-10-30",
+    "url": "https://www2.jpx.co.jp/disc/65030/140120261029559785.pdf"
+  },
+  "6504": {
+    "period": "2027-03",
+    "dps": 240,
+    "published": "2026-10-29",
+    "url": "https://www2.jpx.co.jp/disc/65040/140120261028558050.pdf"
+  },
+  "6701": {
+    "period": "2027-03",
+    "dps": 40,
+    "published": "2026-10-28",
+    "url": "https://www2.jpx.co.jp/disc/67010/140120261027556514.pdf"
+  },
+  "6758": {
+    "period": "2027-03",
+    "dps": 35,
+    "published": "2026-11-05",
+    "url": "https://www2.jpx.co.jp/disc/67580/140120261104564860.pdf"
+  },
+  "7011": {
+    "period": "2027-03",
+    "dps": 29,
+    "published": "2026-11-06",
+    "url": "https://www2.jpx.co.jp/disc/70110/140120261102562991.pdf"
+  },
+  "7013": {
+    "period": "2027-03",
+    "dps": 25,
+    "published": "2026-11-04",
+    "url": "https://www2.jpx.co.jp/disc/70130/140120261104563539.pdf"
+  },
+  "7182": {
+    "period": "2027-03",
+    "dps": 99,
+    "published": "2026-11-13",
+    "url": "https://www2.jpx.co.jp/disc/71820/140120261112576332.pdf"
+  },
+  "7267": {
+    "period": "2027-03",
+    "dps": 70,
+    "published": "2026-11-10",
+    "url": "https://www2.jpx.co.jp/disc/72670/140120261109568828.pdf"
+  },
+  "7272": {
+    "period": "2026-12",
+    "dps": 60,
+    "published": "2026-11-06",
+    "url": "https://www2.jpx.co.jp/disc/72720/140120261104564184.pdf"
+  },
+  "7552": {
+    "period": "2027-03",
+    "dps": null,
+    "published": "2026-11-12",
+    "url": "https://www2.jpx.co.jp/disc/75520/140120261112574906.pdf",
+    "adjustedActual": 92.5,
+    "interim": 15
+  },
+  "7867": {
+    "period": "2027-03",
+    "dps": 80,
+    "published": "2026-11-10",
+    "url": "https://www2.jpx.co.jp/disc/78670/140120261109568783.pdf"
+  },
+  "7974": {
+    "period": "2027-03",
+    "dps": 162,
+    "published": "2026-11-05",
+    "url": "https://www2.jpx.co.jp/disc/79740/140120261027557139.pdf"
+  },
+  "8002": {
+    "period": "2027-03",
+    "dps": 125,
+    "published": "2026-11-04",
+    "url": "https://www2.jpx.co.jp/disc/80020/140120261104563473.pdf"
+  },
+  "8053": {
+    "period": "2027-03",
+    "dps": 44,
+    "published": "2026-11-02",
+    "url": "https://www2.jpx.co.jp/disc/80530/140120261030561906.pdf"
+  },
+  "8136": {
+    "period": "2027-03",
+    "dps": 16,
+    "published": "2026-11-06",
+    "url": "https://www2.jpx.co.jp/disc/81360/140120261106567050.pdf"
+  },
+  "8267": {
+    "period": "2027-02",
+    "dps": 15,
+    "published": "2026-10-13",
+    "url": "https://www2.jpx.co.jp/disc/82670/140120261008548098.pdf"
+  },
+  "8309": {
+    "period": "2027-03",
+    "dps": 51,
+    "published": "2026-11-12",
+    "url": "https://www2.jpx.co.jp/disc/83090/140120261110572294.pdf"
+  },
+  "8411": {
+    "period": "2027-03",
+    "dps": 200,
+    "published": "2026-11-13",
+    "url": "https://www2.jpx.co.jp/disc/84110/140120261112576848.pdf"
+  },
+  "8473": {
+    "period": "2027-03",
+    "dps": 110,
+    "published": "2026-11-02",
+    "url": "https://www2.jpx.co.jp/disc/84730/140120261030561832.pdf"
+  },
+  "8593": {
+    "period": "2027-03",
+    "dps": 51,
+    "published": "2026-11-12",
+    "url": "https://www2.jpx.co.jp/disc/85930/140120261110571808.pdf"
+  },
+  "8630": {
+    "period": "2027-03",
+    "dps": 200,
+    "published": "2026-11-19",
+    "url": "https://www2.jpx.co.jp/disc/86300/140120261118582741.pdf"
+  },
+  "8750": {
+    "period": "2027-03",
+    "dps": 72,
+    "published": "2026-11-13",
+    "url": "https://www2.jpx.co.jp/disc/87500/140120261110572349.pdf"
+  },
+  "9021": {
+    "period": "2027-03",
+    "dps": 97.5,
+    "published": "2026-11-05",
+    "url": "https://www2.jpx.co.jp/disc/90210/140120261105565861.pdf"
+  },
+  "9022": {
+    "period": "2027-03",
+    "dps": 34,
+    "published": "2026-10-28",
+    "url": "https://www2.jpx.co.jp/disc/90220/140120261026556408.pdf"
+  },
+  "9101": {
+    "period": "2027-03",
+    "dps": 330,
+    "published": "2026-11-05",
+    "url": "https://www2.jpx.co.jp/disc/91010/140120261104563983.pdf"
+  },
+  "9107": {
+    "period": "2027-03",
+    "dps": 120,
+    "published": "2026-11-04",
+    "url": "https://www2.jpx.co.jp/disc/91070/140120261030561594.pdf"
+  },
+  "9436": {
+    "period": "2027-03",
+    "dps": 70,
+    "published": "2026-10-29",
+    "url": "https://www2.jpx.co.jp/disc/94360/140120261028558200.pdf"
+  },
+  "9470": {
+    "period": "2027-09",
+    "dps": 33,
+    "published": "2026-11-13",
+    "url": "https://www2.jpx.co.jp/disc/94700/140120261113578699.pdf"
+  },
+  "9984": {
+    "period": "2027-03",
+    "dps": 11,
+    "published": "2026-11-10",
+    "url": "https://www2.jpx.co.jp/disc/99840/140120261109569352.pdf"
+  },
+  "285A": {
+    "period": "2027-03",
+    "dps": null,
+    "published": "2026-10-30",
+    "url": "https://www2.jpx.co.jp/disc/285A0/140120261030561535.pdf"
+  }
+}
