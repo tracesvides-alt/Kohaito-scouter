@@ -1,3 +1,4 @@
+import { directory } from './directory.js'
 import Papa from 'papaparse'
 import { sectors } from './finance.js'
 const namespace = 'kohaito_v1'
@@ -178,9 +179,20 @@ export function restore(text, codes) {
     throw Error('バックアップ形式を確認してください。')
   const s = obj.settings
   for (const [c, p] of Object.entries(s.hold)) {
-    if (!codes.has(c)) throw Error('先に ' + c + ' の銘柄データを追加してください。')
+    if (p?.entry != null) {
+      const { name, sector, price, dps } = p.entry
+      if (
+        typeof name !== 'string' ||
+        !name.trim() ||
+        name.length > 250 ||
+        (!sectors.includes(sector) && directory.get(c)?.sector !== sector) ||
+        !(price == null || (Number.isFinite(price) && price > 0)) ||
+        !(dps == null || (Number.isFinite(dps) && dps >= 0))
+      )
+        throw Error('登録した銘柄の名前・業種・金額を確認してください。')
+    } else if (!codes.has(c)) throw Error('先に ' + c + ' の銘柄データを追加してください。')
     if (
-      !pattern.test(c) ||
+      (!pattern.test(c) && !/^[0-9][A-Z0-9]{4}$/.test(c)) ||
       !Number.isInteger(p.qty) ||
       p.qty < 1 ||
       p.qty > 1e8 ||

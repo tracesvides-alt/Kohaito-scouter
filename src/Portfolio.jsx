@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import {
   Plus,
   Pencil,
@@ -18,7 +18,6 @@ import {
   Dialog,
   Empty,
   Identity,
-  match,
   Favorite,
   DonutScore,
   money,
@@ -28,47 +27,73 @@ import {
   tone,
   yenInt,
 } from './ui.jsx'
-export function Holding({ code, close }) {
-  const { stocks, prefs, update, notify, put } = useApp()
-  const [custom, manual] = useState(false),
-    [q, query] = useState(''),
-    [selected, select] = useState(code),
+import { lookup, normalizeCode } from './directory.js'
+export function Holding({ code, close, initialQuery = '' }) {
+  const { all, prefs, update, notify, put } = useApp()
+  const [custom, manual] = useState(() => !!initialQuery && lookup(all, initialQuery).length === 0),
+    [q, query] = useState(initialQuery),
+    [limit, setLimit] = useState(30)
+  const [selected, select] = useState(code),
     [error, setError] = useState('')
   const old = prefs.hold[selected]
-  const s = stocks.find((x) => x.code === selected)
-  function save(p) {
+  const s = all.get(selected)
+  const listed = s?.source === 'listing'
+  const hits = useMemo(() => lookup(all, q), [all, q])
+  const proposed = normalizeCode(q)
+  const isCode = /^[0-9][A-Z0-9]{3,4}$/.test(proposed)
+  function save(c, position) {
     const hold = { ...prefs.hold }
-    if (!p) delete hold[selected]
-    else hold[p.code] = { qty: p.qty, cost: p.cost }
+    if (!position) delete hold[c]
+    else hold[c] = position
     update({ hold })
     close()
-    notify(p ? '保有株を保存しました' : '保有株から削除しました')
+    notify(
+      position
+        ? (all.get(c)?.name || position.entry?.name || c) + 'を保存しました'
+        : '保有株から削除しました',
+    )
   }
   async function submit(e) {
     e.preventDefault()
     const r = Object.fromEntries(new FormData(e.target))
-    const c = custom ? r.code.toUpperCase() : selected
+    const c = custom ? normalizeCode(r.code) : selected
     if (!c) return
-    if (custom) {
-      if (stocks.some((x) => x.code === c) && s?.source !== 'manual')
-        return setError('登録済みです。銘柄名・コードで検索してください。')
-      const data = {
-        name: r.name.trim(),
-        sector: r.sector,
-        code: c,
-        dps: r.dps === '' ? null : Number(r.dps),
-        price: Number(r.price),
-        date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }),
-        source: 'manual',
+    const position = { qty: Number(r.qty), cost: r.cost ? Number(r.cost) : null }
+    if (custom || listed) {
+      if (custom && all.has(c) && s?.source !== 'manual') {
+        setError('')
+        select(c)
+        manual(false)
+        return
       }
-      if (!data.name) return setError('銘柄名を入力してください')
-      try {
-        await put([data])
-      } catch (err) {
-        return setError(err.message)
+      const entry = {
+        name: custom ? r.name.trim() : s.name,
+        sector: custom ? r.sector : s.sector,
+        price: r.price ? Number(r.price) : null,
+        dps: r.dps ? Number(r.dps) : null,
       }
+      if (!entry.name) return setError('銘柄名を入力してください')
+      if (s?.source === 'manual') {
+        try {
+          await put([
+            {
+              ...entry,
+              code: c,
+              date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }),
+              source: 'manual',
+            },
+          ])
+        } catch (err) {
+          return setError(err.message)
+        }
+      } else position.entry = entry
     }
-    save({ code: c, qty: Number(r.qty), cost: r.cost ? Number(r.cost) : null })
+    save(c, position)
+  }
+  const back = () => {
+    setError('')
+    manual(false)
+    select(null)
   }
   return (
     <Dialog title={old ? '保有情報の編集' : '保有銘柄を追加'} close={close}>
@@ -79,35 +104,57 @@ export function Holding({ code, close }) {
             <input
               autoFocus
               type="search"
-              placeholder="銘柄名・コードで検索"
+              aria-label="保有銘柄を検索"
+              placeholder="例　2914、JT、イオン"
               value={q}
-              onChange={(e) => query(e.target.value)}
+              onChange={(e) => {
+                query(e.target.value)
+                setLimit(30)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing && hits[0]) {
+                  e.preventDefault()
+                  select(hits[0].code)
+                }
+              }}
             />
           </label>
-          <div className="options">
-            {stocks
-              .filter((s) => match(s, q))
-              .slice(0, 30)
-              .map((x) => (
-                <button key={x.code} className="split" onClick={() => select(x.code)}>
+          <p className="subtle" role="status">
+            {q.trim()
+              ? hits.length.toLocaleString('ja-JP') + '件の検索結果'
+              : all.size.toLocaleString('ja-JP') + '銘柄から検索できます。'}{' '}
+            株数だけで登録できます。
+          </p>
+          {hits.length ? (
+            <div className="options" key={q}>
+              {hits.slice(0, limit).map((x) => (
+                <button key={x.code} className="split lookuprow" onClick={() => select(x.code)}>
                   <span>
-                    <b>{x.name}</b>{' '}
+                    <b>{x.name}</b>
                     <small>
-                      {x.code}
-                      {prefs.hold[x.code] ? '・保有中' : ''}
+                      {x.code}　{x.sector}
                     </small>
                   </span>
+                  {prefs.hold[x.code] && <span className="owned">保有中</span>}
                   <ChevronRight size={17} />
                 </button>
               ))}
-          </div>
+              {hits.length > limit && (
+                <button className="link" onClick={() => setLimit(limit + 50)}>
+                  さらに表示
+                </button>
+              )}
+            </div>
+          ) : (
+            <p className="hint">一致する銘柄がありません。銘柄コードで検索するか、手入力で追加できます。</p>
+          )}
           <button className="secondary full" onClick={() => manual(true)}>
+            <Plus size={16} />
             一覧にない銘柄を手入力
           </button>
-          <p className="subtle">データ設定からJ-Quantsで銘柄を追加することもできます。</p>
         </>
       ) : (
-        <form onSubmit={submit} className="stack" key={selected}>
+        <form onSubmit={submit} className="stack" key={selected || 'custom'}>
           {custom ? (
             <>
               <div className="fields">
@@ -116,18 +163,27 @@ export function Holding({ code, close }) {
                   <input
                     name="code"
                     required
-                    pattern="[0-9][0-9A-Za-z]{3}"
-                    defaultValue={s?.code || (/^[0-9][0-9A-Za-z]{3}$/.test(q) ? q : '')}
+                    pattern="[0-9][0-9A-Za-z]{3,4}"
+                    onInput={(e) => {
+                      if (!e.nativeEvent.isComposing) e.target.value = normalizeCode(e.target.value)
+                    }}
+                    onBlur={(e) => (e.target.value = normalizeCode(e.target.value))}
+                    defaultValue={s?.code || (isCode ? proposed : '')}
                     readOnly={!!s}
                   />
                 </label>
                 <label>
                   銘柄名
-                  <input name="name" maxLength={60} required defaultValue={s?.name} />
+                  <input
+                    name="name"
+                    maxLength={100}
+                    required
+                    defaultValue={s?.name || (!isCode ? q.trim() : '')}
+                  />
                 </label>
               </div>
               <label>
-                東証33業種
+                業種
                 <select name="sector" required defaultValue={s?.sector || ''}>
                   <option value="">選択</option>
                   {sectors.map((x) => (
@@ -135,45 +191,22 @@ export function Holding({ code, close }) {
                   ))}
                 </select>
               </label>
-              <div className="fields">
-                <label>
-                  現在の株価（円）
-                  <input
-                    name="price"
-                    required
-                    type="number"
-                    min="0.01"
-                    max="100000000"
-                    step=".01"
-                    defaultValue={s?.price}
-                  />
-                </label>
-                <label>
-                  年間予想配当（円）
-                  <input
-                    name="dps"
-                    type="number"
-                    min="0"
-                    max="1000000"
-                    step=".001"
-                    placeholder="未定なら空欄"
-                    defaultValue={s?.dps}
-                  />
-                </label>
-              </div>
             </>
           ) : (
-            <div className="split">
-              <b>
-                {s.name}　{s.code}
-              </b>
+            <div className="split picked">
+              <div>
+                <b>{s.name}</b>
+                <small>
+                  {s.code}　{s.sector}
+                </small>
+              </div>
               {s.source === 'manual' ? (
                 <button type="button" className="link" onClick={() => manual(true)}>
                   株価を更新
                 </button>
-              ) : (
+              ) : !listed ? (
                 <small>{money(s.price)}</small>
-              )}
+              ) : null}
             </div>
           )}
           <label>
@@ -197,41 +230,79 @@ export function Holding({ code, close }) {
               min=".0001"
               max="1000000000"
               inputMode="decimal"
-              defaultValue={old?.cost}
+              defaultValue={old?.cost ?? ''}
               placeholder="未入力でも登録できます"
             />
           </label>
+          {(custom || listed) && (
+            <div>
+              <div className="fields">
+                <label>
+                  株価（円・任意）
+                  <input
+                    name="price"
+                    type="number"
+                    inputMode="decimal"
+                    min="0.0001"
+                    max="100000000"
+                    step=".0001"
+                    defaultValue={s?.price ?? ''}
+                    placeholder="現在の株価"
+                  />
+                </label>
+                <label>
+                  予想配当（円・任意）
+                  <input
+                    name="dps"
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    max="1000000"
+                    step=".0001"
+                    defaultValue={s?.dps ?? ''}
+                    placeholder="1株あたり年額"
+                  />
+                </label>
+              </div>
+              <p className="subtle">
+                株価と配当はあとから編集できます。未入力の項目は金額の集計から除きます。
+                {s && (
+                  <>
+                    {' '}
+                    <a
+                      target="_blank"
+                      rel="noreferrer"
+                      href={'https://finance.yahoo.co.jp/quote/' + s.code + '.T'}
+                    >
+                      株価・配当を確認 ↗
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+          )}
           {error && (
             <div role="alert" className="warning">
               {error}
             </div>
           )}
-          <p className="subtle">
-            保有株数の合計を入力してください。保有情報はこのブラウザにのみ保存されます。
-          </p>
           <button className="primary full">{old ? '変更を保存' : '保有銘柄に追加'}</button>
           {old ? (
             <button
               className="danger"
               type="button"
               onClick={() => {
-                if (confirm(s.name + 'を保有銘柄から削除しますか？')) save(null)
+                if (confirm(s.name + 'を保有銘柄から削除しますか？')) save(selected, null)
               }}
             >
               保有銘柄から削除
             </button>
           ) : (
-            <button
-              type="button"
-              className="link"
-              onClick={() => {
-                manual(false)
-                select(null)
-              }}
-            >
+            <button type="button" className="link" onClick={back}>
               銘柄を選び直す
             </button>
           )}
+          <small>保有株数は合計を入力してください。このブラウザに保存します。</small>
         </form>
       )}
     </Dialog>
@@ -240,7 +311,8 @@ export function Holding({ code, close }) {
 const colors = ['#6255e8', '#1ab5a5', '#649cf7', '#ecad45', '#dd799e', '#8892b6', '#b980e8', '#398c99']
 export function Portfolio() {
   const { p, open, go, prefs } = useApp()
-  const [key, toggle] = useState('value')
+  const [metric, toggle] = useState(null)
+  const key = metric ?? (p.missingPrice || p.missing ? 'count' : 'value')
   const groups = Object.values(p.groups).sort((a, b) => b[key] - a[key])
   let sum = 0
   const stops = groups.map((g, i) => {
@@ -257,7 +329,7 @@ export function Portfolio() {
           保有株を追加
         </button>
       </div>
-      {!p.value ? (
+      {!p.count ? (
         <div className="panel">
           <Empty label="最初の銘柄を登録" action={() => open('holding')}>
             保有株を登録すると、年間の予想配当と業種の偏りを確認できます。
@@ -267,29 +339,61 @@ export function Portfolio() {
         <>
           <div className="panel padded">
             <div className="stats four">
-              <Metric title="時価評価額" value={yenInt(p.value)} />
-              <Metric title="年間予想配当" value={yenInt(p.income)} color="accent" />
+              <Metric title="時価評価額" value={p.count === p.missingPrice ? '—' : yenInt(p.value)} />
+              <Metric
+                title="年間予想配当"
+                value={p.count === p.missing ? '—' : yenInt(p.income)}
+                color="accent"
+              />
               <Metric title="時価配当利回り" value={pct(p.rate)} />
               <Metric
                 title="評価損益"
                 value={p.costSum ? (p.gain >= 0 ? '+' : '') + yenInt(p.gain) : '—'}
-                info="取得単価の登録分"
+                info="株価・取得単価の登録分"
                 color={tone(p.gain)}
               />
             </div>
-            {!!p.missing && (
+            {(p.missing > 0 || p.missingPrice > 0) && (
               <p className="warning">
-                配当未定の{p.missing}銘柄は配当金の合計に含みません。利回りは総評価額を分母にしています。
+                株価や配当が空欄の銘柄は、入力済みの項目だけ集計します。金額は鉛筆マークから追加できます。
               </p>
             )}
           </div>
           <div className="panel padded">
             <div className="split">
+              <h2>保有中の{p.positions.length}銘柄</h2>
+              <button className="link" onClick={() => go('suggest')}>
+                買い候補を診断 <ArrowRight size={16} />
+              </button>
+            </div>
+            {p.positions.map((s) => (
+              <div className="holdingrow" key={s.code}>
+                <Identity s={s} />
+                <div className="num">
+                  <b>{fmt(s.qty)}株</b>
+                  <small>{s.value == null ? '株価未入力' : yenInt(s.value)}</small>
+                </div>
+                <div className="num">
+                  <b>{s.income == null ? '配当未入力' : '年 ' + yenInt(s.income)}</b>
+                  <small>{pct(s.yld)}</small>
+                </div>
+                <button
+                  className="icon"
+                  aria-label={s.code + ' を編集'}
+                  onClick={() => open('holding', s.code)}
+                >
+                  <Pencil size={17} />
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className="panel padded">
+            <div className="split alloc-head">
               <h2>業種別の構成</h2>
               <div className="switch">
-                {['value', 'income'].map((k, i) => (
+                {['value', 'income', 'count'].map((k, i) => (
                   <button key={k} className={key === k ? 'on' : ''} onClick={() => toggle(k)}>
-                    {i ? '配当金' : '評価額'}
+                    {['評価額', '配当金', '銘柄数'][i]}
                   </button>
                 ))}
               </div>
@@ -310,49 +414,23 @@ export function Portfolio() {
                     <div className="line" key={g.sector}>
                       <i style={{ background: colors[i % colors.length] }} />
                       <span>
-                        {g.sector} <small>{g.count}銘柄</small>
+                        {g.sector} {key !== 'count' && <small>{g.count}銘柄</small>}
                       </span>
-                      <span>{yenInt(g[key])}</span>
-                      <b className={prefs.cap && share > prefs.cap ? 'warm' : ''}>{pct(share, 1)}</b>
+                      <span>{key === 'count' ? g.count + '銘柄' : yenInt(g[key])}</span>
+                      <b className={key !== 'count' && prefs.cap && share > prefs.cap ? 'warm' : ''}>
+                        {pct(share, 1)}
+                      </b>
                     </div>
                   )
                 })}
               </div>
             </div>
-            {p[key] > 0 && groups[0][key] / p[key] > (prefs.cap || 25) / 100 && (
+            {p[key] > 0 && groups[0][key] / p[key] > (key === 'count' ? 30 : prefs.cap || 30) / 100 && (
               <div className="warning">
-                {groups[0].sector}が{key === 'income' ? '配当金' : '評価額'}の
+                {groups[0].sector}が{{ income: '配当金', value: '評価額', count: '銘柄数' }[key]}の
                 {pct((groups[0][key] / p[key]) * 100, 1)}を占めています。
               </div>
             )}
-          </div>
-          <div className="panel padded">
-            <div className="split">
-              <h2>保有中の{p.positions.length}銘柄</h2>
-              <button className="link" onClick={() => go('suggest')}>
-                買い候補を診断 <ArrowRight size={16} />
-              </button>
-            </div>
-            {p.positions.map((s) => (
-              <div className="holdingrow" key={s.code}>
-                <Identity s={s} />
-                <div className="num">
-                  <b>{fmt(s.qty)}株</b>
-                  <small>{yenInt(s.value)}</small>
-                </div>
-                <div className="num">
-                  <b>{s.income == null ? '未定' : '年 ' + yenInt(s.income)}</b>
-                  <small>{pct(s.yld)}</small>
-                </div>
-                <button
-                  className="icon"
-                  aria-label={s.code + ' を編集'}
-                  onClick={() => open('holding', s.code)}
-                >
-                  <Pencil size={17} />
-                </button>
-              </div>
-            ))}
           </div>
           <p className="footnote">
             期中購入の場合も1年分に換算した税引前の配当。株式分割後は保有株数の確認が必要です。
@@ -402,6 +480,14 @@ export function Suggest() {
           </button>
         )}
       </div>
+      {(p.missing > 0 || p.missingPrice > 0) && (
+        <p className="hint">
+          未入力の株価・配当がある項目は、業種別の銘柄数の比率で分散を評価します。金額の上限判定には全銘柄の株価・配当が必要です。{' '}
+          <button type="button" className="link" onClick={() => go('portfolio')}>
+            保有銘柄を編集
+          </button>
+        </p>
+      )}
       {!result ? (
         <form onSubmit={submit} className="panel padded stack">
           <div className="split">
@@ -413,7 +499,7 @@ export function Suggest() {
               保有株を追加
             </button>
           </div>
-          {!p.value && (
+          {!p.count && (
             <div className="hint">
               保有株を登録すると、購入後の評価額と配当収入の分散も考慮します。未登録でも診断できます。
             </div>
@@ -532,12 +618,14 @@ export function Suggest() {
             </button>
           </div>
           {rows.some((s) => s.sim.concentrated) && (
-            <p className="subtle">現在の評価額か配当収入の30%を超える業種は、ほかの業種の後に表示します。</p>
+            <p className="subtle">現在の構成比が30%を超える業種は、ほかの業種の後に表示します。</p>
           )}
           {!rows.length ? (
             <div className="panel">
               <Empty action={restart} label="条件を見直す">
-                今回は見送り。予算・保有上限・業種・業績条件を満たす候補がありません。
+                {result.cap && (p.missingPrice || p.missing)
+                  ? '業種上限を判定できません。未入力の株価・配当を登録するか、条件を「上限なし」にしてください。'
+                  : '今回は見送り。予算・保有上限・業種・業績条件を満たす候補がありません。'}
               </Empty>
             </div>
           ) : (
@@ -570,7 +658,7 @@ export function Suggest() {
                           (s.estimated ? '概算 ' : '') +
                           signed(s.epsYoY) +
                           '。'}
-                    {p.value > 0 && !t.group && ' 新しい業種に分散できます。'}
+                    {p.count > 0 && !t.group && ' 新しい業種に分散できます。'}
                   </p>
                   <div className="stats">
                     <Metric title="購入株数" value={fmt(t.qty) + '株'} info={money(t.cost)} />
@@ -578,23 +666,33 @@ export function Suggest() {
                     <Metric
                       title="全体の利回り"
                       value={pct(t.afterYield)}
-                      info={p.value ? '現在 ' + pct(p.rate) : '購入後'}
+                      info={p.count ? '現在 ' + pct(p.rate) : '購入後'}
                     />
                   </div>
-                  <div className="line split">
-                    {' '}
-                    {s.sector}の評価額比率{' '}
-                    <b>
-                      {pct(t.nowValue, 1)} → {pct(t.valueShare, 1)}
-                    </b>
-                  </div>
-                  <div className="line split">
-                    {' '}
-                    同業種の配当収入比率{' '}
-                    <b>
-                      {pct(t.nowIncome, 1)} → {pct(t.incomeShare, 1)}
-                    </b>
-                  </div>
+                  {(p.missingPrice > 0 || p.missing > 0) && (
+                    <div className="line split">
+                      {s.sector}の銘柄数比率
+                      <b>
+                        {pct(t.countNow, 1)} → {pct(t.countAfter, 1)}
+                      </b>
+                    </div>
+                  )}
+                  {p.missingPrice === 0 && (
+                    <div className="line split">
+                      {s.sector}の評価額比率{' '}
+                      <b>
+                        {pct(t.nowValue, 1)} → {pct(t.valueShare, 1)}
+                      </b>
+                    </div>
+                  )}
+                  {p.missing === 0 && (
+                    <div className="line split">
+                      {s.sector}の配当収入比率{' '}
+                      <b>
+                        {pct(t.nowIncome, 1)} → {pct(t.incomeShare, 1)}
+                      </b>
+                    </div>
+                  )}
                   {t.limited && (
                     <p className="subtle">業種の上限 {result.cap}% に合わせて購入株数を調整しました。</p>
                   )}

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Bell, Search, Wallet, Star, Radar, Settings, Database, Info } from 'lucide-react'
 import snapshot from './snapshot.json'
+import { catalog } from './directory.js'
 import { load, save, storage } from './store.js'
 import { enrich, alerts, portfolio } from './finance.js'
 import { Explore, Detail } from './Explore.jsx'
@@ -27,7 +28,7 @@ function App() {
     [error, fail] = useState(''),
     [session, setSession] = useState(0)
   const close = () => setModal(null)
-  const open = (type, code) => setModal({ type, code })
+  const open = (type, code, query) => setModal({ type, code, query })
   function update(fields) {
     setPrefs((existing) => ({ ...existing, ...fields }))
   }
@@ -74,11 +75,21 @@ function App() {
     () => [...new Map([...snapshot, ...Object.values(market)].map((s) => [s.code, s])).values()].map(enrich),
     [market],
   )
-  const p = useMemo(() => portfolio(stocks, prefs.hold), [stocks, prefs.hold])
+  const all = useMemo(() => catalog(stocks, prefs.hold), [stocks, prefs.hold])
+  const p = useMemo(
+    () =>
+      portfolio(
+        Object.keys(prefs.hold)
+          .map((c) => all.get(c))
+          .filter(Boolean),
+        prefs.hold,
+      ),
+    [all, prefs.hold],
+  )
   const marker = alerts(stocks, prefs.targets)
     .map((s) => s.code + '-' + s.date + '-' + s.price)
     .join(',')
-  const ctx = { prefs, update, replace: setPrefs, p, stocks, go, open, notify, put }
+  const ctx = { prefs, update, replace: setPrefs, p, stocks, all, go, open, notify, put }
   return (
     <AppContext.Provider value={ctx}>
       <header className="top">
@@ -115,7 +126,7 @@ function App() {
       </header>
       <main className="shell">
         {error && <div className="warning">{error}</div>}
-        {ready && Object.keys(prefs.hold).some((c) => !stocks.some((s) => s.code === c)) && (
+        {ready && Object.keys(prefs.hold).some((c) => !all.has(c)) && (
           <p className="warning">
             データが見つからない保有銘柄があります。データ設定から再登録してください。
           </p>
@@ -132,7 +143,7 @@ function App() {
         <footer>
           <button className="link" onClick={() => open('settings')}>
             <Database size={14} />
-            {Object.keys(market).length ? '端末データを含む' : '固定例'}・{stocks.length}銘柄
+            {Object.keys(market).length ? '端末データを含む' : '固定例'}・分析 {stocks.length}銘柄
           </button>
           <span>投資判断の参考情報です。最新の開示をご確認ください。</span>
           <button className="link" onClick={() => open('method')}>
@@ -142,7 +153,7 @@ function App() {
         </footer>
       </main>
       {modal?.type === 'detail' && <Detail close={close} s={stocks.find((s) => s.code === modal.code)} />}
-      {modal?.type === 'holding' && <Holding close={close} code={modal.code} />}
+      {modal?.type === 'holding' && <Holding close={close} code={modal.code} initialQuery={modal.query} />}
       {modal?.type === 'settings' && <DataPanel close={close} />}
       {modal?.type === 'alerts' && <Alerts close={close} />}
       {modal?.type === 'method' && <Method close={close} />}

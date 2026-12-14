@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { lookup } from './directory.js'
+import React, { useState, useMemo } from 'react'
 import {
   Search,
   SlidersHorizontal,
@@ -114,7 +115,7 @@ function Filter({ filter, set, close }) {
   )
 }
 export function Explore({ favorites = false }) {
-  const { stocks, prefs, go, open } = useApp(),
+  const { stocks, all, prefs, go, open } = useApp(),
     [tab, setTab] = useState(0),
     [q, query] = useState(''),
     [filter, setFilter] = useState(blank),
@@ -122,6 +123,8 @@ export function Explore({ favorites = false }) {
     [sort, order] = useState('score'),
     [reverse, rev] = useState(false),
     [limit, more] = useState(25)
+  const searching = !favorites && !!q.trim()
+  const found = useMemo(() => (searching ? lookup(all, q) : []), [all, q, searching])
   function setOrder(k) {
     order(k)
     rev(sort === k ? !reverse : false)
@@ -180,15 +183,19 @@ export function Explore({ favorites = false }) {
       <section className="panel listing">
         <div className="listtop">
           <h2>
-            {favorites ? '登録銘柄' : '銘柄ランキング'}
-            <span className="count">{data.length}銘柄</span>
+            {favorites ? '登録銘柄' : searching ? '銘柄検索' : '銘柄ランキング'}
+            <span className="count">
+              {(searching ? found.length : data.length).toLocaleString('ja-JP')}銘柄
+            </span>
           </h2>
           <div className="tools">
             <label className="search">
               <Search />
               <input
                 aria-label="銘柄を検索"
-                placeholder="銘柄名・コードで検索"
+                placeholder={
+                  favorites ? 'お気に入りを検索' : all.size.toLocaleString('ja-JP') + '銘柄から検索'
+                }
                 type="search"
                 value={q}
                 onChange={(e) => {
@@ -203,6 +210,40 @@ export function Explore({ favorites = false }) {
             </button>
           </div>
         </div>
+        {searching && (
+          <div className="quicksearch">
+            <div className="split">
+              <b>保有銘柄に登録</b>
+            </div>
+            {found.slice(0, 4).map((x) => (
+              <button key={x.code} className="split lookuprow" onClick={() => open('holding', x.code)}>
+                <span>
+                  <b>{x.name}</b>
+                  <small>
+                    {x.code}　{x.sector}
+                  </small>
+                </span>
+                <span className="register">
+                  {prefs.hold[x.code] ? (
+                    '保有を編集'
+                  ) : (
+                    <>
+                      <Plus size={15} />
+                      保有に追加
+                    </>
+                  )}
+                </span>
+              </button>
+            ))}
+            {!found.length && <p>銘柄コードでも検索できます。一覧にない銘柄は手入力してください。</p>}
+            {(found.length > 4 || !found.length) && (
+              <button className="link" onClick={() => open('holding', null, q)}>
+                {found.length ? '検索結果をすべて見る' : '手入力で登録する'}
+              </button>
+            )}
+          </div>
+        )}
+        {searching && <div className="analysis-result">分析データのある銘柄　{data.length}件</div>}
         <div className="tabbar">
           {tabs.map((t, i) => (
             <button
@@ -328,6 +369,15 @@ export function Explore({ favorites = false }) {
               ))}
             </div>
           </div>
+        ) : searching && found.length ? (
+          <p className="unranked">
+            {found.some((s) => s.source !== 'listing')
+              ? '今の絞り込み条件に合う分析銘柄はありません。'
+              : 'この銘柄の分析データは未収録です。保有登録は上の検索結果からできます。'}{' '}
+            <button className="link" onClick={() => open('settings')}>
+              データ設定
+            </button>
+          </p>
         ) : (
           <Empty
             action={favorites && !prefs.favs.length ? () => go('home') : clear}

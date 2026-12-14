@@ -134,23 +134,31 @@ export function portfolio(stocks, hold) {
     .filter((s) => hold[s.code]?.qty > 0)
     .map((s) => {
       const { qty, cost } = hold[s.code]
-      return { ...s, qty, cost, value: s.price * qty, income: s.dps == null ? null : s.dps * qty }
+      return {
+        ...s,
+        qty,
+        cost,
+        value: s.price > 0 ? s.price * qty : null,
+        income: s.dps == null ? null : s.dps * qty,
+      }
     })
   const groups = {}
   let value = 0,
     income = 0,
     missing = 0,
+    missingPrice = 0,
     gain = 0,
     costSum = 0
   for (const p of positions) {
     const g = (groups[p.sector] ??= { sector: p.sector, value: 0, income: 0, count: 0 })
-    g.value += p.value
+    g.value += p.value ?? 0
     g.income += p.income || 0
     g.count++
-    value += p.value
+    value += p.value ?? 0
     income += p.income || 0
     if (p.income == null) missing++
-    if (p.cost > 0) {
+    if (p.value == null) missingPrice++
+    if (p.cost > 0 && p.value != null) {
       gain += p.value - p.qty * p.cost
       costSum += p.qty * p.cost
     }
@@ -159,11 +167,13 @@ export function portfolio(stocks, hold) {
     value,
     income,
     missing,
+    missingPrice,
+    count: positions.length,
     groups,
     positions,
     gain,
     costSum,
-    rate: value ? (income / value) * 100 : null,
+    rate: value && !missing && !missingPrice ? (income / value) * 100 : null,
   }
 }
 export function simulate(p, s, budget, unit, cap = 0) {
@@ -187,33 +197,43 @@ export function simulate(p, s, budget, unit, cap = 0) {
   const sectorCount = Object.keys(p.groups).length
   const held = p.positions.some((i) => i.code === s.code)
   const ideal = 100 / Math.max(1, sectorCount + (group ? 0 : 1))
-  const fit = p.value
+  // Use the number of companies as a proxy only for a missing dimension.
+  const countNow = now('count'),
+    countAfter = after('count', held ? 0 : 1)
+  const nowValue = p.missingPrice ? countNow : now('value'),
+    nowIncome = p.missing ? countNow : now('income')
+  const futureValue = p.missingPrice ? countAfter : valueShare,
+    futureIncome = p.missing ? countAfter : incomeShare
+  const fit = p.count
     ? limit(
         1 -
-          (0.45 * (now('value') + now('income'))) / 100 -
-          (0.6 * Math.max(0, (valueShare + incomeShare) / 2 - ideal)) / 100 -
+          (0.45 * (nowValue + nowIncome)) / 100 -
+          (0.6 * Math.max(0, (futureValue + futureIncome) / 2 - ideal)) / 100 -
           (group ? 0.15 : 0),
       )
     : null
   return {
     qty,
     limited: qty < affordable,
-    concentrated: Math.max(now('value'), now('income')) > 30,
+    concentrated: Math.max(nowValue, nowIncome) > 30,
+    countNow,
+    countAfter,
     cost,
     inc,
     held,
     fit,
     group,
-    nowValue: now('value'),
-    nowIncome: now('income'),
-    valueShare,
-    incomeShare,
-    afterYield: ((p.income + inc) / (p.value + cost || 1)) * 100,
+    nowValue: p.missingPrice ? null : nowValue,
+    nowIncome: p.missing ? null : nowIncome,
+    valueShare: p.missingPrice ? null : valueShare,
+    incomeShare: p.missing ? null : incomeShare,
+    afterYield: p.missingPrice || p.missing ? null : ((p.income + inc) / (p.value + cost || 1)) * 100,
   }
 }
 export function recommend(stocks, p, options) {
   const { goal, budget, unit, scope, cap, max, exclude = [] } = options
   if (![0, 1, 2].includes(goal) || !valid(budget) || budget <= 0 || ![1, 100].includes(unit)) return []
+  if (cap && (p.missingPrice || p.missing)) return []
   const result = []
   for (const s of stocks) {
     if (!s.eligible || exclude.includes(s.sector)) continue

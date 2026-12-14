@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Upload, Download, ExternalLink, ChevronRight, RefreshCw, Pause } from 'lucide-react'
+import { directory, listingDate, listingSource } from './directory.js'
 import { csvExample, download, parseCSV, restore } from './store.js'
 import { objectives, weights, categories, alerts } from './finance.js'
 import { Dialog, useApp, pct, match } from './ui.jsx'
@@ -158,7 +159,9 @@ export function Settings({ close }) {
         mode === 'single'
           ? [row]
           : master.filter(
-              (s) => (mode === 'all' || byCode.has(s.code)) && byCode.get(s.code)?.synced !== today,
+              (s) =>
+                (mode === 'all' || (mode === 'held' ? !!prefs.hold[s.code] : byCode.has(s.code))) &&
+                byCode.get(s.code)?.synced !== today,
             )
       let ok = 0,
         skipped = 0
@@ -209,10 +212,18 @@ export function Settings({ close }) {
     >
       <div className="hint">
         <b>
-          収録 {stocks.length}銘柄 ・ うち追加・更新 {remote}銘柄
+          保有登録用 {directory.size.toLocaleString('ja-JP')}銘柄 ・ 分析 {stocks.length}銘柄（更新・追加{' '}
+          {remote}）
         </b>
         <p>
-          初期表示は2026年12月14日を基準にした24銘柄の固定例です。自動で最新値にはなりません。保有株・更新データはこの端末のブラウザ内に保存されます。
+          銘柄検索は
+          <a target="_blank" rel="noreferrer" href={listingSource}>
+            東証上場銘柄一覧
+          </a>
+          （{listingDate}）を加工して使用しています。銘柄名と業種だけでも保有登録できます。
+        </p>
+        <p>
+          ランキングの初期表示は2026年12月14日を基準にした24銘柄の固定例です。自動で最新値にはなりません。保有株・更新データはこの端末のブラウザ内に保存されます。
         </p>
       </div>
       <details open>
@@ -271,6 +282,16 @@ export function Settings({ close }) {
                 <option value="1300">1.3秒</option>
               </select>
             </label>
+            {!!p.count && (
+              <>
+                <button className="secondary full" disabled={busy} onClick={() => run('held')}>
+                  保有銘柄のデータだけ取得
+                </button>
+                <p className="subtle">
+                  対象の国内普通株のコード・名称・業種を1銘柄ずつ送信します。取得したデータが手入力の株価・配当より優先されます。
+                </p>
+              </>
+            )}
             <div className="actions">
               <button className="secondary" disabled={busy} onClick={() => run('saved')}>
                 収録銘柄を更新

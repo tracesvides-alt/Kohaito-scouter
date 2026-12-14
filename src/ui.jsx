@@ -8,12 +8,7 @@ export const money = (n) => (valid(n) ? fmt(n) + '円' : '—')
 export const pct = (n, d = 2) => (valid(n) ? n.toFixed(d) + '%' : '—')
 export const signed = (n, d = 1) => (valid(n) ? (n > 0 ? '+' : '') + pct(n, d) : '—')
 export const tone = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '')
-export const match = (s, query) =>
-  [s.code, s.name, s.sector]
-    .join(' ')
-    .normalize('NFKC')
-    .toLowerCase()
-    .includes(query.normalize('NFKC').trim().toLowerCase())
+export { match } from './directory.js'
 export function Dialog({ title, close, children, wide }) {
   const ref = useRef()
   useEffect(() => {
@@ -79,7 +74,7 @@ export function DonutScore({ value }) {
 export function Identity({ s, hideSector = false }) {
   const { open } = useApp()
   return (
-    <button className="ident" onClick={() => open('detail', s.code)}>
+    <button className="ident" onClick={() => open(s.source === 'listing' ? 'holding' : 'detail', s.code)}>
       <strong>{s.name}</strong>
       <span>
         {s.code}

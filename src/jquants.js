@@ -16,7 +16,7 @@ export function master(list) {
         r.S33Nm &&
         r.S33 !== '9999',
     )
-    .map((r) => ({ code: r.Code.slice(0, 4), name: r.CoName, sector: r.S33Nm.replaceAll('･', '・') }))
+    .map((r) => ({ code: r.Code.slice(0, 4), name: r.CoName, sector: r.S33Nm.replace(/[･、]/g, '・') }))
 }
 export function prepare(record, prices, reports) {
   const bars = prices.filter((b) => b.Date && num(b.C) > 0).sort((a, b) => a.Date.localeCompare(b.Date))
