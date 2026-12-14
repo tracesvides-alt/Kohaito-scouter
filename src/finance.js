@@ -1,0 +1,231 @@
+export const sectors =
+  '水産・農林業 鉱業 建設業 食料品 繊維製品 パルプ・紙 化学 医薬品 石油・石炭製品 ゴム製品 ガラス・土石製品 鉄鋼 非鉄金属 金属製品 機械 電気機器 輸送用機器 精密機器 その他製品 電気・ガス業 陸運業 海運業 空運業 倉庫・運輸関連業 情報・通信業 卸売業 小売業 銀行業 証券・商品先物取引業 保険業 その他金融業 不動産業 サービス業'.split(
+    ' ',
+  )
+export const objectives = ['安定性', 'バランス', '値上がり']
+export const weights = [
+  [15, 20, 10, 5, 15, 10, 5, 0, 5, 5, 10],
+  [10, 10, 10, 15, 10, 10, 10, 5, 5, 5, 10],
+  [5, 5, 5, 20, 5, 5, 15, 10, 10, 0, 20],
+]
+export const categories = [
+  '予想利回り',
+  '配当の継続',
+  '増配ペース',
+  '利益成長',
+  '配当余力',
+  '財務',
+  '割安度',
+  '利回り上昇',
+  'EPS予想修正',
+  '下落耐性',
+  '保有株との相性',
+]
+export const valid = Number.isFinite
+export const ratio = (a, b) => (valid(a) && valid(b) && b > 0 ? a / b : null)
+export const change = (a, b) => (ratio(a, b) == null ? null : (a / b - 1) * 100)
+export function cagr(values, n) {
+  const s = values?.slice(-n - 1)
+  return s?.length === n + 1 && s.every((x) => valid(x) && x > 0)
+    ? 100 * ((s[n] / s[0]) ** (1 / n) - 1)
+    : null
+}
+export function consecutive(h, equal = false) {
+  if (!h || h.length < 2 || h.at(-1) == null) return null
+  let i = 0
+  for (let j = h.length - 1; j > 0; j--) {
+    if (!valid(h[j - 1]) || h[j] <= 0 || h[j] < h[j - 1] || (!equal && h[j] === h[j - 1])) break
+    i++
+  }
+  return i
+}
+const limit = (x) => Math.min(1, Math.max(0, x))
+const scale = (x, lo, hi) => (valid(x) ? limit((x - lo) / (hi - lo)) : null)
+const mean = (...xs) => {
+  const v = xs.filter(valid)
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
+}
+export function enrich(row) {
+  const h = row.history || []
+  const last = h.at(-1)
+  const dy = ratio(row.dps, row.price)
+  const yld = dy == null ? null : dy * 100
+  const payout = ratio(row.dps, row.eps) == null ? null : (100 * row.dps) / row.eps
+  const pe = ratio(row.price, row.eps),
+    epsYoY = change(row.eps, row.prevEPS),
+    profitYoY = change(row.profit, row.prevProfit)
+  const streak = row.streak ?? consecutive(h)
+  const noCut =
+    mean(streak, consecutive(h, true)) == null ? null : Math.max(streak ?? 0, consecutive(h, true) ?? 0)
+  const growth = cagr(h, 3),
+    hike = change(row.dps, last)
+  const draw = change(row.price, row.high),
+    mult = ratio(yld, row.refYield)
+  const warnings = []
+  if (!row.dps) warnings.push(row.dps === 0 ? '無配' : '配当未定')
+  if (hike < 0) warnings.push('減配予想')
+  if (row.revision < -5) warnings.push('EPS予想を5%超下方修正')
+  if (row.eps != null && row.eps <= 0) warnings.push('赤字・利益ゼロ予想')
+  if (payout > 100) warnings.push('配当性向100%超')
+  if (row.special > 0) warnings.push('特別・記念配当を含む')
+  if (row.review) warnings.push('分割・決算期変更を要確認')
+  const eligible = !warnings.length && row.price > 0 && row.eps > 0
+  const growthPass = (row.eps3 ?? epsYoY) >= 10 && (row.profit3 ?? profitYoY) > 0
+  const rare = row.rank != null ? row.rank <= 10 && mult > 1 : mult >= 1.5
+  const opportunity =
+    eligible && growthPass && draw <= -25 && yld >= 2.5 && rare && row.refYield < 2 && pe < row.refPe
+  const candidate = eligible && draw <= -25 && growthPass && yld >= 1.5
+  const s = {
+    ...row,
+    history: h,
+    last,
+    streak,
+    noCut,
+    dy,
+    yld,
+    payout,
+    pe,
+    epsYoY,
+    profitYoY,
+    growth,
+    hike,
+    draw,
+    mult,
+    warnings,
+    eligible,
+    opportunity,
+    candidate,
+  }
+  const evaluation = score(s, 1)
+  s.score = evaluation.available >= 40 ? evaluation.total : null
+  return s
+}
+export function score(s, goal, fit = null) {
+  const financial = /銀行|保険|証券|その他金融/.test(s.sector)
+  const features = [
+    scale(s.yld, 0, 5),
+    mean(scale(s.streak, 0, 10), scale(s.noCut, 0, 10)),
+    mean(scale(s.growth, 0, 12), scale(s.hike, -5, 15)),
+    mean(
+      scale(s.eps3 ?? s.epsYoY, -10, 25),
+      scale(s.profit3 ?? s.profitYoY, -10, 25),
+      scale(s.epsYoY, -15, 25),
+    ),
+    mean(scale(s.payout, 100, 35), scale(s.fcfPayout, 100, 40)),
+    mean(financial ? null : scale(s.equity, 10, 60), scale(s.roe, 0, 18)),
+    mean(scale(s.pe, 30, 8), scale(change(s.pe, s.refPe), 20, -35)),
+    mean(scale(s.mult, 1, 2), scale(s.rank, 50, 1)),
+    scale(s.revision, -10, 5),
+    scale(s.vol, 45, 15) ?? scale(s.draw, -50, 0),
+    fit,
+  ]
+  let sum = 0,
+    available = 0
+  const parts = weights[goal].map((w, i) => {
+    if (features[i] == null) return null
+    sum += features[i] * w
+    available += w
+    return Math.round(features[i] * w * 10) / 10
+  })
+  return { total: available ? Math.round((sum * 100) / available) : null, parts, available }
+}
+export function portfolio(stocks, hold) {
+  const positions = stocks
+    .filter((s) => hold[s.code]?.qty > 0)
+    .map((s) => {
+      const { qty, cost } = hold[s.code]
+      return { ...s, qty, cost, value: s.price * qty, income: s.dps == null ? null : s.dps * qty }
+    })
+  const groups = {}
+  let value = 0,
+    income = 0,
+    missing = 0,
+    gain = 0,
+    costSum = 0
+  for (const p of positions) {
+    const g = (groups[p.sector] ??= { sector: p.sector, value: 0, income: 0, count: 0 })
+    g.value += p.value
+    g.income += p.income || 0
+    g.count++
+    value += p.value
+    income += p.income || 0
+    if (p.income == null) missing++
+    if (p.cost > 0) {
+      gain += p.value - p.qty * p.cost
+      costSum += p.qty * p.cost
+    }
+  }
+  return {
+    value,
+    income,
+    missing,
+    groups,
+    positions,
+    gain,
+    costSum,
+    rate: value ? (income / value) * 100 : null,
+  }
+}
+export function simulate(p, s, budget, unit) {
+  const qty = Math.floor(budget / (unit * s.price)) * unit
+  const cost = qty * s.price,
+    inc = qty * (s.dps || 0)
+  const group = p.groups[s.sector]
+  const now = (key) => (p[key] ? ((group?.[key] || 0) / p[key]) * 100 : 0)
+  const after = (key, add) => (((group?.[key] || 0) + add) / (p[key] + add || 1)) * 100
+  const valueShare = after('value', cost),
+    incomeShare = after('income', inc)
+  const sectorCount = Object.keys(p.groups).length
+  const held = p.positions.some((i) => i.code === s.code)
+  const ideal = 100 / Math.max(1, sectorCount + (group ? 0 : 1))
+  const fit = p.value
+    ? limit(
+        1 -
+          (0.45 * (now('value') + now('income'))) / 100 -
+          (0.6 * Math.max(0, (valueShare + incomeShare) / 2 - ideal)) / 100 -
+          (group ? 0.15 : 0),
+      )
+    : null
+  return {
+    qty,
+    cost,
+    inc,
+    held,
+    fit,
+    group,
+    nowValue: now('value'),
+    nowIncome: now('income'),
+    valueShare,
+    incomeShare,
+    afterYield: ((p.income + inc) / (p.value + cost || 1)) * 100,
+  }
+}
+export function recommend(stocks, p, options) {
+  const { goal, budget, unit, scope, cap, max, exclude = [] } = options
+  if (![0, 1, 2].includes(goal) || !valid(budget) || budget <= 0 || ![1, 100].includes(unit)) return []
+  const result = []
+  for (const s of stocks) {
+    if (!s.eligible || exclude.includes(s.sector)) continue
+    const sim = simulate(p, s, budget, unit)
+    if (!sim.qty || (scope === 'new' && sim.held) || (scope === 'held' && !sim.held)) continue
+    if (!sim.held && max && p.positions.length >= max) continue
+    if (cap && Math.max(sim.valueShare, sim.incomeShare) > cap + 1e-8) continue
+    if (goal === 0 && (!(s.noCut >= 3) || s.payout > 80 || s.draw < -40 || s.vol > 40)) continue
+    if (goal === 2 && (!(s.epsYoY > 0 || s.eps3 > 0) || s.profitYoY < -15)) continue
+    const detail = score(s, goal, sim.fit)
+    if (detail.total < 40 || detail.available < 50) continue
+    result.push({ ...s, sim, detail })
+  }
+  return result.sort(
+    (a, b) =>
+      (goal === 2 ? Number(b.opportunity) - Number(a.opportunity) : 0) ||
+      b.detail.total - a.detail.total ||
+      b.yld - a.yld,
+  )
+}
+export function yieldOnCost(y, rate, years) {
+  return y != null ? y * (1 + rate / 100) ** years : null
+}
+export function alerts(stocks, targets) {
+  return stocks.filter((s) => (targets[s.code] > 0 && s.yld >= targets[s.code]) || s.opportunity)
+}

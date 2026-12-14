@@ -1,0 +1,157 @@
+import React, { useState, useMemo, useEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import { Bell, Search, Wallet, Star, Radar, Settings, Database, Info } from 'lucide-react'
+import snapshot from './snapshot.json'
+import { load, save, storage } from './store.js'
+import { enrich, alerts, portfolio } from './finance.js'
+import { Explore, Detail } from './Explore.jsx'
+import { Holding, Portfolio, Suggest } from './Portfolio.jsx'
+import { Settings as DataPanel, Alerts, Method } from './Settings.jsx'
+import { AppContext } from './ui.jsx'
+import './style.css'
+
+const nav = [
+  ['home', '銘柄を探す', Search],
+  ['portfolio', '保有銘柄', Wallet],
+  ['suggest', '買い候補', Radar],
+  ['favorites', 'お気に入り', Star],
+]
+const current = () => nav.find(([id]) => id === location.hash.slice(1))?.[0] || 'home'
+function App() {
+  const [page, setPage] = useState(current),
+    [modal, setModal] = useState(null)
+  const [prefs, setPrefs] = useState(load),
+    [market, setMarket] = useState({}),
+    [ready, setReady] = useState(false)
+  const [toast, notify] = useState(''),
+    [error, fail] = useState(''),
+    [session, setSession] = useState(0)
+  const close = () => setModal(null)
+  const open = (type, code) => setModal({ type, code })
+  function update(fields) {
+    setPrefs((existing) => ({ ...existing, ...fields }))
+  }
+  function go(next) {
+    if (current() === next) {
+      setSession((x) => x + 1)
+      close()
+      window.scrollTo(0, 0)
+    } else location.hash = next
+  }
+  const merge = (rows) => setMarket((x) => ({ ...x, ...Object.fromEntries(rows.map((r) => [r.code, r])) }))
+  async function put(rows) {
+    await storage(rows)
+    merge(rows)
+  }
+  useEffect(() => {
+    storage()
+      .then(merge)
+      .catch((e) => fail(e.message))
+      .finally(() => setReady(true))
+    const hash = () => {
+      setPage(current())
+      setSession((x) => x + 1)
+      close()
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', hash)
+    return () => window.removeEventListener('hashchange', hash)
+  }, [])
+  useEffect(() => {
+    try {
+      save(prefs)
+    } catch {
+      fail('端末に保存できません。バックアップをお取りください。')
+    }
+  }, [prefs])
+  useEffect(() => {
+    if (toast) {
+      const id = setTimeout(() => notify(''), 2800)
+      return () => clearTimeout(id)
+    }
+  }, [toast])
+  const stocks = useMemo(
+    () => [...new Map([...snapshot, ...Object.values(market)].map((s) => [s.code, s])).values()].map(enrich),
+    [market],
+  )
+  const p = useMemo(() => portfolio(stocks, prefs.hold), [stocks, prefs.hold])
+  const marker = alerts(stocks, prefs.targets)
+    .map((s) => s.code + '-' + s.date + '-' + s.price)
+    .join(',')
+  const ctx = { prefs, update, replace: setPrefs, p, stocks, go, open, notify, put }
+  return (
+    <AppContext.Provider value={ctx}>
+      <header className="top">
+        <div className="shell headwrap">
+          <a className="brand" href="#home">
+            <img src="/logo.svg" alt="" />
+            高配当スカウター
+          </a>
+          <nav>
+            {nav.map(([id, text, Icon]) => (
+              <a key={id} aria-current={id === page ? 'page' : undefined} href={'#' + id}>
+                <Icon />
+                {text}
+              </a>
+            ))}
+          </nav>
+          <div className="righttools">
+            <button
+              className="icon"
+              aria-label="利回りアラート"
+              onClick={() => {
+                update({ seen: marker })
+                open('alerts')
+              }}
+            >
+              <Bell />
+              {marker && prefs.seen !== marker && <i />}
+            </button>
+            <button className="icon" aria-label="データ設定" onClick={() => open('settings')}>
+              <Settings />
+            </button>
+          </div>
+        </div>
+      </header>
+      <main className="shell">
+        {error && <div className="warning">{error}</div>}
+        {ready && Object.keys(prefs.hold).some((c) => !stocks.some((s) => s.code === c)) && (
+          <p className="warning">
+            データが見つからない保有銘柄があります。データ設定から再登録してください。
+          </p>
+        )}
+        <div key={session}>
+          {page === 'portfolio' ? (
+            <Portfolio />
+          ) : page === 'suggest' ? (
+            <Suggest />
+          ) : (
+            <Explore favorites={page === 'favorites'} />
+          )}
+        </div>
+        <footer>
+          <button className="link" onClick={() => open('settings')}>
+            <Database size={14} />
+            {Object.keys(market).length ? '端末データを含む' : '固定例'}・{stocks.length}銘柄
+          </button>
+          <span>投資判断の参考情報です。最新の開示をご確認ください。</span>
+          <button className="link" onClick={() => open('method')}>
+            <Info size={14} />
+            評価基準
+          </button>
+        </footer>
+      </main>
+      {modal?.type === 'detail' && <Detail close={close} s={stocks.find((s) => s.code === modal.code)} />}
+      {modal?.type === 'holding' && <Holding close={close} code={modal.code} />}
+      {modal?.type === 'settings' && <DataPanel close={close} />}
+      {modal?.type === 'alerts' && <Alerts close={close} />}
+      {modal?.type === 'method' && <Method close={close} />}
+      {toast && (
+        <div role="status" className="toast">
+          {toast}
+        </div>
+      )}
+    </AppContext.Provider>
+  )
+}
+createRoot(document.getElementById('root')).render(<App />)

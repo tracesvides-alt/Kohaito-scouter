@@ -1,0 +1,15 @@
+{
+  "name": "高配当スカウター",
+  "short_name": "配当スカウター",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f6f7fb",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

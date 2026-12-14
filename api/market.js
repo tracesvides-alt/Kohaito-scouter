@@ -1,0 +1,55 @@
+import { master, prepare } from '../src/jquants.js'
+
+// This endpoint uses only the requesting user's own key, never a shared account.
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store')
+  const fail = (status, message) => res.status(status).json({ message })
+  if (req.method !== 'POST' || !req.headers['content-type']?.includes('application/json'))
+    return fail(405, 'POST required')
+  if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin')
+    return fail(403, '同一サイトからのみ利用できます')
+  const { key, code, name, sector } = req.body || {}
+  if (typeof key !== 'string' || !/^\S{8,512}$/.test(key)) return fail(400, 'APIキーの形式を確認してください')
+  if (
+    code != null &&
+    (!/^[0-9][A-Z0-9]{3}$/.test(code) || typeof name !== 'string' || typeof sector !== 'string')
+  )
+    return fail(400, '銘柄コードを確認してください')
+  async function get(path) {
+    const list = []
+    const url = new URL('https://api.jquants.com/v2/' + path)
+    if (code) url.searchParams.set('code', code)
+    for (let n = 0; n < 20; n++) {
+      const response = await fetch(url, {
+        headers: { 'x-api-key': key },
+        signal: AbortSignal.timeout(18000),
+        redirect: 'error',
+        cache: 'no-store',
+      })
+      if (!response.ok) throw Object.assign(new Error('J-Quants'), { status: response.status })
+      const data = await response.json()
+      if (!Array.isArray(data.data)) throw Error('format')
+      list.push(...data.data)
+      if (!data.pagination_key) return list
+      url.searchParams.set('pagination_key', data.pagination_key)
+    }
+    throw Error('未完了')
+  }
+  try {
+    if (code == null) {
+      const stocks = master(await get('equities/master'))
+      if (!stocks.length) return fail(422, '銘柄一覧が空です')
+      return res.json(stocks)
+    }
+    const bars = await get('equities/bars/daily')
+    if (!bars.length) return fail(422, '株価データがありません')
+    const reports = await get('fins/summary')
+    if (!reports.length) return fail(422, '決算データがありません')
+    return res.json(prepare({ code, name: name.slice(0, 80), sector: sector.slice(0, 30) }, bars, reports))
+  } catch (e) {
+    if (e.status === 429) return fail(429, 'APIの回数制限です。1分後に再試行してください。')
+    if ([401, 403].includes(e.status))
+      return fail(403, '認証に失敗しました。APIキーとプランをご確認ください。')
+    return fail(502, 'J-Quantsから取得できませんでした。時間をおいて再度お試しください。')
+  }
+}
