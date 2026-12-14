@@ -166,11 +166,20 @@ export function portfolio(stocks, hold) {
     rate: value ? (income / value) * 100 : null,
   }
 }
-export function simulate(p, s, budget, unit) {
-  const qty = Math.floor(budget / (unit * s.price)) * unit
+export function simulate(p, s, budget, unit, cap = 0) {
+  const group = p.groups[s.sector]
+  const affordable = Math.floor(budget / (unit * s.price)) * unit
+  let qty = affordable
+  if (cap > 0 && cap < 100) {
+    // (current sector amount + added) / (portfolio + added) <= cap / 100
+    const room = (key) => (cap * p[key] - 100 * (group?.[key] || 0)) / (100 - cap)
+    const byValue = room('value') / s.price
+    const byIncome = s.dps > 0 ? room('income') / s.dps : Infinity
+    const lots = Math.floor(Math.min(byValue, byIncome) / unit + 1e-10)
+    qty = Math.max(0, Math.min(affordable, lots * unit))
+  }
   const cost = qty * s.price,
     inc = qty * (s.dps || 0)
-  const group = p.groups[s.sector]
   const now = (key) => (p[key] ? ((group?.[key] || 0) / p[key]) * 100 : 0)
   const after = (key, add) => (((group?.[key] || 0) + add) / (p[key] + add || 1)) * 100
   const valueShare = after('value', cost),
@@ -188,6 +197,8 @@ export function simulate(p, s, budget, unit) {
     : null
   return {
     qty,
+    limited: qty < affordable,
+    concentrated: Math.max(now('value'), now('income')) > 30,
     cost,
     inc,
     held,
@@ -206,7 +217,7 @@ export function recommend(stocks, p, options) {
   const result = []
   for (const s of stocks) {
     if (!s.eligible || exclude.includes(s.sector)) continue
-    const sim = simulate(p, s, budget, unit)
+    const sim = simulate(p, s, budget, unit, cap)
     if (!sim.qty || (scope === 'new' && sim.held) || (scope === 'held' && !sim.held)) continue
     if (!sim.held && max && p.positions.length >= max) continue
     if (cap && Math.max(sim.valueShare, sim.incomeShare) > cap + 1e-8) continue
@@ -218,6 +229,7 @@ export function recommend(stocks, p, options) {
   }
   return result.sort(
     (a, b) =>
+      Number(a.sim.concentrated) - Number(b.sim.concentrated) ||
       (goal === 2 ? Number(b.opportunity) - Number(a.opportunity) : 0) ||
       b.detail.total - a.detail.total ||
       b.yld - a.yld,

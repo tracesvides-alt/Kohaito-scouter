@@ -496,7 +496,7 @@ export function Suggest() {
               </select>
             </label>
             <p className="subtle">
-              予算内で最多の株数を購入したときの構成比で判定します。候補から外す業種を選べます。
+              予算と業種の上限を両方満たす株数を計算します。候補から外す業種も選べます。
             </p>
             <div className="chips">
               {sectors.map((s) => (
@@ -531,6 +531,9 @@ export function Suggest() {
               評価基準
             </button>
           </div>
+          {rows.some((s) => s.sim.concentrated) && (
+            <p className="subtle">現在の評価額か配当収入の30%を超える業種は、ほかの業種の後に表示します。</p>
+          )}
           {!rows.length ? (
             <div className="panel">
               <Empty action={restart} label="条件を見直す">
@@ -592,6 +595,9 @@ export function Suggest() {
                       {pct(t.nowIncome, 1)} → {pct(t.incomeShare, 1)}
                     </b>
                   </div>
+                  {t.limited && (
+                    <p className="subtle">業種の上限 {result.cap}% に合わせて購入株数を調整しました。</p>
+                  )}
                   {s.draw <= -30 && (
                     <p className="warning">
                       高値比 {signed(s.draw)}。下落要因と直近の業績見通しを確認してください。

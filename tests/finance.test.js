@@ -117,3 +117,22 @@ test('private backup only restores positions in the active catalog', () => {
   assert.deepEqual(restore(data, new Set(['5803'])).hold['5803'], { qty: 2, cost: null })
   assert.throws(() => restore(data, new Set()))
 })
+
+test('existing sector concentration takes precedence over a temporary yield spike', () => {
+  const p = portfolio(stocks, { 5803: { qty: 200 }, 9433: { qty: 100 } })
+  const candidates = recommend(stocks, p, options)
+  assert.equal(candidates[0].sim.concentrated, false)
+  assert.ok(candidates.findIndex((s) => s.code === '5803') > 0)
+  assert.ok(!recommend(stocks, p, { ...options, cap: 30 }).some((s) => s.sector === '非鉄金属'))
+})
+test('choose the largest lot that satisfies both caps, even when the full budget would not fit', () => {
+  const other = enrich({ ...fuji, code: '1000', sector: '食料品', price: 8000, dps: 100 })
+  const p = portfolio([other], { 1000: { qty: 100 } })
+  const small = simulate(p, fuji, 300000, 1, 30)
+  assert.equal(small.qty, 53)
+  assert.ok(small.incomeShare <= 30 && small.valueShare <= 30 && small.limited)
+  assert.equal(simulate(p, fuji, 300000, 100, 30).qty, 0)
+  assert.equal(simulate(p, fuji, 1000000, 100, 50).qty, 100)
+  assert.equal(simulate(p, fuji, 1000000, 1, 50).qty, 125)
+  assert.equal(simulate(empty, fuji, 300000, 1, 50).qty, 0)
+})
