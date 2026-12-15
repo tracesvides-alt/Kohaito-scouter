@@ -9,15 +9,23 @@ import history from '../public/annual-history.json' with { type: 'json' }
 
 const bundle = { financials, history }
 const stocks = snapshot.map(enrich)
-test('all four-character domestic ordinary shares on the three standard TSE markets have individual scores for each goal', () => {
+// New listings may not have filed their first accounts. Keep the exact baseline
+// assertion for the original bundle, then check evidence and coverage on future rolls.
+const baseline = financials.asOf === '2026-12-15'
+test('domestic ranking covers the directory without inventing scores for recent IPOs', () => {
   for (const goal of [0, 1, 2]) {
     const r = rankingRows(stocks, bundle, goal)
     assert.equal(r.byCode.size, domestic.length)
     assert.equal(r.rows.length, new Set(r.rows.map((s) => s.code)).size)
-    assert.equal(r.primary, 3689)
-    assert.equal(r.ratedPrimary, r.primary)
+    assert.ok(r.primary > 3400)
+    assert.ok(r.ratedPrimary / r.primary >= 0.98)
+    if (baseline) assert.equal(r.ratedPrimary, 3689)
     for (const s of r.rows) {
-      if (s.otherMarket && s.score == null) continue
+      if (s.score == null) {
+        assert.equal(s.evaluation.available, 0)
+        assert.equal(s.sectorRank, undefined)
+        continue
+      }
       assert.ok(s.evaluation.available > 0 && s.evaluation.available <= s.evaluation.maximum, s.code)
       assert.ok(Number.isInteger(s.score) && s.score >= 0 && s.score <= 100, s.code)
       assert.ok(s.sectorRank >= 1 && s.sectorRank <= s.sectorSize)
@@ -27,8 +35,8 @@ test('all four-character domestic ordinary shares on the three standard TSE mark
 test('a quote without financials does not erase a documented score or introduce a forecast into a quote', () => {
   const all = domestic.map((s) => enrich({ ...s, source: 'market-jq', date: '2026-12-11', price: 500 }))
   const result = rankingRows(all, bundle, 1)
-  assert.equal(result.ratedPrimary, result.primary)
-  assert.ok(result.byCode.get('642A').reference)
+  assert.ok(result.ratedPrimary >= result.primary * 0.98)
+  if (baseline) assert.ok(result.byCode.get('642A').reference)
   assert.equal(result.byCode.get('642A').yld, null)
   assert.ok(result.rows.every((s) => !s.eligible))
 })
