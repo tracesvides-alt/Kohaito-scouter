@@ -96,13 +96,12 @@ export function enrich(row) {
     opportunity,
     candidate,
   }
-  const evaluation = score(s, 1)
-  s.score = evaluation.available >= 40 ? evaluation.total : null
+  s.score = rankingScore(s, 1).total
   return s
 }
-export function score(s, goal, fit = null) {
+function indicators(s, fit = null) {
   const financial = /銀行|保険|証券|その他金融/.test(s.sector)
-  const features = [
+  return [
     scale(s.yld, 0, 5),
     mean(scale(s.streak, 0, 10), scale(s.noCut, 0, 10)),
     mean(scale(s.growth, 0, 12), scale(s.hike, -5, 15)),
@@ -119,6 +118,10 @@ export function score(s, goal, fit = null) {
     scale(s.vol, 45, 15) ?? scale(s.draw, -50, 0),
     fit,
   ]
+}
+// A recommendation uses only the verified inputs, plus the individual portfolio fit.
+export function score(s, goal, fit = null) {
+  const features = indicators(s, fit)
   let sum = 0,
     available = 0
   const parts = weights[goal].map((w, i) => {
@@ -128,6 +131,29 @@ export function score(s, goal, fit = null) {
     return Math.round(features[i] * w * 10) / 10
   })
   return { total: available ? Math.round((sum * 100) / available) : null, parts, available }
+}
+// Apply one scale to the whole ranking. Missing weights pull the result towards
+// the midpoint, so a stock with just one good indicator cannot score 100.
+export function rankingScore(stock, goal, annual = null) {
+  const factors = indicators(stock)
+  const fallback = annual ? indicators(annual) : []
+  if (stock.dps === 0 || (stock.eps <= 0 && valid(stock.eps))) factors[4] = 0
+  if (annual?.last === 0 || (valid(annual?.eps) && annual.eps <= 0)) fallback[4] = 0
+  const maximum = 100 - weights[goal].at(-1)
+  let available = 0,
+    sum = 0
+  const usedAnnual = []
+  const parts = weights[goal].slice(0, -1).map((w, i) => {
+    if (!w) return null
+    const x = factors[i] ?? fallback[i]
+    if (!valid(x)) return null
+    if (!valid(factors[i])) usedAnnual.push(i)
+    available += w
+    sum += w * x
+    return Math.round(w * x * 10) / 10
+  })
+  const total = available ? Math.round((100 * (sum + (maximum - available) / 2)) / maximum) : null
+  return { total, parts, available, maximum, usedAnnual }
 }
 export function portfolio(stocks, hold) {
   const positions = stocks

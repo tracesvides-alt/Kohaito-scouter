@@ -9,7 +9,9 @@ import { Dialog, useApp, pct, match } from './ui.jsx'
 export function Method({ close }) {
   return (
     <Dialog title="スコアの見方" close={close} wide>
-      <p>一覧はバランス重視、買い候補は選んだ投資目的で評価します。点数は比較用の目安です。</p>
+      <p>
+        一覧は「安定性」「バランス」「値上がり」を切り替えて、保有状況にかかわらず同じ配点で比較できます。
+      </p>
       <div className="weightrow">
         <b>評価項目</b>
         {objectives.map((x) => (
@@ -25,7 +27,13 @@ export function Method({ close }) {
         </div>
       ))}
       <p className="subtle">
-        欠損項目と、保有株がないときの相性は配点から外し、100点に換算します。銘柄詳細では評価の内訳も確認できます。
+        一覧では保有株との相性を除き、各項目の得点を合計して100点に換算します。予想等で評価できない項目には直近の決算実績を使います。残った欠損は配点の半分を加え、少ない情報で極端な点が出るのを抑えます。無配・赤字の場合は配当余力を0点とします。
+      </p>
+      <p>
+        「総合」は取得済みのデータ、「実績」は年次決算、「併用」は両方を採点に使用しています。評価できた配点が40点分に満たないものは「暫定」です。採点材料がない場合は業種の中央値を参考表示し、個別順位は付けません。
+      </p>
+      <p>
+        買い候補の点数は別計算です。保有株がある場合は業種分散の相性も含め、取得できた項目のみを100点に換算します。
       </p>
       <h3>候補を選ぶ条件</h3>
       <p>
@@ -42,7 +50,7 @@ export function Method({ close }) {
       </p>
       <h3>データの読み方</h3>
       <p>
-        増配年数と年平均増配率（CAGR）は分割調整した年次実績を使用。配当性向は予想年間配当÷予想EPS。EPS・純利益の成長率は今期予想と前期実績の比較。起点が赤字またはゼロの増減率は非表示です。
+        増配年数と年平均増配率（CAGR）は年次実績を使用。EDINETの配当実績は分割未調整です。配当性向は予想年間配当÷予想EPS。EPS・純利益の成長率は今期予想と前期実績の比較。「実」の付いた数値は直近の実績同士の比較や実績値です。起点が赤字またはゼロの増減率は非表示です。
       </p>
       <p>
         固定例では年初来高値を使い、フジクラの比較点は2026年10月14日の会社予想と終値です。J-Quantsでは約52週間の高値と、過去3年に550日以上の有効データがある場合に日別予想利回り・PERの中央値を算出します。短い履歴では順位を計算しません。
@@ -86,7 +94,7 @@ export function Alerts({ close }) {
   )
 }
 export function Settings({ close }) {
-  const { dividends, original: stocks, universe, prefs, replace, notify, put, p, open } = useApp()
+  const { dividends, ranking, original: stocks, universe, prefs, replace, notify, put, p, open } = useApp()
   const [note, message] = useState(''),
     [busy, running] = useState(false),
     [query, setQuery] = useState(''),
@@ -110,7 +118,7 @@ export function Settings({ close }) {
       if (file.size > 12e6) throw Error('12MB以下のファイルを選択してください。')
       const text = await file.text()
       if (backup) {
-        const settings = restore(text, new Set(stocks.map((s) => s.code)))
+        const settings = restore(text, new Set([...ranking.byCode.keys(), ...stocks.map((s) => s.code)]))
         if (confirm('現在の保有株・お気に入り・目標利回りを置き換えますか？')) {
           replace(settings)
           notify('復元しました')
@@ -233,7 +241,8 @@ export function Settings({ close }) {
           （{listingDate}）を加工して使用しています。銘柄名と業種だけでも保有登録できます。
         </p>
         <p>
-          ランキングの初期表示は2026年12月14日を基準にした24銘柄の固定例です。自動で最新値にはなりません。保有株・更新データはこの端末のブラウザ内に保存されます。
+          初期表示は国内普通株の決算実績（収録日 {ranking.date ?? '読込中'}
+          ）と2026年12月14日基準の24銘柄の固定例を使います。最新の株価や予想は「全銘柄を更新」で取得してください。保有株・更新データはこの端末のブラウザ内に保存されます。
         </p>
       </div>
       {(dividends.sync.codes.length > 0 || dividends.sync.auto) && (
@@ -277,7 +286,7 @@ export function Settings({ close }) {
           <a href="https://jfnc.org/ja/" target="_blank" rel="noreferrer">
             jfinance
           </a>{' '}
-          作成。高配当スカウターで抽出・加工。
+          作成。高配当スカウターで年次実績を抽出し、EPS成長率・純利益成長率・配当性向を計算。
         </p>
       </details>
       <details open>

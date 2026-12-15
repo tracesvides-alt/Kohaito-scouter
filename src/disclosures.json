@@ -1,0 +1,290 @@
+{
+  "192A": {
+    "end": "2026-05",
+    "consolidated": 0,
+    "equity": 85.8,
+    "roe": 4.5,
+    "eps": 39.85,
+    "profitYoY": -72.4,
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/192A0/081220260629583893_tse-anedjpsm-192A0-202606303192A0-ixbrl.htm"
+  },
+  "4344": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/43440/140120261112576392.pdf",
+    "end": "2026-09",
+    "equity": 37.2,
+    "interim": true,
+    "consolidated": 1
+  },
+  "4891": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/48910/140120261111573920.pdf",
+    "end": "2026-09",
+    "equity": 94.2,
+    "interim": true,
+    "consolidated": 0
+  },
+  "544A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/544A0/140120261109569110.pdf",
+    "end": "2026-09",
+    "equity": 49.6,
+    "interim": true,
+    "consolidated": 1,
+    "forecast": {
+      "eps": 104.19,
+      "dps": 10.0,
+      "date": "2026-11-11",
+      "forecastEnd": "2027-03-31"
+    }
+  },
+  "545A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/545A0/140120261109570061.pdf",
+    "end": "2026-09",
+    "equity": 79.9,
+    "interim": true,
+    "consolidated": 1,
+    "forecast": {
+      "eps": 60.84,
+      "dps": 40.0,
+      "date": "2026-11-10",
+      "forecastEnd": "2027-03-31"
+    }
+  },
+  "546A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/546A0/140120261109569669.pdf",
+    "end": "2026-09",
+    "equity": 34.5,
+    "interim": true,
+    "consolidated": 1,
+    "forecast": {
+      "eps": 447.66,
+      "dps": 106.0,
+      "date": "2026-11-13",
+      "forecastEnd": "2027-03-31"
+    }
+  },
+  "547A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/547A0/140120261110570588.pdf",
+    "end": "2026-09",
+    "equity": 14.1,
+    "interim": true,
+    "consolidated": 1,
+    "forecast": {
+      "eps": 71.38,
+      "dps": 20.0,
+      "date": "2026-11-10",
+      "forecastEnd": "2027-03-31"
+    }
+  },
+  "558A": {
+    "end": "2025-12",
+    "consolidated": 1,
+    "equity": 34.4,
+    "roe": 52.7,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000000pxz5-att/04SQUEEZE-1s.pdf"
+  },
+  "575A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/575A0/140120261013549516.pdf",
+    "end": "2026-08",
+    "equity": 80.1,
+    "interim": true,
+    "consolidated": 1,
+    "forecast": {
+      "eps": 602.11,
+      "dps": 63.0,
+      "date": "2026-10-13",
+      "forecastEnd": "2027-03-31"
+    }
+  },
+  "590A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/590A0/140120261113579062.pdf",
+    "end": "2026-09",
+    "equity": 18.8,
+    "interim": true,
+    "consolidated": 1,
+    "forecast": {
+      "eps": 52.48,
+      "dps": 16.0,
+      "date": "2026-11-13",
+      "forecastEnd": "2026-12-31"
+    }
+  },
+  "593A": {
+    "end": "2025-09",
+    "consolidated": 1,
+    "equity": 73.5,
+    "roe": null,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001ihj9-att/07TIERIV-1s.pdf"
+  },
+  "619A": {
+    "end": "2025-12",
+    "consolidated": 0,
+    "equity": 55.6,
+    "roe": 14.94,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u3px-att/09OLIVER-1s.pdf"
+  },
+  "621A": {
+    "end": "2025-09",
+    "consolidated": 0,
+    "equity": 55.3,
+    "roe": 77.2,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6ah-att/09Audiostock-1s.pdf"
+  },
+  "622A": {
+    "end": "2025-09",
+    "consolidated": 0,
+    "equity": 75.9,
+    "roe": 3.9,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6eo-att/09TechnoCraft-1s.pdf"
+  },
+  "623A": {
+    "end": "2025-11",
+    "consolidated": 0,
+    "equity": 34.5,
+    "roe": 30.4,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6j2-att/09Vertex-1s.pdf"
+  },
+  "625A": {
+    "end": "2025-09",
+    "consolidated": 0,
+    "equity": 34.95,
+    "roe": 27.41,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001ub12-att/09Skyfall-1s.pdf"
+  },
+  "627A": {
+    "end": "2025-12",
+    "consolidated": 0,
+    "equity": 49.9,
+    "roe": 54.1,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001udd2-att/09akippa-1s.pdf"
+  },
+  "640A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/640A0/140120261113578767.pdf",
+    "forecast": {
+      "eps": -7.96,
+      "dps": 2.0,
+      "date": "2026-11-13",
+      "forecastEnd": "2027-03-31"
+    },
+    "note": "年間配当は旧ASNOVAの中間配当を含む会社開示の合計です。"
+  },
+  "641A": {
+    "type": "業績・配当予想",
+    "url": "https://www2.jpx.co.jp/disc/641A0/140120261109570042.pdf",
+    "forecast": {
+      "eps": 298.5,
+      "dps": 70.0,
+      "date": "2026-11-11",
+      "forecastEnd": "2027-03-31"
+    },
+    "note": "配当は持株会社の公表額です。設立前の各社の中間配当を含みません。"
+  },
+  "642A": {
+    "type": "決算短信",
+    "url": "https://www2.jpx.co.jp/disc/642A0/140120261029558828.pdf",
+    "forecast": {
+      "eps": 283.85,
+      "dps": 55.0,
+      "date": "2026-10-30",
+      "forecastEnd": "2027-03-31",
+      "special": 5
+    },
+    "note": "年間配当には九州電力の中間配当25円と記念配当5円を含みます。"
+  },
+  "646A": {
+    "end": "2025-12",
+    "consolidated": 1,
+    "equity": 34.8,
+    "roe": 9.3,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001xstd-att/09CrasusChemical-1s.pdf"
+  },
+  "648A": {
+    "end": "2025-09",
+    "consolidated": 0,
+    "equity": 36.65,
+    "roe": 44.33,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001xw9e-att/10LECRE-1s.pdf"
+  },
+  "652A": {
+    "end": "2025-09",
+    "consolidated": 1,
+    "equity": 32.0,
+    "roe": 13.7,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002621i-att/10toggleholdings-1s.pdf"
+  },
+  "653A": {
+    "end": "2026-03",
+    "consolidated": 0,
+    "equity": 97.2,
+    "roe": 6.6,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000261n8-att/11MabGenesis-1s.pdf"
+  },
+  "656A": {
+    "end": "2025-09",
+    "consolidated": 1,
+    "equity": 82.89,
+    "roe": 0.32,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000269d4-att/11AllganizeHoldings-1s.pdf"
+  },
+  "657A": {
+    "end": "2025-10",
+    "consolidated": 0,
+    "equity": 62.5,
+    "roe": 27.7,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002hi8x-att/11HiJoJoPartners-1s.pdf"
+  },
+  "658A": {
+    "end": "2025-12",
+    "consolidated": 1,
+    "equity": 33.1,
+    "roe": null,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt0000026egf-att/11estie-1s.pdf"
+  },
+  "660A": {
+    "end": "2025-10",
+    "consolidated": 0,
+    "equity": 15.1,
+    "roe": null,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000272wd-att/11RECEPTIONIST-1s.pdf"
+  },
+  "664A": {
+    "end": "2026-05",
+    "consolidated": 1,
+    "equity": 27.5,
+    "roe": 2.2,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002gx40-att/11TOKIUM-1s.pdf"
+  },
+  "667A": {
+    "end": "2026-02",
+    "consolidated": 1,
+    "equity": 43.8,
+    "roe": 14.9,
+    "type": "上場申請資料",
+    "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002hidl-att/11JapanHomeShield-1s.pdf"
+  }
+}

@@ -31,13 +31,14 @@ import {
   signed,
   tone,
 } from './ui.jsx'
-import { sectors, score, categories, weights, cagr, yieldOnCost } from './finance.js'
+import { sectors, objectives, categories, weights, cagr, yieldOnCost } from './finance.js'
 
 const tabs = ['総合', '高配当', '連続増配', '成長株の押し目']
 const cols = {
   score: 'スコア',
   price: '株価',
-  yld: '配当利回り',
+  yld: '予想利回り',
+  last: '実績配当',
   streak: '連続増配',
   growth: '3年増配率',
   payout: '配当性向',
@@ -45,11 +46,42 @@ const cols = {
   profitYoY: '純利益成長率',
   hike: '予想増配率',
   draw: '高値比',
-  pe: '予想PER',
+  pe: 'PER',
 }
-const blank = { sector: '', min: '', max: '', years: '', profitable: false, safe: false, perSector: false }
-function numStyle(n) {
-  return n == null ? '—' : fmt(n)
+function valueOf(s, key) {
+  if (['payout', 'epsYoY', 'profitYoY', 'pe'].includes(key)) return s[key] ?? s.annual?.[key]
+  return s[key]
+}
+function shown(s, key) {
+  const v = valueOf(s, key)
+  if (v == null) return '—'
+  const tag = s[key] == null ? '実 ' : key === 'epsYoY' && s.estimated ? '≈' : ''
+  if (key === 'price' || key === 'last') return money(v)
+  if (key === 'streak') return v + '年' + (s.minStreak ? '+' : '')
+  if (key === 'pe') return tag + fmt(v) + '倍'
+  if (key === 'payout' || key === 'yld') return tag + pct(v, key === 'payout' ? 1 : 2)
+  return tag + signed(v)
+}
+function ScoreBadge({ s }) {
+  if (s.score == null) return <span className="score-badge pending">未採点</span>
+  return (
+    <span className={'score-badge' + (s.label === '暫定' ? ' partial' : '')}>
+      <DonutScore value={s.score} />
+      <small>{s.label}</small>
+    </span>
+  )
+}
+const blank = {
+  score: '',
+  complete: false,
+  domestic: false,
+  sector: '',
+  min: '',
+  max: '',
+  years: '',
+  profitable: false,
+  safe: false,
+  perSector: false,
 }
 function Filter({ filter, set, close }) {
   const [f, edit] = useState(filter)
@@ -74,6 +106,7 @@ function Filter({ filter, set, close }) {
         </label>
         <div className="fields">
           {[
+            ['score', '最低スコア（点）'],
             ['min', '最低利回り（%）'],
             ['max', '配当性向の上限（%）'],
             ['years', '連続増配（年以上）'],
@@ -84,7 +117,8 @@ function Filter({ filter, set, close }) {
                 type="number"
                 placeholder="指定なし"
                 min="0"
-                step={key === 'years' ? 1 : 0.01}
+                max={key === 'score' ? 100 : undefined}
+                step={key === 'years' || key === 'score' ? 1 : 0.01}
                 value={f[key]}
                 onChange={(e) => edit({ ...f, [key]: e.target.value })}
               />
@@ -92,7 +126,9 @@ function Filter({ filter, set, close }) {
           ))}
         </div>
         {[
-          ['profitable', '予想EPS・純利益がともに成長'],
+          ['domestic', '東証3市場の国内普通株のみ'],
+          ['complete', '暫定・未採点を除く'],
+          ['profitable', 'EPS・純利益がともに成長（実績含む）'],
           ['safe', '減配・配当性向100%超などを除く'],
           ['perSector', '各業種の上位1銘柄のみ'],
         ].map(([key, text]) => (
@@ -116,7 +152,7 @@ function Filter({ filter, set, close }) {
   )
 }
 export function Explore({ favorites = false }) {
-  const { stocks, all, prefs, go, open } = useApp(),
+  const { stocks, ranking, all, prefs, go, open } = useApp(),
     [tab, setTab] = useState(0),
     [q, query] = useState(''),
     [filter, setFilter] = useState(blank),
@@ -132,33 +168,39 @@ export function Explore({ favorites = false }) {
     more(25)
   }
   const count = Object.values(filter).filter(Boolean).length
-  let data = stocks.filter(
+  let data = ranking.rows.filter(
     (s) =>
       (!favorites || prefs.favs.includes(s.code)) &&
       match(s, q) &&
       (!filter.sector || s.sector === filter.sector) &&
       (!filter.min || (s.yld != null && s.yld >= +filter.min)) &&
-      (!filter.max || (s.payout != null && s.payout <= +filter.max)) &&
-      (!filter.years || s.streak >= +filter.years) &&
-      (!filter.profitable || (s.epsYoY > 0 && s.profitYoY > 0)) &&
+      (!filter.score || (s.score != null && s.score >= +filter.score)) &&
+      (!filter.domestic || !s.otherMarket) &&
+      (!filter.complete || s.evaluation.available >= 40) &&
+      (!filter.max || (valueOf(s, 'payout') != null && valueOf(s, 'payout') <= +filter.max)) &&
+      (!filter.years || (s.streak != null && s.streak >= +filter.years)) &&
+      (!filter.profitable || (valueOf(s, 'epsYoY') > 0 && valueOf(s, 'profitYoY') > 0)) &&
       (!filter.safe || s.eligible) &&
       [true, s.yld >= 3, s.streak >= 5, s.candidate || s.opportunity][tab],
   )
-  data.sort((a, b) =>
-    a[sort] == null && b[sort] == null
-      ? 0
-      : a[sort] == null
-        ? 1
-        : b[sort] == null
-          ? -1
-          : (reverse ? 1 : -1) * (a[sort] - b[sort]) || a.code.localeCompare(b.code),
-  )
+  data.sort((a, b) => {
+    const x = valueOf(a, sort),
+      y = valueOf(b, sort)
+    if (x == null || y == null)
+      return x == null && y == null ? a.code.localeCompare(b.code) : x == null ? 1 : -1
+    return (
+      (reverse ? 1 : -1) * (x - y) ||
+      b.evaluation.available - a.evaluation.available ||
+      a.code.localeCompare(b.code)
+    )
+  })
   if (filter.perSector) {
     const seen = new Set()
     data = data.filter((s) => !seen.has(s.sector) && seen.add(s.sector))
   }
   const featured =
-    stocks.find((s) => s.opportunity) ?? stocks.filter((s) => s.eligible).sort((a, b) => b.score - a.score)[0]
+    ranking.rows.find((s) => s.opportunity) ??
+    ranking.rows.filter((s) => s.eligible).sort((a, b) => b.score - a.score)[0]
   const dates = stocks.map((s) => s.date).sort()
   const clear = () => {
     query('')
@@ -173,10 +215,12 @@ export function Explore({ favorites = false }) {
         <h1>{favorites ? 'お気に入り' : '銘柄を探す'}</h1>
         <button className="date" onClick={() => open('settings')}>
           <CalendarDays size={16} />
-          {dates[0] !== dates.at(-1)
-            ? '複数の基準日'
-            : dates[0]?.replaceAll('-', '/') +
-              (stocks.every((s) => s.source === 'snapshot') ? ' 固定' : ' 時点')}
+          {stocks.every((s) => s.source === 'snapshot') && ranking.date
+            ? ranking.date.replaceAll('-', '/') + ' 収録'
+            : dates[0] !== dates.at(-1)
+              ? '複数の基準日'
+              : dates[0]?.replaceAll('-', '/') +
+                (stocks.every((s) => s.source === 'snapshot') ? ' 固定' : ' 時点')}
           <ChevronDown size={15} />
         </button>
       </div>
@@ -245,7 +289,28 @@ export function Explore({ favorites = false }) {
             )}
           </div>
         )}
-        {searching && <div className="analysis-result">分析データのある銘柄　{data.length}件</div>}
+        {searching && <div className="analysis-result">ランキングの検索結果　{data.length}件</div>}
+        <div className="rank-controls">
+          <div className="rank-goals" role="group" aria-label="スコアの評価軸">
+            {objectives.map((label, i) => (
+              <button
+                key={label}
+                aria-pressed={ranking.goal === i}
+                onClick={() => {
+                  ranking.choose(i)
+                  order('score')
+                  rev(false)
+                  more(25)
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button className="rank-note" onClick={() => open('method')}>
+            100点満点 ・「実」は決算実績 <Info size={14} />
+          </button>
+        </div>
         <div className="tabbar">
           {tabs.map((t, i) => (
             <button
@@ -322,21 +387,19 @@ export function Explore({ favorites = false }) {
                       </div>
                     </td>
                     <td>
-                      <DonutScore value={s.score} />
+                      <ScoreBadge s={s} />
                     </td>
                     <td>{money(s.price)}</td>
                     <td className="yield">{pct(s.yld)}</td>
+                    <td>{money(s.last)}</td>
                     <td>{s.streak == null ? '—' : s.streak + '年' + (s.minStreak ? '+' : '')}</td>
                     <td className={tone(s.growth)}>{signed(s.growth)}</td>
-                    <td>{pct(s.payout, 1)}</td>
-                    <td className={tone(s.epsYoY)}>
-                      {s.estimated ? '≈' : ''}
-                      {signed(s.epsYoY)}
-                    </td>
-                    <td className={tone(s.profitYoY)}>{signed(s.profitYoY)}</td>
+                    <td>{shown(s, 'payout')}</td>
+                    <td className={tone(valueOf(s, 'epsYoY'))}>{shown(s, 'epsYoY')}</td>
+                    <td className={tone(valueOf(s, 'profitYoY'))}>{shown(s, 'profitYoY')}</td>
                     <td className={tone(s.hike)}>{signed(s.hike)}</td>
                     <td>{signed(s.draw)}</td>
-                    <td>{numStyle(s.pe)}</td>
+                    <td>{shown(s, 'pe')}</td>
                   </tr>
                 ))}
               </tbody>
@@ -349,33 +412,46 @@ export function Explore({ favorites = false }) {
                     <Identity s={s} />
                   </div>
                   <div className="num">
-                    <b>{pct(s.yld)}</b>
+                    {s.yld != null ? (
+                      <b>{pct(s.yld)}</b>
+                    ) : s.annual?.last != null ? (
+                      <b className="actual-dps">実績配当 {money(s.annual.last)}</b>
+                    ) : s.dps != null ? (
+                      <b className="actual-dps">配当予想 {money(s.dps)}</b>
+                    ) : s.annual?.roe != null ? (
+                      <b className="actual-dps">ROE {pct(s.annual.roe, 1)}</b>
+                    ) : s.annual?.equity != null ? (
+                      <b className="actual-dps">自己資本比率 {pct(s.annual.equity, 1)}</b>
+                    ) : (
+                      <b className="actual-dps">
+                        {s.peerMedian != null ? '業種中央値 ' + s.peerMedian : 'データ不足'}
+                      </b>
+                    )}
                     <small>
-                      {sort === 'score'
-                        ? money(s.price)
-                        : cols[sort] +
-                          ' ' +
-                          (s[sort] == null
-                            ? '—'
-                            : sort === 'price'
-                              ? money(s.price)
-                              : sort === 'streak'
-                                ? s[sort] + '年'
-                                : sort === 'pe'
-                                  ? fmt(s.pe) + '倍'
-                                  : pct(s[sort], 1))}
+                      {sort !== 'score'
+                        ? cols[sort] + ' ' + shown(s, sort)
+                        : s.price != null
+                          ? money(s.price)
+                          : s.source === 'disclosure'
+                            ? s.forecastEnd.slice(0, 7).replace('-', '/') + '期'
+                            : s.annual
+                              ? s.annual.end.slice(0, 7).replace('-', '/') +
+                                (s.annual.interim ? '時点' : '期')
+                              : s.forecastEnd
+                                ? s.forecastEnd.slice(0, 7).replace('-', '/') + '期'
+                                : s.otherMarket || '個別評価なし'}
                     </small>
                   </div>
-                  <DonutScore value={s.score} />
+                  <ScoreBadge s={s} />
                 </div>
               ))}
             </div>
           </div>
         ) : searching && found.length ? (
           <p className="unranked">
-            {found.some((s) => s.source !== 'listing')
+            {found.some((s) => ranking.byCode.has(s.code))
               ? '今の絞り込み条件に合う分析銘柄はありません。'
-              : 'この銘柄の分析データは未収録です。保有登録は上の検索結果からできます。'}{' '}
+              : '採点の対象は国内普通株です。保有登録は上の検索結果からできます。'}{' '}
             <button className="link" onClick={() => open('settings')}>
               データ設定
             </button>
@@ -398,7 +474,7 @@ export function Explore({ favorites = false }) {
         )}
       </section>
       <div className="footnote">
-        年間予想配当は税引前。≈ は前期EPSを逆算した概算値。
+        年間予想配当は税引前。「実」は決算実績、≈ は前期EPSを逆算した概算値。
         <button className="link" onClick={() => open('settings')}>
           データの出典・更新
         </button>
@@ -408,11 +484,12 @@ export function Explore({ favorites = false }) {
   )
 }
 export function Detail({ s, close }) {
-  const { prefs, open, notify, update, stocks } = useApp()
+  const { prefs, open, notify, update, ranking } = useApp()
   const [growth, setGrowth] = useState(5),
     [target, setTarget] = useState(String(prefs.targets[s.code] || 4))
-  const d = score(s, 1)
-  const rank = stocks.filter((x) => x.sector === s.sector && x.score > s.score).length + 1
+  const { evaluation: d, annual: a } = s
+  const goal = ranking.goal
+  const actualOnly = s.source === 'annual'
   const ref = s.refDate ? '比較日 ' + s.refDate : s.source === 'csv' ? 'CSVの基準値' : '過去3年中央値'
   const goalPrice = +target > 0 && s.dps > 0 ? (s.dps * 100) / +target : null
   return (
@@ -423,21 +500,122 @@ export function Detail({ s, close }) {
             {s.name} <Favorite code={s.code} />
           </h2>
           <small>
-            {s.code}　{s.sector} 内 {rank}位 ・ {s.date}
+            {s.code}　{s.otherMarket && s.otherMarket + ' ・ '}
+            {s.sector}
+            {s.sectorRank && ' 内 ' + s.sectorRank + '位 / ' + s.sectorSize + '銘柄'}
+            {s.date && ' ・ ' + s.date}
           </small>
         </div>
-        <DonutScore value={s.score} />
+        <ScoreBadge s={s} />
       </div>
-      <div className="stats">
-        <Metric title="株価" value={money(s.price)} />
-        <Metric title="予想利回り" value={pct(s.yld)} color="accent" />
-        <Metric title="予想年間配当" value={money(s.dps)} />
-      </div>
-      {s.warnings.map((x) => (
-        <p key={x} className="warning">
-          {x}
+      {s.score == null ? (
+        <div className="hint">
+          個別の採点に使えるデータがありません。
+          {s.peerMedian != null && (
+            <p>
+              参考　{s.sector}の中央値 {s.peerMedian}点（{s.sectorSize}銘柄）
+            </p>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="score-summary">
+            <b>
+              {objectives[goal]}　{s.score}点
+            </b>
+            <span>
+              評価できた配点　{d.available} / {d.maximum}
+            </span>
+          </div>
+          <details className="score-parts">
+            <summary>スコアの内訳</summary>
+            {categories.slice(0, -1).map((c, i) => (
+              <div className="split line" key={c}>
+                <span>
+                  {c}
+                  {d.usedAnnual.includes(i) && <small>　決算実績</small>}
+                </span>
+                <b>
+                  {!weights[goal][i]
+                    ? '対象外'
+                    : d.parts[i] == null
+                      ? '中間点 ' + weights[goal][i] / 2 + ' / ' + weights[goal][i]
+                      : d.parts[i] + ' / ' + weights[goal][i]}
+                </b>
+              </div>
+            ))}
+            <p className="subtle">
+              保有株との相性は買い候補で評価します。未取得の項目に配点の半分を入れ、合計を100点満点に換算します。評価できた配点が40点分未満の場合は暫定です。
+            </p>
+          </details>
+        </>
+      )}
+      {actualOnly ? (
+        <div className="hint">
+          株価が未取得のため、買い候補の対象外です。
+          <button className="link" onClick={() => open('universe')}>
+            全銘柄を更新
+          </button>
+        </div>
+      ) : (
+        <div className="stats">
+          <Metric title="株価" value={money(s.price)} />
+          <Metric title="予想利回り" value={pct(s.yld)} color="accent" />
+          <Metric title="予想年間配当" value={money(s.dps)} />
+        </div>
+      )}
+      {s.reference && (
+        <p className="hint">
+          取得した項目では計算できないため、{s.reference.date}開示の会社予想（年間配当{' '}
+          {money(s.reference.dps)}、EPS {money(s.reference.eps)}）を採点に使用しました。
         </p>
-      ))}
+      )}
+      {s.source === 'disclosure' && (
+        <div className="hint">
+          株価は未取得です。買い候補の対象外です。
+          <button className="link" onClick={() => open('universe')}>
+            全銘柄を更新
+          </button>
+        </div>
+      )}
+      {!actualOnly &&
+        s.warnings.map((x) => (
+          <p key={x} className="warning">
+            {x}
+          </p>
+        ))}
+      {a && (actualOnly || d.usedAnnual.length > 0 || s.reportedHistory || s.source === 'disclosure') && (
+        <>
+          <h3>
+            決算実績　{a.end.slice(0, 7).replace('-', '/')}
+            {a.interim ? '時点' : '期'} {a.consolidated == null ? '' : a.consolidated ? '連結' : '単体'}
+          </h3>
+          <div className="gridinfo">
+            {[
+              ['年間配当', money(a.last)],
+              ['配当性向', pct(a.payout, 1)],
+              ['EPS', money(a.eps)],
+              ['EPS成長率', signed(a.epsYoY)],
+              ['純利益成長率', signed(a.profitYoY)],
+              ['ROE', pct(a.roe, 1)],
+              ['自己資本比率', pct(a.equity, 1)],
+              ['実績PER', a.pe ? fmt(a.pe) + '倍' : '—'],
+            ]
+              .filter(([, v]) => v !== '—')
+              .map(([k, v]) => (
+                <div key={k}>
+                  <span>{k}</span>
+                  <b>{v}</b>
+                </div>
+              ))}
+          </div>
+          {a.review && (
+            <p className="warning">
+              配当実績に大きな変動があります。分割・併合等を確認できるまで、実績に基づく増配と配当性向の採点を控えます。
+            </p>
+          )}
+        </>
+      )}
       {s.policy && <p className="good">{s.policy}</p>}
       <DivChart s={s} />
       {s.reportedHistory && (
@@ -454,7 +632,10 @@ export function Detail({ s, close }) {
           ],
           ['予想増配率', signed(s.hike)],
           ['予想配当性向', pct(s.payout, 1)],
-          ...[3, 5, 10].map((y) => [y + '年増配率（年率）', signed(cagr(s.history, y))]),
+          ...[3, 5, 10].map((y) => [
+            y + '年増配率（年率）',
+            s.reportedHistory && a?.review ? '—' : signed(cagr(s.history, y)),
+          ]),
           ['予想PER', s.pe ? fmt(s.pe) + '倍' : '—'],
           ['予想EPS', money(s.eps)],
           ['予想EPS成長率', (s.estimated ? '概算 ' : '') + signed(s.epsYoY)],
@@ -466,12 +647,14 @@ export function Detail({ s, close }) {
           ['純利益成長率（3年）', signed(s.profit3)],
           ['EPS予想の修正率', signed(s.revision)],
           ['FCF配当性向', pct(s.fcfPayout, 1)],
-        ].map(([k, v]) => (
-          <div key={k}>
-            <span>{k}</span>
-            <b>{v}</b>
-          </div>
-        ))}
+        ]
+          .filter(([k, v]) => !actualOnly || (v !== '—' && (k.startsWith('連続') || k.includes('年増配率'))))
+          .map(([k, v]) => (
+            <div key={k}>
+              <span>{k}</span>
+              <b>{v}</b>
+            </div>
+          ))}
       </div>
       {s.refYield > 0 && (
         <div className="hint">
@@ -491,17 +674,7 @@ export function Detail({ s, close }) {
           )}
         </div>
       )}
-      <details>
-        <summary>総合スコアの内訳</summary>
-        {categories.slice(0, -1).map((c, i) => (
-          <div className="split line" key={c}>
-            {c}
-            <b>{d.parts[i] == null ? '対象外' : d.parts[i] + ' / ' + weights[1][i]}</b>
-          </div>
-        ))}
-        <p className="subtle">算出できた項目の合計を100点換算しています。</p>
-      </details>
-      {s.dps > 0 && (
+      {s.dps > 0 && s.price > 0 && (
         <>
           <h3>取得利回りシミュレーション</h3>
           <label className="split">
@@ -572,9 +745,24 @@ export function Detail({ s, close }) {
         </>
       )}
       <p className="subtle">
+        {s.disclosure && (
+          <>
+            {s.disclosure.note}{' '}
+            <a href={s.disclosure.url} target="_blank" rel="noreferrer">
+              {s.disclosure.type}を確認 <ExternalLink size={13} />
+            </a>
+            <br />
+          </>
+        )}
         データ　
         {
           {
+            annual: s.disclosure
+              ? s.disclosure.type
+              : a
+                ? 'EDINETの年次実績（jfinance経由）'
+                : '東証上場銘柄一覧',
+            disclosure: '会社開示の固定例（予想 ' + s.forecastEnd?.slice(0, 7) + '期）',
             snapshot: '公開情報の固定例（2027年3月期予想）',
             jquants: 'J-Quants',
             'market-jq': 'J-Quants 全銘柄・開示直近125日分',
@@ -583,7 +771,9 @@ export function Detail({ s, close }) {
             manual: '手入力',
           }[s.source]
         }
-        。{s.estimated ? '前期EPSは実績配当と丸め後の配当性向から逆算。' : ''}
+        。
+        {!actualOnly && !s.disclosure && d.usedAnnual.length > 0 ? '決算実績はEDINET（jfinance経由）。' : ''}
+        {s.estimated ? '前期EPSは実績配当と丸め後の配当性向から逆算。' : ''}
         「—」は未公表または計算対象外です。
         <br />
         <a href={'https://finance.yahoo.co.jp/quote/' + s.code + '.T'} target="_blank" rel="noreferrer">

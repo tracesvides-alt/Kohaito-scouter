@@ -72,9 +72,9 @@ export function DonutScore({ value }) {
   )
 }
 export function Identity({ s, hideSector = false }) {
-  const { open } = useApp()
+  const { open, ranking } = useApp()
   return (
-    <button className="ident" onClick={() => open(s.source === 'listing' ? 'holding' : 'detail', s.code)}>
+    <button className="ident" onClick={() => open(ranking.byCode.has(s.code) ? 'detail' : 'holding', s.code)}>
       <strong>{s.name}</strong>
       <span>
         {s.code}
@@ -89,9 +89,11 @@ export function Identity({ s, hideSector = false }) {
   )
 }
 export function DivChart({ s, compact = false }) {
-  const values = [...s.history.slice(-5), s.dps],
+  const hasForecast = s.dps != null
+  const values = hasForecast ? [...s.history.slice(-5), s.dps] : s.history.slice(-5),
     max = Math.max(...values.map((x) => x || 0), 1)
-  const year = s.year || Number(s.date.slice(0, 4))
+  if (!values.length) return null
+  const year = s.year || (s.forecastEnd ? Number(s.forecastEnd.slice(0, 4)) - 1 : Number(s.date?.slice(0, 4)))
   return (
     <div className={'chart ' + (compact ? 'compact' : '')} aria-label="年間1株配当金の推移">
       <div className="chartlabel">
@@ -99,14 +101,14 @@ export function DivChart({ s, compact = false }) {
       </div>
       <div className="plot">
         {values.map((n, i) => {
-          const isF = i === values.length - 1
+          const isF = hasForecast && i === values.length - 1
           return (
             <div key={i} className={'bar ' + (isF ? 'forecast' : '')}>
               <div className="column" style={{ height: ((n || 0) / max) * 80 + '%' }}>
                 <b>{fmt(n)}</b>
               </div>
               <span>
-                {year - values.length + 2 + i}
+                {year - values.length + 1 + Number(hasForecast) + i}
                 {isF ? '予' : ''}
               </span>
             </div>

@@ -401,6 +401,17 @@ export function Holding({ code, close, initialQuery = '' }) {
   )
 }
 const colors = ['#6255e8', '#1ab5a5', '#649cf7', '#ecad45', '#dd799e', '#8892b6', '#b980e8', '#398c99']
+function HoldingScore({ code }) {
+  const { ranking, open } = useApp()
+  const row = ranking.byCode.get(code)
+  if (!row || row.score == null) return null
+  return (
+    <button className="held-score" onClick={() => open('detail', code)}>
+      {objectives[ranking.goal]} {row.score}点 ・ {row.label}
+    </button>
+  )
+}
+
 export function Portfolio() {
   const { dividends, p, open, go, prefs } = useApp()
   const { sync } = dividends
@@ -485,7 +496,10 @@ export function Portfolio() {
             </div>
             {p.positions.map((s) => (
               <div className="holdingrow" key={s.code}>
-                <Identity s={s} />
+                <div className="held-stock">
+                  <Identity s={s} />
+                  <HoldingScore code={s.code} />
+                </div>
                 <div className="num">
                   <b>{fmt(s.qty)}株</b>
                   <small>{s.value == null ? '株価未入力' : yenInt(s.value)}</small>

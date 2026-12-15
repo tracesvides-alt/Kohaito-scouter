@@ -5,8 +5,8 @@ import { sources } from './forecast.js'
 import { domestic } from './universe.js'
 
 export function UniverseBar() {
-  const { universe: u, stocks, open } = useApp()
-  const size = stocks.length
+  const { universe: u, stocks, open, ranking } = useApp()
+  const size = ranking.rows.length
   const count = stocks.filter((s) => s.eligible).length
   return (
     <div className="market-status">
@@ -20,15 +20,39 @@ export function UniverseBar() {
           {' ・ '}
           {fmt(size)}銘柄
         </b>
-        <small>
-          {u.busy
-            ? u.progress
-            : u.pending
-              ? '全銘柄の更新を再開できます'
-              : u.active
-                ? '対象 ' + fmt(u.active.total) + '銘柄 ・ 候補の基本条件を満たす ' + fmt(count) + '銘柄'
-                : '未保有の国内株もまとめて比較できます'}
+        {(u.busy || u.pending || u.active) && (
+          <small>
+            {u.busy
+              ? u.progress
+              : u.pending
+                ? '全銘柄の更新を再開できます'
+                : '終値 ' + fmt(stocks.length) + '件 ・ 候補の基本条件を満たす ' + fmt(count) + '銘柄'}
+          </small>
+        )}
+        <small aria-live="polite">
+          {ranking.loading
+            ? '決算実績を読み込み中…'
+            : '東証3市場　' + fmt(ranking.ratedPrimary) + ' / ' + fmt(ranking.primary) + ' 銘柄を採点'}
         </small>
+        {!ranking.loading && (
+          <>
+            <small>うち暫定 {fmt(ranking.provisionalPrimary)}銘柄</small>
+            {size > ranking.primary && (
+              <small>
+                PRO Market・外国株　{fmt(ranking.scored - ranking.ratedPrimary)} /{' '}
+                {fmt(size - ranking.primary)} 銘柄を採点
+              </small>
+            )}
+          </>
+        )}
+        {ranking.incomplete && !ranking.loading && (
+          <small>
+            決算・配当実績の一部を読み込めません。
+            <button className="link" onClick={ranking.reload}>
+              再読み込み
+            </button>
+          </small>
+        )}
       </div>
       <button className="secondary" onClick={() => open('universe')}>
         <RefreshCw />
@@ -102,7 +126,8 @@ export function UniverseDialog({ close }) {
           </section>
         )}
         <div className="forecast-notes">
-          保有・未保有を問わず国内普通株を対象にします。ETFやREITなどは対象外です。完了後、ランキング・買い候補・保有株にまとめて反映します。
+          保有・未保有を問わず東証の普通株を対象にします。PRO
+          Market・外国株の取得可否は取得先によって異なります。ETFやREITなどは対象外です。完了後、ランキング・買い候補・保有株にまとめて反映します。
         </div>
         <div className="fields">
           <label>

@@ -1,0 +1,133 @@
+import { enrich, rankingScore, valid, consecutive, cagr } from './finance.js'
+import disclosures from './disclosures.json' with { type: 'json' }
+import otherMarkets from './other-markets.json' with { type: 'json' }
+import { domestic } from './universe.js'
+
+// All financial results stay in a separate record. A reported DPS is never a forecast.
+export function annualRecord(code, bundle) {
+  const row = bundle.financials?.rows?.[code]
+  const supplement = disclosures[code]
+  if (!row && supplement?.end) return { ...supplement, history: [] }
+  const periods = bundle.history?.rows?.[code] ?? {}
+  const [end, consolidated, eps, epsYoY, profitYoY, roe, equity, pe, dps, payout] = row ?? []
+  const latest = end?.slice(0, 7) ?? Object.keys(periods).sort().at(-1)
+  if (!latest) return null
+  const year = Number(latest.slice(0, 4))
+  const history = []
+  for (let n = year; n > year - 5; n--) {
+    const amount = (n === year ? dps : null) ?? periods[n + latest.slice(4)]
+    if (!valid(amount) || amount < 0) break
+    history.unshift(amount)
+  }
+  const review = history.some((v, i) => {
+    const before = history[i - 1]
+    return v > 0 && before > 0 && (v / before >= 1.8 || v / before <= 0.55)
+  })
+  return {
+    end: end ?? latest,
+    year,
+    history,
+    last: history.at(-1),
+    review,
+    consolidated,
+    eps,
+    epsYoY,
+    profitYoY,
+    roe,
+    equity,
+    pe,
+    payout: review ? null : payout,
+    streak: review ? null : consecutive(history),
+    noCut: review ? null : consecutive(history, true),
+    growth: review ? null : cagr(history, 3),
+  }
+}
+
+export function rankingRows(stocks, bundle, goal, listings = domestic) {
+  const sources = new Map(listings.map((s) => [s.code, s]))
+  for (const s of stocks) sources.set(s.code, s)
+  const byCode = new Map(),
+    groups = new Map()
+  let scored = 0,
+    provisional = 0
+  for (const raw of sources.values()) {
+    const listed = raw.source === 'listing'
+    const annual = annualRecord(raw.code, bundle)
+    const disclosure = disclosures[raw.code]
+    const release = disclosure?.forecast
+    const stock = listed
+      ? enrich(release ? { ...raw, ...release, source: 'disclosure' } : { ...raw, source: 'annual' })
+      : raw
+    const a = annual && { ...annual, sector: stock.sector }
+    let evaluation = rankingScore(stock, goal, a)
+    const useReference = !listed && evaluation.total == null && !!release
+    if (useReference) evaluation = rankingScore(enrich({ ...raw, ...release, price: null }), goal, a)
+    const { total, available } = evaluation
+    const fromHistory = !stock.history.length && a?.history.length > 0 && stock.streak == null
+    const item = {
+      ...stock,
+      annual: a,
+      evaluation,
+      score: total,
+      otherMarket: otherMarkets[stock.code],
+      disclosure: stock.source === 'disclosure' || a?.url || useReference ? disclosure : null,
+      reference: useReference ? release : null,
+      label:
+        total == null
+          ? '未採点'
+          : available < 40
+            ? '暫定'
+            : listed
+              ? '実績'
+              : evaluation.usedAnnual.length
+                ? '併用'
+                : '総合',
+      ...(fromHistory && {
+        year: a.year,
+        history: a.history,
+        last: a.last,
+        streak: a.streak,
+        noCut: a.noCut,
+        growth: a.growth,
+        minStreak: a.streak > 0 && a.streak === a.history.length - 1,
+        reportedHistory: true,
+      }),
+    }
+    byCode.set(item.code, item)
+    if (total == null) continue
+    scored++
+    if (available < 40) provisional++
+    if (!groups.has(item.sector)) groups.set(item.sector, [])
+    groups.get(item.sector).push(item)
+  }
+  // No company evidence means no company score or rank. Show a distinct peer reference.
+  for (const group of groups.values()) {
+    group.sort((a, b) => b.score - a.score)
+    let rank
+    group.forEach((s, i) => {
+      if (!i || s.score !== group[i - 1].score) rank = i + 1
+      s.sectorRank = rank
+      s.sectorSize = group.length
+    })
+  }
+  for (const s of byCode.values()) {
+    if (s.score != null) continue
+    const peers = groups.get(s.sector) ?? []
+    if (peers.length >= 3) {
+      const mid = (peers.length - 1) / 2
+      s.peerMedian = Math.round((peers[Math.floor(mid)].score + peers[Math.ceil(mid)].score) / 2)
+      s.sectorSize = peers.length
+    }
+  }
+  const rows = [...byCode.values()]
+  const primary = rows.filter((s) => !s.otherMarket)
+  return {
+    byCode,
+    rows,
+    scored,
+    provisional,
+    primary: primary.length,
+    ratedPrimary: primary.filter((s) => s.score != null).length,
+    provisionalPrimary: primary.filter((s) => s.label === '暫定').length,
+  }
+}

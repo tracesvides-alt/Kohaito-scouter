@@ -13,6 +13,7 @@ sheet = load_workbook(sys.argv[1], read_only=True, data_only=True).active
 rows = iter(sheet.values)
 assert next(rows)[:3] == ("日付", "コード", "銘柄名")
 groups = defaultdict(list)
+other = {}
 seen, dates = set(), set()
 for date, code, name, product, _, industry, *_ in rows:
     if not code:
@@ -20,6 +21,8 @@ for date, code, name, product, _, industry, *_ in rows:
     code = str(code)
     if not re.fullmatch(r"[0-9][0-9A-Z]{3,4}", code) or code in seen:
         raise ValueError(code)
+    if product == 'PRO Market' or '外国株式' in product:
+        other[code] = 'PRO Market' if product == 'PRO Market' else '外国株'
     seen.add(code)
     dates.add(datetime.strptime(str(date), "%Y%m%d").date().isoformat())
     sector = industry.replace("、", "・") if industry != "-" else product
@@ -35,4 +38,6 @@ with out.open("w", encoding="utf-8") as file:
     file.write(",\n".join(dump(sector) + ":[\n" + ",\n".join(map(dump, sorted(rows))) + "\n]"
                             for sector, rows in sorted(groups.items())))
     file.write("\n}}\n")
+out.with_name('other-markets.json').write_text(
+    json.dumps(dict(sorted(other.items())), indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 print(len(seen), "securities,", len(groups), "categories")
