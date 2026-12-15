@@ -5,6 +5,8 @@ import snapshot from './snapshot.json'
 import { useDividends } from './useDividends.js'
 import { useRanking } from './useRanking.js'
 import { useUniverse } from './useUniverse.js'
+import { useSchedule } from './useSchedule.js'
+import { ScheduleDialog } from './Schedule.jsx'
 import { UniverseDialog } from './Universe.jsx'
 import { catalog } from './directory.js'
 import { load, save, storage } from './store.js'
@@ -77,6 +79,7 @@ function App() {
     }
   }, [toast])
   const universe = useUniverse()
+  const schedule = useSchedule(universe, prefs)
   const original = useMemo(
     () => [...new Map([...snapshot, ...Object.values(market)].map((s) => [s.code, s])).values()].map(enrich),
     [market],
@@ -100,6 +103,7 @@ function App() {
   const ctx = {
     ranking,
     universe,
+    schedule,
     original,
     dividends,
     prefs,
@@ -179,6 +183,7 @@ function App() {
       {modal?.type === 'detail' && ranking.byCode.has(modal.code) && (
         <Detail close={close} s={ranking.byCode.get(modal.code)} />
       )}
+      {modal?.type === 'schedule' && <ScheduleDialog close={close} />}
       {modal?.type === 'universe' && <UniverseDialog close={close} />}
       {modal?.type === 'holding' && <Holding close={close} code={modal.code} initialQuery={modal.query} />}
       {modal?.type === 'settings' && <DataPanel close={close} />}

@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { tokyoDay } from './dividends.js'
+import { reserve } from './schedule.js'
 import { access } from './localAccess.js'
-import { japanMarket, zenithMarket } from './universe.js'
+import { domestic, japanMarket, zenithMarket } from './universe.js'
 
 // The live ranking is a single atomic record. Staged pages never replace it on failure.
 export function openCache() {
@@ -58,16 +59,28 @@ async function download(provider, key, params, signal) {
   if (response.status === 429) throw Error('APIの上限に達しました。利用枠の回復後に再開できます。')
   if (!response.ok) throw Error('取得先から応答がありません。時間をおいて再開してください。')
   const data = await response.json()
+  if (zen && params === 'usage') {
+    const remaining = data?.tokens?.remaining
+    if (!Number.isSafeInteger(remaining) || remaining < 0) throw Error('月間の利用枠を確認できません。')
+    return Math.max(0, remaining - 1)
+  }
   if (!Array.isArray(data)) throw Error('データ形式を確認できません。')
   if (!zen) return data
   const next = Number(response.headers.get('X-Next-Offset'))
-  return { rows: data, more: response.headers.get('X-Truncated') === 'true' || next > 0, next }
+  const header = response.headers.get('X-Monthly-Quota-Remaining')
+  return {
+    remaining: header !== null && /^\d+$/.test(header) ? Number(header) : null,
+    rows: data,
+    more: response.headers.get('X-Truncated') === 'true' || next > 0,
+    next,
+  }
 }
 export function useUniverse() {
   const [saved, setSaved] = useState(null)
   const [pending, setPending] = useState(null)
   const [started, enable] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [quota, setQuota] = useState(null)
   const [progress, status] = useState('')
   const [error, fail] = useState('')
   const ctrl = useRef()
@@ -93,6 +106,29 @@ export function useUniverse() {
       ctrl.current?.abort()
     }
   }, [])
+  async function adopt(record, manual) {
+    if (ctrl.current) throw Error('手動更新の完了後にもう一度お試しください。')
+    const cache = await openCache()
+    try {
+      const last = await cache.entry('active')
+      if (
+        !manual &&
+        last &&
+        (!last.on || last.id === record.id || (!last.scheduled && last.asOf >= record.asOf))
+      )
+        return false
+      if (last?.asOf > record.asOf) {
+        if (manual) throw Error('端末に新しい株価があります。表示はそのままにしました。')
+        return false
+      }
+      if (ctrl.current) throw Error('手動更新の完了後にもう一度お試しください。')
+      await cache.entry('active', record)
+      setSaved(record)
+      return true
+    } finally {
+      cache.close()
+    }
+  }
   async function activate(on) {
     if (!saved || ctrl.current) return
     const record = { ...saved, on }
@@ -128,11 +164,26 @@ export function useUniverse() {
       const rate = free ? (provider === 'zenith' ? 10 : 5) : 60
       const times = limits.current[provider]
       let connected = false
+      let remaining = null,
+        floor = 100
+      if (provider === 'zenith') {
+        const link = await cache.entry('schedule-link')
+        if (link)
+          floor = reserve(tokyoDay(), domestic.length, link.codes?.split(',').filter(Boolean).length || 0)
+        const wait = times.at(-rate)
+        if (wait && wait + 61500 > Date.now()) await sleep(wait + 61500 - Date.now(), signal)
+        times.push(Date.now())
+        remaining = await download(provider, key, 'usage', signal)
+        setQuota({ remaining, floor })
+      }
       async function request(id, params, label, reuse = false) {
         signal.throwIfAborted()
         const slot = provider + ':' + id
         const old = await cache.entry(slot)
         if (old && (old.job === job.id || (reuse && old.saved <= job.day))) return old.data
+        const cost = provider === 'zenith' && params.startsWith('earnings-forecast?') ? 1 : 10
+        if (provider === 'zenith' && remaining < floor + cost)
+          throw Error('月間の残量を確保するため停止しました。利用枠の回復後に再開できます。')
         while (true) {
           signal.throwIfAborted()
           const now = Date.now()
@@ -145,6 +196,10 @@ export function useUniverse() {
         times.push(Date.now())
         status(label)
         const data = await download(provider, key, params, signal)
+        if (provider === 'zenith') {
+          remaining = Math.min(remaining - cost, data.remaining ?? Infinity)
+          setQuota({ remaining, floor })
+        }
         if (!connected) {
           await cache.entry('resume', job)
           setPending(job)
@@ -190,10 +245,12 @@ export function useUniverse() {
   }
   return {
     saved,
+    adopt,
     active: saved?.on ? saved : null,
     activate,
     started,
     pending,
+    quota,
     run,
     busy,
     progress,

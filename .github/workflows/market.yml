@@ -1,0 +1,70 @@
+name: Private market updates
+on:
+  schedule:
+    - cron: '23 11 * * 1-5' # 20:23 JST
+    - cron: '17 1 * * 6' # 10:17 JST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'monthly 初回・財務差分 / weekly 全銘柄の終値 / watch 保有・お気に入り'
+        required: true
+        type: choice
+        default: monthly
+        options: [monthly, weekly, watch]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/market.yml', 'scripts/market-sync.mjs', 'scripts/zenith-client.mjs', 'src/schedule.js', 'api/sync.js', 'src/privateSync.js']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm test && npm run build
+      - run: node scripts/market-sync.mjs
+  check-storage:
+    if: github.event_name == 'push' && github.repository == 'tracesvides-alt/Kohaito-scouter'
+    needs: verify
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/market-sync.mjs --probe
+  refresh:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main' && github.repository == 'tracesvides-alt/Kohaito-scouter'
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: kohaito-private
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Update private market snapshot
+        env:
+          MODE: ${{ inputs.mode || 'auto' }}
+          ZENITH_API_KEY: ${{ secrets.ZENITH_API_KEY }}
+        run: node scripts/market-sync.mjs

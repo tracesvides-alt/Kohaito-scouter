@@ -223,6 +223,9 @@ export function Settings({ close }) {
         <RefreshCw />
         全銘柄を更新
       </button>
+      <button className="secondary full" onClick={() => open('schedule')}>
+        自動更新の設定・利用枠
+      </button>
       {universe.active && (
         <p className="hint">
           現在は全銘柄の集計を表示中です。下の個別データ・CSVをランキングに反映するには、全銘柄の更新画面で「固定例・個別データの表示に戻す」を選んでください。
@@ -242,7 +245,7 @@ export function Settings({ close }) {
         </p>
         <p>
           初期表示は国内普通株の決算実績（収録日 {ranking.date ?? '読込中'}
-          ）と2026年12月14日基準の24銘柄の固定例を使います。最新の株価や予想は「全銘柄を更新」で取得してください。保有株・更新データはこの端末のブラウザ内に保存されます。
+          ）と2026年12月14日基準の24銘柄の固定例を使います。最新の株価や予想は「全銘柄を更新」で取得してください。保有株数と取得単価はこの端末に保存します。自動更新に接続すると、保有・お気に入りの銘柄コードと取得結果を暗号化して非公開ストレージに保存します。
         </p>
       </div>
       {(dividends.sync.codes.length > 0 || dividends.sync.auto) && (

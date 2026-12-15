@@ -2218,3 +2218,48 @@ details label {
     font-size: 11px;
   }
 }
+
+.market-actions {
+  display: grid;
+  justify-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.market-actions .link {
+  font-size: 12px;
+  max-width: 140px;
+  white-space: normal;
+}
+.schedule-times {
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+.schedule-times b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.schedule-times div {
+  display: grid;
+  grid-template-columns: 102px auto;
+  gap: 6px;
+}
+.schedule-times strong {
+  color: var(--primary);
+}
+.schedule-form ol {
+  padding-left: 19px;
+  margin: 5px 0 0;
+}
+.schedule-form li + li {
+  margin-top: 6px;
+}
+.schedule-form a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.schedule-form .universe-summary strong {
+  white-space: nowrap;
+}

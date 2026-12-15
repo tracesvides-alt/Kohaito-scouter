@@ -5,7 +5,7 @@ import { sources } from './forecast.js'
 import { domestic } from './universe.js'
 
 export function UniverseBar() {
-  const { universe: u, stocks, open, ranking } = useApp()
+  const { universe: u, stocks, open, ranking, schedule } = useApp()
   const size = ranking.rows.length
   const count = stocks.filter((s) => s.eligible).length
   return (
@@ -54,10 +54,19 @@ export function UniverseBar() {
           </small>
         )}
       </div>
-      <button className="secondary" onClick={() => open('universe')}>
-        <RefreshCw />
-        {u.busy ? '進捗を見る' : u.pending ? '更新を再開' : '全銘柄を更新'}
-      </button>
+      <div className="market-actions">
+        <button className="secondary" onClick={() => open('universe')}>
+          <RefreshCw />
+          {u.busy ? '進捗を見る' : u.pending ? '更新を再開' : '全銘柄を更新'}
+        </button>
+        <button className="link" onClick={() => open('schedule')}>
+          {schedule.error
+            ? '自動更新を確認'
+            : schedule.info
+              ? '自動更新 ・ ' + (schedule.info.asOf || '待機中')
+              : '自動更新を設定'}
+        </button>
+      </div>
     </div>
   )
 }
@@ -163,7 +172,7 @@ export function UniverseDialog({ close }) {
               <b>{fmt(domestic.length)}銘柄 ・ 数千トークンを消費</b>
               <br />
               全銘柄の終値と年間配当を取得後、配当予想がプラスの銘柄の業績予想を照合します。
-              {free ? '数時間かかり、月間の無料枠を超える場合があります。' : ''}
+              {free ? '数時間かかる場合があります。月間の確保分に達する前に停止します。' : ''}
               開示後24時間は反映待ちです。キーは取得先に直接送ります。
             </>
           ) : (
@@ -205,6 +214,11 @@ export function UniverseDialog({ close }) {
               </div>
             )}
           </>
+        )}
+        {zen && u.quota && (
+          <small>
+            前回の残量目安 {fmt(u.quota.remaining)} トークン ・ 確保分 {fmt(u.quota.floor)}
+          </small>
         )}
         {(validation || u.error) && (
           <div className="warning" role="alert">
