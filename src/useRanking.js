@@ -8,7 +8,7 @@ async function readFile(path, check) {
   if (!data.rows || !Object.keys(data.rows).length || (check && data.columns?.join() !== check)) throw Error()
   return data
 }
-export function useRanking(stocks) {
+export function useRanking(stocks, metrics) {
   const [goal, choose] = useState(1)
   const [bundle, set] = useState({})
   const [attempt, retry] = useState(0)
@@ -30,7 +30,10 @@ export function useRanking(stocks) {
       active = false
     }
   }, [attempt])
-  const result = useMemo(() => rankingRows(stocks, bundle, goal), [stocks, bundle, goal])
+  const result = useMemo(
+    () => rankingRows(stocks, { ...bundle, metrics }, goal),
+    [stocks, bundle, metrics, goal],
+  )
   return {
     ...result,
     goal,

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { tokyoDay } from './dividends.js'
 import { reserve } from './schedule.js'
 import { access } from './localAccess.js'
-import { domestic, japanMarket, zenithMarket } from './universe.js'
+import { domestic, japanMarket, zenithMarket, zenithYields } from './universe.js'
 
 // The live ranking is a single atomic record. Staged pages never replace it on failure.
 export function openCache() {
@@ -76,10 +76,13 @@ async function download(provider, key, params, signal) {
   }
 }
 export function useUniverse() {
+  const [metrics, setMetrics] = useState(null)
+  const [yieldJob, setYieldJob] = useState(null)
   const [saved, setSaved] = useState(null)
   const [pending, setPending] = useState(null)
   const [started, enable] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [quickMode, setQuickMode] = useState(false)
   const [quota, setQuota] = useState(null)
   const [progress, status] = useState('')
   const [error, fail] = useState('')
@@ -90,8 +93,15 @@ export function useUniverse() {
     async function load() {
       const c = await openCache()
       try {
-        const [last, job] = await Promise.all([c.entry('active'), c.entry('resume')])
+        const [last, job, yields, queued] = await Promise.all([
+          c.entry('active'),
+          c.entry('resume'),
+          c.entry('yields'),
+          c.entry('yield-resume'),
+        ])
         if (!alive) return
+        if (yields) setMetrics(yields)
+        if (queued && queued.id !== yields?.id) setYieldJob(queued)
         if (last) setSaved(last)
         if (job && job.id !== last?.id) setPending(job)
       } finally {
@@ -143,11 +153,17 @@ export function useUniverse() {
       c?.close()
     }
   }
-  async function run({ provider, key, free = true, resume = false }) {
+  async function run({ provider, key, free = true, resume = false, quick = false }) {
+    if (quick && provider !== 'zenith') return
     if (ctrl.current || !started || !['zenith', 'jquants'].includes(provider)) return
-    const job = resume ? pending : { provider, day: tokyoDay(), id: crypto.randomUUID(), free }
+    const job = resume
+      ? quick
+        ? yieldJob
+        : pending
+      : { provider, day: tokyoDay(), id: crypto.randomUUID(), free }
     if (!job || job.provider !== provider || job.free !== free) return
     const { signal } = (ctrl.current = new AbortController())
+    setQuickMode(quick)
     setBusy(true)
     fail('')
     status('接続中…')
@@ -175,6 +191,8 @@ export function useUniverse() {
         times.push(Date.now())
         remaining = await download(provider, key, 'usage', signal)
         setQuota({ remaining, floor })
+        if (quick && !resume && remaining - floor < Math.ceil(domestic.length / 50) * 10)
+          throw Error('月内の確保分を除くと利用枠が不足しています。利回りの取得は開始していません。')
       }
       async function request(id, params, label, reuse = false) {
         signal.throwIfAborted()
@@ -201,13 +219,26 @@ export function useUniverse() {
           setQuota({ remaining, floor })
         }
         if (!connected) {
-          await cache.entry('resume', job)
-          setPending(job)
+          await cache.entry(quick ? 'yield-resume' : 'resume', job)
+          if (quick) setYieldJob(job)
+          else setPending(job)
           connected = true
         }
         await cache.entry(slot, { job: job.id, saved: job.day, data })
         signal.throwIfAborted()
         return data
+      }
+      if (quick) {
+        // A resumed request can cross a trading day. Each metric keeps its own quote date.
+        const result = await zenithYields({ day: tokyoDay(), request })
+        signal.throwIfAborted()
+        const output = { ...job, ...result }
+        if (metrics?.asOf > result.asOf) throw Error('前回より株価基準日が古いため、更新を見送りました。')
+        await cache.entry('yields', output)
+        setMetrics(output)
+        setYieldJob(null)
+        status(result.count.toLocaleString('ja-JP') + '銘柄の利回りを取得しました。')
+        return
       }
       const runMarket = provider === 'zenith' ? zenithMarket : japanMarket
       let history = {}
@@ -250,6 +281,9 @@ export function useUniverse() {
     activate,
     started,
     pending,
+    yieldJob,
+    quickMode,
+    metrics,
     quota,
     run,
     busy,

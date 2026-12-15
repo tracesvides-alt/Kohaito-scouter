@@ -1,7 +1,7 @@
 import { directory } from './directory.js'
 import { annualEligible } from './dividends.js'
 import { prepare } from './jquants.js'
-import { parsePrices, parseZenith } from './forecast.js'
+import { parsePrices, parseZenith, parseYields } from './forecast.js'
 import { change, consecutive } from './finance.js'
 
 export const domestic = [...directory.values()].filter(annualEligible)
@@ -171,6 +171,7 @@ export function zenithRows(list, prices, disclosures, day) {
       source: 'market-zenith',
       price: price.price,
       date: price.date,
+      monthChange: price.monthChange,
       forecastEnd: f?.period ?? null,
       dividendDate: f?.published ?? null,
       dps: f?.dps ?? null,
@@ -219,11 +220,7 @@ export async function zenithMarket({ day, request, progress, list = domestic, pr
   for (let i = 0; i < list.length; i += 50) {
     const codes = list.slice(i, i + 50).map((s) => s.code)
     const label = '終値 ' + Math.min(i + 50, list.length) + ' / ' + list.length + '銘柄'
-    const data = await request(
-      'prices:' + codes.join(','),
-      'batch-quote-short?symbols=' + codes.join(','),
-      label,
-    )
+    const data = await request('prices:' + codes.join(','), 'batch-quote?symbols=' + codes.join(','), label)
     Object.assign(prices, parsePrices(data.rows, codes, day))
   }
   // Ex-dividend dates precede fiscal year end. Include four completed years and the next annual forecast.
@@ -264,4 +261,20 @@ export async function zenithMarket({ day, request, progress, list = domestic, pr
       .at(-1),
     rows,
   }
+}
+
+export async function zenithYields({ day, request, list = domestic }) {
+  const rows = {}
+  for (let n = 0; n < list.length; n += 50) {
+    const codes = list.slice(n, n + 50).map((s) => s.code)
+    const path = 'batch-key-metrics-latest?symbols=' + codes.join(',')
+    const page = await request(path, path, '利回り ' + (n + codes.length) + ' / ' + list.length + '銘柄')
+    Object.assign(rows, parseYields(page.rows, codes, day))
+  }
+  const dates = Object.values(rows)
+    .map((s) => s.date)
+    .sort()
+  if (!dates.length || dates.length < list.length * 0.5)
+    throw Error('利回りの取得件数が少ないため、前回のデータを維持しました。')
+  return { rows, count: dates.length, asOf: dates.at(-1) }
 }

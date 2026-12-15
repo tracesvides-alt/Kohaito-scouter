@@ -9,8 +9,12 @@ import json
 def build(today, cache):
     directory = json.loads((BASE / 'src/listings.json').read_text(encoding='utf8'))
     codes = {code for rows in directory['groups'].values() for code, _ in rows if len(code) == 4}
-    actuals = {}
-    for year in range(today.year-4, today.year+1):
+    actuals, issuers = {}, {}
+    # Ten increases require at least eleven annual observations. December
+    # reporters may still be on the preceding fiscal year when this job runs.
+    # The screener rejects fiscal years before 2016 with HTTP 400.
+    first_year = max(2016, today.year - 11)
+    for year in range(today.year, first_year - 1, -1):
         if year == today.year and today.month < 4:
             continue
         for row in pages(year, cache):
@@ -20,8 +24,11 @@ def build(today, cache):
             end, value = row['fiscalYearEnd'], row.get('dividendPerShare')
             if end > today.isoformat() or not isinstance(value, (int, float)) or not 0 <= value <= 100000:
                 continue
+            if issuers.setdefault(code, row['edinetCode']) != row['edinetCode']:
+                continue
             actuals.setdefault(code, {})[end[:7]] = value
-    data = {c: periods for c, periods in sorted(actuals.items()) if len(periods) > 1}
+    data = {c: dict(sorted(periods.items())) for c, periods in sorted(actuals.items())
+            if len(periods) > 1 and int(max(periods)[:4]) >= today.year - 2}
     if len(data) < 2200:
         raise ValueError('Annual history coverage check failed')
     source = json.loads((BASE / 'public/annual-dividends.json').read_text(encoding='utf8'))

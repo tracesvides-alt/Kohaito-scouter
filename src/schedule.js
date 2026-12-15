@@ -30,7 +30,7 @@ async function quotes(api, codes, day, prev, all) {
   const prices = {}
   for (let i = 0; i < codes.length; i += 50) {
     const batch = codes.slice(i, i + 50)
-    const { rows } = await api.request('batch-quote-short?symbols=' + batch.join(','), 10)
+    const { rows } = await api.request('batch-quote?symbols=' + batch.join(','), 10)
     Object.assign(prices, parsePrices(rows, batch, day))
   }
   const valid = Object.keys(prices).filter((c) => !prev[c] || prices[c].date >= prev[c].date)
@@ -209,6 +209,7 @@ export function scheduledRows(state, history, day, list = domestic) {
       sector,
       price: price.price,
       date: price.date,
+      monthChange: price.monthChange,
       source: 'market-zenith',
       history: [],
       dps: null,

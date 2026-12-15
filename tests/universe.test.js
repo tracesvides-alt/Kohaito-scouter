@@ -106,7 +106,7 @@ test('ZENITH pages through each interval, requests all equity quotes and checks 
     paths = []
   const request = async (id, path) => {
     const url = new URL('https://example.test/' + path)
-    if (path.startsWith('batch-quote-short')) {
+    if (path.startsWith('batch-quote')) {
       const batch = url.searchParams.get('symbols').split(',')
       assert.ok(batch.length <= 50)
       codes.push(...batch)

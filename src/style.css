@@ -699,6 +699,10 @@ label {
   color: var(--muted);
   font-weight: 450;
 }
+.ident .ticker-code {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .ident i {
   height: 10px;
   width: 1px;
@@ -2200,10 +2204,6 @@ details label {
   white-space: normal;
   text-align: left;
 }
-.mobileitem .num b.actual-dps {
-  font-size: 12px;
-  color: #3e4a64;
-}
 @media (max-width: 720px) {
   .rank-controls {
     padding: 0 14px 9px;
@@ -2262,4 +2262,105 @@ details label {
 }
 .schedule-form .universe-summary strong {
   white-space: nowrap;
+}
+
+.yield-tools,
+.rank-scope,
+.scope-switch,
+.yield-value {
+  display: flex;
+  align-items: center;
+}
+.yield-tools {
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.yield-tools .link {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.rank-scope {
+  padding: 10px 22px;
+  background: #f8f9fd;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.rank-scope small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  flex: 1 1 280px;
+}
+.scope-switch {
+  gap: 6px;
+}
+.scope-switch button {
+  padding: 6px 11px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: #596580;
+  background: white;
+}
+.scope-switch [aria-pressed='true'] {
+  color: var(--primary);
+  border-color: #cdc7ff;
+  background: #efedff;
+}
+.yield-value {
+  gap: 5px;
+  justify-content: flex-end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.yield-value span {
+  font-size: 10px;
+  font-weight: 600;
+}
+.yield-value.historical,
+.mobileitem .num b.historical {
+  color: #395778;
+}
+.yield-missing,
+.mobileitem .num b.yield-missing {
+  color: var(--muted);
+}
+td.yield small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .rank-scope {
+    padding: 10px 14px;
+  }
+  .yield-tools {
+    width: 100%;
+    gap: 6px;
+  }
+  .rank-scope small {
+    font-size: 11px;
+  }
+  .mobileitem .num {
+    max-width: 38%;
+  }
+  .mobileitem .num small {
+    white-space: normal;
+    text-align: right;
+  }
+}
+@media (max-width: 370px) {
+  .yield-tools .rank-note,
+  .yield-tools .link {
+    font-size: 10px;
+  }
+  .mobileitem .yield-value {
+    gap: 3px;
+  }
+  .yield-value span {
+    font-size: 9px;
+  }
 }

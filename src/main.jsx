@@ -94,7 +94,7 @@ function App() {
     for (const s of original) if (prefs.hold[s.code] && !result.has(s.code)) result.set(s.code, s)
     return result
   }, [stocks, original, prefs.hold])
-  const ranking = useRanking(stocks)
+  const ranking = useRanking(stocks, universe.metrics?.rows)
   const dividends = useDividends(all, prefs.hold, ready)
   const p = portfolio(dividends.positions, prefs.hold)
   const marker = alerts(stocks, prefs.targets)
@@ -184,6 +184,7 @@ function App() {
         <Detail close={close} s={ranking.byCode.get(modal.code)} />
       )}
       {modal?.type === 'schedule' && <ScheduleDialog close={close} />}
+      {modal?.type === 'yields' && <UniverseDialog close={close} quick />}
       {modal?.type === 'universe' && <UniverseDialog close={close} />}
       {modal?.type === 'holding' && <Holding close={close} code={modal.code} initialQuery={modal.query} />}
       {modal?.type === 'settings' && <DataPanel close={close} />}

@@ -68,7 +68,12 @@ export function parsePrices(payload, codes, day) {
   const result = {}
   for (const r of rows) {
     if (codes.includes(r?.symbol) && r.found !== false && validPrice(r.price, r.priceDate, day))
-      result[r.symbol] = { price: r.price, date: r.priceDate, provider: 'zenith' }
+      result[r.symbol] = {
+        price: r.price,
+        date: r.priceDate,
+        provider: 'zenith',
+        ...(Number.isFinite(r.changePct1m) && r.changePct1m >= -1 && { monthChange: r.changePct1m * 100 }),
+      }
   }
   return result
 }
@@ -170,4 +175,19 @@ export async function queryData(provider, key, codes, day, signal, priceOnly = f
   if (priceOnly) return parsePrices(await response.json(), codes, day)
   if (Number(response.headers.get('X-TDnet-Embargoed-Count')) > 0) return { note: '開示の反映待ち' }
   return { forecast: parseZenith(await response.json(), code, day) }
+}
+
+// https://zenithcode.net/docs/batch-key-metrics-latest
+// This provider combines forward and trailing dividends. Keep the result separate from a forecast.
+export function parseYields(rows, codes, day) {
+  const entries = {}
+  for (const row of rows) {
+    if (!codes.includes(row?.symbol) || row.found === false || !dateOk(row.priceDate) || row.priceDate > day)
+      continue
+    if (!Number.isFinite(row.dividendYield) || row.dividendYield < 0 || row.dividendCurrency !== 'JPY')
+      continue
+    const value = row.dividendYield * 100
+    if (Number.isFinite(value)) entries[row.symbol] = { date: row.priceDate, value }
+  }
+  return entries
 }

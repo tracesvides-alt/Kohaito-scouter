@@ -1,6 +1,7 @@
 import { enrich, rankingScore, valid, consecutive, cagr } from './finance.js'
 import disclosures from './disclosures.json' with { type: 'json' }
 import otherMarkets from './other-markets.json' with { type: 'json' }
+import { dividendYield } from './rankViews.js'
 import { domestic } from './universe.js'
 
 // All financial results stay in a separate record. A reported DPS is never a forecast.
@@ -13,20 +14,34 @@ export function annualRecord(code, bundle) {
   const latest = end?.slice(0, 7) ?? Object.keys(periods).sort().at(-1)
   if (!latest) return null
   const year = Number(latest.slice(0, 4))
+  const [reportedPayout, reportedPe, checkUnits] = bundle.financials?.yieldInputs?.[code] ?? []
+  const periodYield =
+    valid(reportedPayout) && reportedPayout > 0 && valid(reportedPe) && reportedPe > 0
+      ? reportedPayout / reportedPe
+      : null
+  // Older filings can extend a known streak. Stop at a possible split so a
+  // distant share-count change cannot invalidate the recent five-year window.
+  const discontinuity = (after, before) =>
+    after > 0 && before > 0 && (after / before >= 1.8 || after / before <= 0.55)
   const history = []
-  for (let n = year; n > year - 5; n--) {
+  for (let n = year; n > year - 12; n--) {
     const amount = (n === year ? dps : null) ?? periods[n + latest.slice(4)]
     if (!valid(amount) || amount < 0) break
+    if (history.length >= 5 && discontinuity(history[0], amount)) break
     history.unshift(amount)
   }
   const review = history.some((v, i) => {
     const before = history[i - 1]
-    return v > 0 && before > 0 && (v / before >= 1.8 || v / before <= 0.55)
+    return discontinuity(v, before)
   })
   return {
     end: end ?? latest,
     year,
     history,
+    periodYield,
+    reportedPayout,
+    reportedPe,
+    checkUnits: !!checkUnits,
     last: history.at(-1),
     review,
     consolidated,
@@ -63,10 +78,17 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
     const useReference = !listed && evaluation.total == null && !!release
     if (useReference) evaluation = rankingScore(enrich({ ...raw, ...release, price: null }), goal, a)
     const { total, available } = evaluation
-    const fromHistory = !stock.history.length && a?.history.length > 0 && stock.streak == null
+    const extend =
+      a?.history.length > stock.history.length &&
+      a.year === stock.year &&
+      !a.review &&
+      stock.history.every((v, i) => v === a.history.at(i - stock.history.length)) &&
+      (a.streak ?? -1) > (stock.streak ?? -1)
+    const fromHistory = (!stock.history.length && a?.history.length > 0 && stock.streak == null) || extend
     const item = {
       ...stock,
       annual: a,
+      displayYield: dividendYield(stock, a, bundle.metrics?.[stock.code]),
       evaluation,
       score: total,
       otherMarket: otherMarkets[stock.code],

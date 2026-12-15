@@ -85,6 +85,23 @@ def report(series):
             pe if pe and pe > 0 else None, dps, payout]
 
 
+def yield_inputs(series):
+    # Use two figures from the same parent-only statement. The reported payout
+    # can reflect split adjustments which the displayed unadjusted DPS lacks.
+    current = series[max(series)]
+    single = current.get('standalone')
+    if not single or single['edinetCode'] != current.get('consolidated', single)['edinetCode']:
+        return None
+    ratio, per, eps = (single.get(field) for field in ('payoutRatio', 'per', 'eps'))
+    amount = single.get('dividendPerShare')
+    if not all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0
+               for v in (per, eps, ratio, amount)):
+        return None
+    # Flag incompatible per-share units. Never use those historical yen amounts with a recent quote.
+    mismatch = abs(amount - eps * ratio) > max(1, amount * .05)
+    return [percent(ratio), per, int(mismatch)]
+
+
 def build(today, cache):
     directory = json.loads((BASE / 'src/listings.json').read_text(encoding='utf8'))
     codes = {c for sector, rows in directory['groups'].items()
@@ -107,11 +124,16 @@ def build(today, cache):
     reports = {c: report(s) for c, s in sorted(companies.items()) if max(s) >= earliest}
     if len(reports) < 3300:
         raise ValueError('Unexpectedly low coverage')
+    inputs = {c: value for c in reports if (value := yield_inputs(companies[c]))}
+    if len(inputs) < 2200:
+        raise ValueError('Too few usable dividend ratios')
     source = json.loads((BASE / 'public/annual-dividends.json').read_text(encoding='utf8'))['source']
     result = {'asOf': today.isoformat(), 'source': source,
               'credit': 'EDINET閲覧（提出）サイトをもとに jfinance 作成。高配当スカウターが年次決算を抽出し、成長率・配当性向を計算。',
               'columns': ['end', 'consolidated', 'eps', 'epsGrowth', 'profitGrowth', 'roe',
-                          'equity', 'per', 'dps', 'payout'], 'rows': reports}
+                          'equity', 'per', 'dps', 'payout'], 'rows': reports,
+              'yieldColumns': ['standalonePayoutPct', 'standalonePer', 'checkDpsUnits'],
+              'yieldInputs': inputs}
     (BASE / 'public/fundamentals.json').write_text(
         json.dumps(result, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n', encoding='utf8')
     print(today, len(reports), 'company reports')

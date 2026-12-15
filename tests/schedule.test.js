@@ -21,7 +21,7 @@ function scenario({ budget = 5000, fail, change, partial = false, invalid = fals
       paths.push(path)
       if (fail === path) return Response.json({}, { status: 429 })
       if (path === 'usage') return Response.json({ tokens: { remaining: budget } })
-      if (path === 'batch-quote-short')
+      if (path === 'batch-quote')
         return Response.json(
           partial
             ? []
@@ -78,7 +78,7 @@ test('weekly covers every symbol, only first Saturday takes monthly data, prices
   const old = await initial()
   const result = await updateMarket({ api, day: '2027-01-09', old })
   assert.equal(result.count, domestic.length)
-  assert.equal(paths.filter((x) => x === 'batch-quote-short').length, Math.ceil(domestic.length / 50))
+  assert.equal(paths.filter((x) => x === 'batch-quote').length, Math.ceil(domestic.length / 50))
   assert.equal(paths.length, 1 + Math.ceil(domestic.length / 50))
   assert.equal(old.finance['3402'].eps, 100)
   assert.equal(scheduledRows(old, {}, day, list)[0].dps, 40)
@@ -111,7 +111,7 @@ test('rejects incomplete or quota-limited batches and keeps previous good state'
   const old = await initial()
   for (const [params, status] of [
     [{ partial: true }, 'coverage'],
-    [{ fail: 'batch-quote-short' }, 'rate'],
+    [{ fail: 'batch-quote' }, 'rate'],
     [{ budget: 110 }, 'budget'],
   ]) {
     const { api, paths } = scenario(params)

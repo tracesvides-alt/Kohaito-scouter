@@ -55,7 +55,7 @@ export function UniverseBar() {
         )}
       </div>
       <div className="market-actions">
-        <button className="secondary" onClick={() => open('universe')}>
+        <button className="secondary" onClick={() => open(u.busy && u.quickMode ? 'yields' : 'universe')}>
           <RefreshCw />
           {u.busy ? '進捗を見る' : u.pending ? '更新を再開' : '全銘柄を更新'}
         </button>
@@ -70,21 +70,24 @@ export function UniverseBar() {
     </div>
   )
 }
-export function UniverseDialog({ close }) {
+export function UniverseDialog({ close, quick = false }) {
   const {
     universe: u,
     dividends: { sync },
     stocks,
   } = useApp()
-  const [choice, setChoice] = useState(u.pending?.provider || sync.auto || u.saved?.provider || 'jquants')
-  const [free, setFree] = useState(u.pending?.free ?? u.saved?.free ?? true)
+  const pending = quick ? u.yieldJob : u.pending
+  const [choice, setChoice] = useState(
+    quick ? 'zenith' : pending?.provider || sync.auto || u.saved?.provider || 'jquants',
+  )
+  const [free, setFree] = useState(pending?.free ?? (quick ? true : (u.saved?.free ?? true)))
   const [useSaved, setUseSaved] = useState(true)
   const [validation, message] = useState('')
   const field = useRef()
   const source = sources[choice]
   const zen = choice === 'zenith'
   const saved = sync.auto === choice && useSaved
-  const resume = u.pending?.provider === choice && u.pending?.free === free
+  const resume = pending?.provider === choice && pending?.free === free
   const blocked = u.busy || !u.started || sync.busy
   function start(restart) {
     const key = saved ? '' : field.current?.value.trim() || ''
@@ -92,7 +95,7 @@ export function UniverseDialog({ close }) {
       return message('取得先とAPIキーを確認してください。')
     if (field.current) field.current.value = ''
     message('')
-    u.run({ provider: choice, key, free, resume: resume && !restart })
+    u.run({ quick, provider: choice, key, free, resume: resume && !restart })
   }
   const stats = u.active && {
     prices: stocks.length,
@@ -101,9 +104,14 @@ export function UniverseDialog({ close }) {
     eligible: stocks.filter((s) => s.eligible).length,
   }
   return (
-    <Dialog title="全銘柄を更新" close={close}>
+    <Dialog title={quick ? '配当利回りを更新' : '全銘柄を更新'} close={close}>
       <div className="stack forecast-form">
-        {stats && (
+        {quick && u.metrics && (
+          <div className="sync-state">
+            取得済み　{fmt(u.metrics.count)}銘柄 ・ 最新の基準日 {u.metrics.asOf}
+          </div>
+        )}
+        {!quick && stats && (
           <section className="universe-summary">
             <b>
               {sources[u.active.provider].name} ・ 株価基準日 {u.active.asOf}
@@ -134,15 +142,17 @@ export function UniverseDialog({ close }) {
             </small>
           </section>
         )}
-        <div className="forecast-notes">
-          保有・未保有を問わず東証の普通株を対象にします。PRO
-          Market・外国株の取得可否は取得先によって異なります。ETFやREITなどは対象外です。完了後、ランキング・買い候補・保有株にまとめて反映します。
-        </div>
+        {!quick && (
+          <div className="forecast-notes">
+            保有・未保有を問わず東証の普通株を対象にします。PRO
+            Market・外国株の取得可否は取得先によって異なります。ETFやREITなどは対象外です。完了後、ランキング・買い候補・保有株にまとめて反映します。
+          </div>
+        )}
         <div className="fields">
           <label>
             取得先
             <select
-              disabled={u.busy}
+              disabled={u.busy || quick}
               value={choice}
               onChange={(e) => {
                 setChoice(e.target.value)
@@ -167,7 +177,16 @@ export function UniverseDialog({ close }) {
           </label>
         </div>
         <div className="forecast-notes">
-          {zen ? (
+          {quick ? (
+            <>
+              <b>
+                {fmt(domestic.length)}銘柄 ・ 最大{fmt(Math.ceil(domestic.length / 50) * 10 + 1)}
+                トークン（再試行を除く）
+              </b>
+              <br />
+              直近の終値を使った配当利回りを一括取得します。再開時は銘柄ごとに基準日が異なる場合があります。最新期の会社予想がある場合は予想を含み、なければ実績を使います。「最新期」と表示し、予想配当やスコアは変更しません。Freeでは約8分です。
+            </>
+          ) : zen ? (
             <>
               <b>{fmt(domestic.length)}銘柄 ・ 数千トークンを消費</b>
               <br />
@@ -220,12 +239,12 @@ export function UniverseDialog({ close }) {
             前回の残量目安 {fmt(u.quota.remaining)} トークン ・ 確保分 {fmt(u.quota.floor)}
           </small>
         )}
-        {(validation || u.error) && (
+        {(validation || (u.quickMode === quick && u.error)) && (
           <div className="warning" role="alert">
             {validation || u.error}
           </div>
         )}
-        {u.progress && (
+        {(u.busy || u.quickMode === quick) && u.progress && (
           <div className="sync-state" role="status">
             {u.progress}
           </div>
@@ -241,22 +260,22 @@ export function UniverseDialog({ close }) {
         ) : (
           <>
             {sync.busy && <small>保有株の更新が完了したら開始できます。</small>}
-            {u.pending && (
+            {pending && (
               <small>
-                {sources[u.pending.provider].name}（{u.pending.day}開始）の途中データがあります。
+                {sources[pending.provider].name}（{pending.day}開始）の途中データがあります。
                 {resume ? '' : '別条件で開始すると再開用データを置き換えます。'}
               </small>
             )}
             <button className="primary full" disabled={blocked} onClick={() => start(false)}>
               <RefreshCw />
-              {resume ? '続きから取得' : '全銘柄の取得を開始'}
+              {resume ? '続きから取得' : quick ? '利回りの取得を開始' : '全銘柄の取得を開始'}
             </button>
             {resume && (
               <button className="link" disabled={blocked} onClick={() => start(true)}>
                 最初から取得し直す
               </button>
             )}
-            {u.saved && (
+            {!quick && u.saved && (
               <button className="secondary full" onClick={() => u.activate(!u.active)}>
                 {u.active ? '固定例・個別データの表示に戻す' : '前回の全銘柄データを表示'}
               </button>

@@ -77,7 +77,7 @@ export function Identity({ s, hideSector = false }) {
     <button className="ident" onClick={() => open(ranking.byCode.has(s.code) ? 'detail' : 'holding', s.code)}>
       <strong>{s.name}</strong>
       <span>
-        {s.code}
+        <span className="ticker-code">{s.code}</span>
         {!hideSector && (
           <>
             {' '}
