@@ -2364,3 +2364,167 @@ td.yield small {
     font-size: 9px;
   }
 }
+
+/* Company and segment disclosures in the stock detail dialog */
+.company-profile {
+  margin: 18px 0;
+  padding: 15px 16px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(180deg, #f8f9ff, white 128px);
+}
+.company-title,
+.company-sources,
+.segment-row,
+.segment-best {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.company-title,
+.company-sources {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.company-title h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  margin: 0;
+}
+.company-title svg,
+.company-link {
+  color: var(--primary);
+}
+.company-profile a,
+.company-link {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+.company-link[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.company-text p,
+.candidate-business {
+  font-size: 13px;
+  color: #303d56;
+  margin: 5px 0 8px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.company-text button,
+.company-status button {
+  margin-left: 6px;
+}
+.segments {
+  border-top: 1px solid var(--line);
+  margin: 12px 0 4px;
+  padding-top: 12px;
+}
+.segment-row {
+  font-size: 13px;
+  line-height: 1.45;
+  align-items: baseline;
+}
+.segment-row > :first-child {
+  flex: 1;
+}
+.segment-row > :nth-child(2),
+.segment-row > :nth-child(3),
+.segment-best > :last-child {
+  white-space: nowrap;
+  text-align: right;
+}
+.segment-row > :nth-child(3) {
+  width: 52px;
+}
+.segment-row strong {
+  color: var(--primary);
+}
+.segment-header {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+.segment-entry {
+  margin: 7px 0 10px;
+}
+.segment-track {
+  margin-top: 5px;
+  height: 5px;
+  background: #eeeff8;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.segment-track div {
+  background: #6151e1;
+  height: 100%;
+  border-radius: inherit;
+}
+.segment-entry small {
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+}
+.segment-best {
+  flex-wrap: wrap;
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: #116958;
+  background: #edf9f5;
+  font-size: 13px;
+  gap: 2px 9px;
+  margin: 10px 0 4px;
+}
+.segment-best span {
+  font-size: 12px;
+}
+.segment-best b:first-of-type {
+  flex: 1;
+}
+.segment-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.segment-tags span {
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: #f2f3fa;
+  font-size: 12px;
+}
+.company-sources,
+.company-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+.company-sources {
+  margin-top: 6px;
+  gap: 0 6px;
+}
+.company-sources a {
+  color: #596482;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 550px) {
+  .company-profile {
+    padding: 12px 12px 8px;
+    margin: 14px 0;
+  }
+  .segment-best span {
+    flex-basis: 100%;
+  }
+  .segment-row {
+    gap: 6px;
+  }
+  .company-link {
+    min-height: 34px;
+  }
+}

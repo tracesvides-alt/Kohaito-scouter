@@ -1,3 +1,4 @@
+import { CompanyProfile } from './CompanyProfile.jsx'
 import { rankValue as valueOf, compareRows, tabSort, meetsThreshold } from './rankViews.js'
 import { lookup } from './directory.js'
 import { UniverseBar } from './Universe.jsx'
@@ -552,11 +553,12 @@ export function Detail({ s, close }) {
             {s.code}　{s.otherMarket && s.otherMarket + ' ・ '}
             {s.sector}
             {s.sectorRank && ' 内 ' + s.sectorRank + '位 / ' + s.sectorSize + '銘柄'}
-            {s.date && ' ・ ' + s.date}
+            {s.date && <span style={{ whiteSpace: 'nowrap' }}> ・ {s.date}</span>}
           </small>
         </div>
         <ScoreBadge s={s} />
       </div>
+      {sectors.includes(s.sector) && <CompanyProfile key={s.code} code={s.code} />}
       {s.score == null ? (
         <div className="hint">
           個別の採点に使えるデータがありません。

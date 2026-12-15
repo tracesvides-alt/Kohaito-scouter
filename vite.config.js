@@ -1,3 +1,4 @@
+import company from './api/company.js'
 import { defineConfig } from 'vite'
 import handler from './api/market.js'
 import dividend from './api/dividend.js'
@@ -5,6 +6,7 @@ function mount(server) {
   for (const [path, serve] of [
     ['/api/market', handler],
     ['/api/dividend', dividend],
+    ['/api/company', company],
   ])
     server.middlewares.use(path, async (req, res) => {
       req.query = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams)

@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
+    "api/company.js": {
+      "maxDuration": 30
+    },
     "api/market.js": {
       "maxDuration": 60
     }

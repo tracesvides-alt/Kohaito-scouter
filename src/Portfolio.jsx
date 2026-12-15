@@ -1,3 +1,4 @@
+import { notes } from './companyNotes.js'
 import React, { useState, useMemo } from 'react'
 import {
   Plus,
@@ -838,6 +839,7 @@ export function Suggest() {
                     </div>
                     <DonutScore value={s.detail.total} />
                   </div>
+                  {notes[s.code] && <p className="candidate-business">{notes[s.code]}</p>}
                   <p className="good">
                     {s.opportunity
                       ? '利回りが比較時点の' + fmt(s.mult) + '倍。予想PERも低下。'
