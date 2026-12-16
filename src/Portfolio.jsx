@@ -44,7 +44,7 @@ export function Holding({ code, close, initialQuery = '' }) {
   const estimate = s ? dividends.resolve(s) : null
   const forecast = estimate?.latestForecast ?? estimate?.disclosure
   const listed = s?.source === 'listing'
-  const market = s?.source?.startsWith('market-')
+  const market = s?.source?.startsWith('market-') || !!s?.closeDate
   const hits = useMemo(() => lookup(all, q), [all, q])
   const proposed = normalizeCode(q)
   const isCode = /^[0-9][A-Z0-9]{3,4}$/.test(proposed)
@@ -413,6 +413,32 @@ function HoldingScore({ code }) {
   )
 }
 
+function ActualDividend({ s }) {
+  const { ranking } = useApp()
+  const row = ranking.byCode.get(s.code)
+  const y = row?.displayYield
+  const matched =
+    y?.basis === '実績' &&
+    s.priceDate === y.date &&
+    row.price === s.price &&
+    row.annual?.end === s.actual[0] &&
+    row.annual.last === s.actual[1]
+  return matched ? (
+    <>
+      <b>実績利回り {pct(y.value)}</b>
+      <small>
+        {money(y.adjusted ?? s.actual[1])}/株{y.factor && '（調整後）'}
+      </small>
+      <small>{periodName(s.actual[0])}</small>
+    </>
+  ) : (
+    <>
+      <b>実績 {money(s.actual[1])}/株</b>
+      <small>{periodName(s.actual[0])}</small>
+    </>
+  )
+}
+
 export function Portfolio() {
   const { dividends, p, open, go, prefs } = useApp()
   const { sync } = dividends
@@ -464,7 +490,7 @@ export function Portfolio() {
                 {p.missing > 0 && (
                   <div>
                     年間予想配当が不明な{p.missing}
-                    銘柄は合計から除外しています。実績は当時の1株あたりの金額です。
+                    銘柄は合計から除外しています。実績配当は「調整後」の表示がある場合に株式分割を反映しています。
                   </div>
                 )}
                 {p.missingPrice > 0 && <div>株価がない{p.missingPrice}銘柄は評価額に含めていません。</div>}
@@ -522,8 +548,7 @@ export function Portfolio() {
                     </>
                   ) : s.actual ? (
                     <>
-                      <b>実績 {money(s.actual[1])}/株</b>
-                      <small>{periodName(s.actual[0])}</small>
+                      <ActualDividend s={s} />
                       {(s.disclosure || s.latestForecast) && <small>年間予想未定</small>}
                     </>
                   ) : (

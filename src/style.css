@@ -2528,3 +2528,23 @@ td.yield small {
     min-height: 34px;
   }
 }
+
+.close-info {
+  margin: 4px 0;
+  border: 0;
+}
+.close-info summary {
+  padding: 4px 0;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+.close-info[open] {
+  padding-bottom: 6px;
+  max-width: 32em;
+}
+.close-info .link {
+  font-size: 12px;
+  margin-top: 6px;
+}

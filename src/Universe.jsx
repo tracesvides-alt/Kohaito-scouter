@@ -2,17 +2,20 @@ import React, { useState, useRef } from 'react'
 import { RefreshCw, Pause, ExternalLink } from 'lucide-react'
 import { useApp, Dialog, fmt } from './ui.jsx'
 import { sources } from './forecast.js'
+import { closeSource } from './closePrices.js'
 import { domestic } from './universe.js'
 
 export function UniverseBar() {
-  const { universe: u, stocks, open, ranking, schedule } = useApp()
+  const { universe: u, stocks, open, ranking, schedule, closing } = useApp()
+  const daily = closing.data
+  const applied = daily && stocks.filter((s) => s.closeDate === daily.date).length
   const size = ranking.rows.length
   const count = stocks.filter((s) => s.eligible).length
   return (
     <div className="market-status">
       <div>
         <b>
-          {u.active
+          {u.active || daily
             ? '全銘柄の集計'
             : stocks.every((s) => s.source === 'snapshot')
               ? '初期データ'
@@ -20,6 +23,37 @@ export function UniverseBar() {
           {' ・ '}
           {fmt(size)}銘柄
         </b>
+        {closing.busy && <small role="status">終値を反映中…</small>}
+        {closing.status && <small role="alert">{closing.status}</small>}
+        {daily && (
+          <details className="close-info">
+            <summary>
+              {daily.date.slice(5).replace('-', '/')} 終値　{fmt(applied)}銘柄に反映
+            </summary>
+            <small>
+              {daily.date} 引け後 ・{' '}
+              <a href={closeSource} target="_blank" rel="noreferrer">
+                テクニカル投資研究会
+              </a>
+            </small>
+            <small>
+              終値あり {fmt(Object.keys(daily.prices).length)}銘柄。終値なし {fmt(daily.noTrade.length)}
+              銘柄は前回値があれば維持します。手入力・CSVと同日以降の株価を優先します。
+            </small>
+            {!ranking.loading && (
+              <small>
+                今回の終値で計算した利回り　予想{' '}
+                {fmt(ranking.rows.filter((s) => s.closeDate && s.displayYield?.basis === '予想').length)}銘柄
+                ・ 実績{' '}
+                {fmt(ranking.rows.filter((s) => s.closeDate && s.displayYield?.basis === '実績').length)}銘柄
+              </small>
+            )}
+            <small>このブラウザでのみ使用します。会社予想は別途取得したデータです。</small>
+            <button className="link" disabled={closing.busy} onClick={closing.clear}>
+              今回の終値を外す
+            </button>
+          </details>
+        )}
         {(u.busy || u.pending || u.active) && (
           <small>
             {u.busy
@@ -74,7 +108,7 @@ export function UniverseDialog({ close, quick = false }) {
   const {
     universe: u,
     dividends: { sync },
-    stocks,
+    baseStocks: stocks,
   } = useApp()
   const pending = quick ? u.yieldJob : u.pending
   const [choice, setChoice] = useState(

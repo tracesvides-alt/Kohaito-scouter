@@ -106,12 +106,12 @@ export function applyQuote(stock, quote, day) {
   const previous =
     stock.disclosure?.published ??
     (stock.source === 'jquants' || stock.source?.startsWith('market-')
-      ? (stock.dividendDate ?? stock.date)
+      ? (stock.dividendDate ?? (stock.source === 'market-close' ? null : stock.date))
       : null)
   const staleSnapshot =
     stock.source === 'snapshot' &&
     stock.dps != null &&
-    (f?.provider === 'jquants' ? close?.date : quote.checked) < stock.date
+    (f?.provider === 'jquants' ? close?.date : quote.checked) < (stock.dividendDate ?? stock.date)
   if (
     validForecast(f, day) &&
     (!previous || f.published >= previous) &&

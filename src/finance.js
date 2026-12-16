@@ -62,7 +62,14 @@ export function enrich(row) {
   const draw = change(row.price, row.high),
     mult = ratio(yld, row.refYield)
   const warnings = []
-  if (!row.dps) warnings.push(row.dps === 0 ? '無配' : '配当未定')
+  if (!row.dps)
+    warnings.push(
+      row.dps === 0
+        ? '無配'
+        : row.source === 'market-close' && !row.filingUrl
+          ? '年間配当の会社予想は未取得です。'
+          : '配当未定',
+    )
   if (hike < 0) warnings.push('減配予想')
   if (row.revision < -5) warnings.push('EPS予想を5%超下方修正')
   if (row.eps != null && row.eps <= 0) warnings.push('赤字・利益ゼロ予想')

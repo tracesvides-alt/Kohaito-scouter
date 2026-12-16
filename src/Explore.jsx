@@ -1,6 +1,7 @@
 import { CompanyProfile } from './CompanyProfile.jsx'
 import { rankValue as valueOf, compareRows, tabSort, meetsThreshold } from './rankViews.js'
 import { lookup } from './directory.js'
+import { closeSource } from './closePrices.js'
 import { UniverseBar } from './Universe.jsx'
 import React, { useState, useMemo } from 'react'
 import {
@@ -70,6 +71,7 @@ function subtitle(s, sort) {
   }
   if (sort !== 'score' && sort !== 'yld') return cols[sort] + ' ' + shown(s, sort)
   const y = s.displayYield
+  if (s.closeDate && y?.basis !== '最新期') return money(s.price)
   if (y?.basis === '期末参考') return y.date.slice(0, 7).replace('-', '/') + '期'
   if (y?.basis === '最新期') return y.date.replaceAll('-', '/')
   if (!y)
@@ -466,7 +468,10 @@ export function Explore({ favorites = false }) {
                         <small>{s.displayYield.date.slice(0, 7).replace('-', '/')}期</small>
                       )}
                     </td>
-                    <td>{money(s.last ?? s.annual?.last)}</td>
+                    <td>
+                      {money(s.displayYield?.adjusted ?? s.last ?? s.annual?.last)}
+                      {s.displayYield?.factor && <small>分割調整後</small>}
+                    </td>
                     <td>{s.streak == null ? '—' : s.streak + '年' + (s.minStreak ? '+' : '')}</td>
                     <td className={tone(s.growth)}>{signed(s.growth)}</td>
                     <td>{shown(s, 'payout')}</td>
@@ -540,6 +545,7 @@ export function Detail({ s, close }) {
   const { evaluation: d, annual: a } = s
   const goal = ranking.goal
   const actualOnly = s.source === 'annual'
+  const priceOnly = s.source === 'market-close' && !s.filingUrl
   const ref = s.refDate ? '比較日 ' + s.refDate : s.source === 'csv' ? 'CSVの基準値' : '過去3年中央値'
   const goalPrice = +target > 0 && s.dps > 0 ? (s.dps * 100) / +target : null
   return (
@@ -611,6 +617,23 @@ export function Detail({ s, close }) {
           倍で概算。現在の株価での利回りは未確認です。
         </div>
       )}
+      {s.displayYield?.basis === '実績' && (
+        <div className="hint">
+          {a.end.slice(0, 7).replace('-', '/')}期の年間配当 {money(a.last)}
+          {s.displayYield.factor && (
+            <>
+              {' '}
+              ÷{' '}
+              <a href="https://www.traders.co.jp/stock_data/split" target="_blank" rel="noreferrer">
+                株式分割 {fmt(s.displayYield.factor)}倍
+              </a>{' '}
+              ＝ {money(s.displayYield.adjusted)}
+            </>
+          )}
+          <br />
+          実績利回りはこの配当と{s.date}の終値で計算しています。
+        </div>
+      )}
       {s.displayYield?.basis === '最新期' && (
         <div className="hint">
           最新期の配当利回り　{pct(s.displayYield.value)}（{s.displayYield.date}終値）
@@ -656,38 +679,43 @@ export function Detail({ s, close }) {
             {x}
           </p>
         ))}
-      {a && (actualOnly || d.usedAnnual.length > 0 || s.reportedHistory || s.source === 'disclosure') && (
-        <>
-          <h3>
-            決算実績　{a.end.slice(0, 7).replace('-', '/')}
-            {a.interim ? '時点' : '期'} {a.consolidated == null ? '' : a.consolidated ? '連結' : '単体'}
-          </h3>
-          <div className="gridinfo">
-            {[
-              ['年間配当', money(a.last)],
-              ['配当性向', pct(a.payout, 1)],
-              ['EPS', money(a.eps)],
-              ['EPS成長率', signed(a.epsYoY)],
-              ['純利益成長率', signed(a.profitYoY)],
-              ['ROE', pct(a.roe, 1)],
-              ['自己資本比率', pct(a.equity, 1)],
-              ['実績PER', a.pe ? fmt(a.pe) + '倍' : '—'],
-            ]
-              .filter(([, v]) => v !== '—')
-              .map(([k, v]) => (
-                <div key={k}>
-                  <span>{k}</span>
-                  <b>{v}</b>
-                </div>
-              ))}
-          </div>
-          {a.review && (
-            <p className="warning">
-              配当実績に大きな変動があります。分割・併合等を確認できるまで、実績に基づく増配と配当性向の採点を控えます。
-            </p>
-          )}
-        </>
-      )}
+      {a &&
+        (actualOnly ||
+          s.source === 'market-close' ||
+          d.usedAnnual.length > 0 ||
+          s.reportedHistory ||
+          s.source === 'disclosure') && (
+          <>
+            <h3>
+              決算実績　{a.end.slice(0, 7).replace('-', '/')}
+              {a.interim ? '時点' : '期'} {a.consolidated == null ? '' : a.consolidated ? '連結' : '単体'}
+            </h3>
+            <div className="gridinfo">
+              {[
+                ['年間配当', money(a.last)],
+                ['配当性向', pct(a.payout, 1)],
+                ['EPS', money(a.eps)],
+                ['EPS成長率', signed(a.epsYoY)],
+                ['純利益成長率', signed(a.profitYoY)],
+                ['ROE', pct(a.roe, 1)],
+                ['自己資本比率', pct(a.equity, 1)],
+                ['実績PER', a.pe ? fmt(a.pe) + '倍' : '—'],
+              ]
+                .filter(([, v]) => v !== '—')
+                .map(([k, v]) => (
+                  <div key={k}>
+                    <span>{k}</span>
+                    <b>{v}</b>
+                  </div>
+                ))}
+            </div>
+            {a.review && (
+              <p className="warning">
+                配当実績に大きな変動があります。分割・併合等を確認できるまで、実績に基づく増配と配当性向の採点を控えます。
+              </p>
+            )}
+          </>
+        )}
       {s.policy && <p className="good">{s.policy}</p>}
       <DivChart s={s} />
       {s.reportedHistory && (
@@ -721,7 +749,10 @@ export function Detail({ s, close }) {
           ['EPS予想の修正率', signed(s.revision)],
           ['FCF配当性向', pct(s.fcfPayout, 1)],
         ]
-          .filter(([k, v]) => !actualOnly || (v !== '—' && (k.startsWith('連続') || k.includes('年増配率'))))
+          .filter(
+            ([k, v]) =>
+              (!actualOnly && !priceOnly) || (v !== '—' && (k.startsWith('連続') || k.includes('年増配率'))),
+          )
           .map(([k, v]) => (
             <div key={k}>
               <span>{k}</span>
@@ -827,6 +858,22 @@ export function Detail({ s, close }) {
             <br />
           </>
         )}
+        {s.closeDate && (
+          <>
+            <a href={closeSource} target="_blank" rel="noreferrer">
+              {s.closeDate} 終値 ・ テクニカル投資研究会 <ExternalLink size={13} />
+            </a>
+            <br />
+          </>
+        )}
+        {s.filingUrl && (
+          <>
+            <a href={s.filingUrl} target="_blank" rel="noreferrer">
+              {s.dividendDate} 会社開示を確認 <ExternalLink size={13} />
+            </a>
+            <br />
+          </>
+        )}
         データ　
         {
           {
@@ -838,6 +885,7 @@ export function Detail({ s, close }) {
             disclosure: '会社開示の固定例（予想 ' + s.forecastEnd?.slice(0, 7) + '期）',
             snapshot: '公開情報の固定例（2027年3月期予想）',
             jquants: 'J-Quants',
+            'market-close': s.filingUrl ? '会社開示' : '東証上場銘柄一覧',
             'market-jq': 'J-Quants 全銘柄・開示直近125日分',
             'market-zenith': 'ZENITH Code 全銘柄',
             csv: 'CSV',

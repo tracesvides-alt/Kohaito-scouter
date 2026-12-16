@@ -16,8 +16,27 @@ export function dividendYield(s, annual, metric) {
   if (!end || annual.interim || (dated && s.date < end)) return null
   const amount = annual.last
   const recent = dated && Date.parse(s.date) - Date.parse(end) <= 450 * 86400000
-  if (recent && valid(amount) && amount >= 0 && !s.review && !annual.review && !annual.checkUnits) {
-    return { value: (amount / s.price) * 100, basis: '実績', date: s.date }
+  // A discontinuity in older years blocks growth calculations. For this close,
+  // a matching annual DPS, EPS and payout can still verify the latest unit.
+  const checked = s.closeDate && annual.periodYield > 0 && !annual.checkUnits
+  if (
+    recent &&
+    valid(amount) &&
+    amount >= 0 &&
+    !s.review &&
+    (!annual.review || checked) &&
+    !annual.checkUnits
+  ) {
+    const factor = (s.splits ?? []).reduce(
+      (acc, [effective, ratio]) => (effective > end && effective <= s.date ? acc * ratio : acc),
+      1,
+    )
+    return {
+      value: (amount / factor / s.price) * 100,
+      basis: '実績',
+      date: s.date,
+      ...(factor !== 1 && { factor, adjusted: amount / factor }),
+    }
   }
   if (valid(annual.periodYield) && annual.periodYield >= 0)
     return { value: annual.periodYield, basis: '期末参考', date: end }
@@ -25,7 +44,7 @@ export function dividendYield(s, annual, metric) {
 }
 
 export function rankValue(s, key) {
-  if (key === 'last') return s.last ?? s.annual?.last
+  if (key === 'last') return s.displayYield?.adjusted ?? s.last ?? s.annual?.last
   if (key === 'yld') return s.displayYield?.value ?? null
   if (['payout', 'epsYoY', 'profitYoY', 'pe'].includes(key)) return s[key] ?? s.annual?.[key]
   return s[key]

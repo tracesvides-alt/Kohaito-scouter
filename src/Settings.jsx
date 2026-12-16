@@ -105,7 +105,19 @@ export function Alerts({ close }) {
   )
 }
 export function Settings({ close }) {
-  const { dividends, ranking, original: stocks, universe, prefs, replace, notify, put, p, open } = useApp()
+  const {
+    dividends,
+    ranking,
+    original: stocks,
+    universe,
+    closing,
+    prefs,
+    replace,
+    notify,
+    put,
+    p,
+    open,
+  } = useApp()
   const [note, message] = useState(''),
     [busy, running] = useState(false),
     [query, setQuery] = useState(''),
@@ -237,6 +249,12 @@ export function Settings({ close }) {
       <button className="secondary full" onClick={() => open('schedule')}>
         自動更新の設定・利用枠
       </button>
+      {closing.data && (
+        <p className="hint">
+          {closing.data.date}{' '}
+          の終値をこのブラウザに読み込みました。手入力・CSVと同日以降の株価を優先しています。「銘柄を探す」の終値の欄で反映件数の確認と取り消しができます。
+        </p>
+      )}
       {universe.active && (
         <p className="hint">
           現在は全銘柄の集計を表示中です。下の個別データ・CSVをランキングに反映するには、全銘柄の更新画面で「固定例・個別データの表示に戻す」を選んでください。

@@ -4,6 +4,8 @@ import { Bell, Search, Wallet, Star, Radar, Settings, Database, Info } from 'luc
 import snapshot from './snapshot.json'
 import { useDividends } from './useDividends.js'
 import { useRanking } from './useRanking.js'
+import { withCloses } from './closePrices.js'
+import { useCloses } from './useCloses.js'
 import { useUniverse } from './useUniverse.js'
 import { useSchedule } from './useSchedule.js'
 import { ScheduleDialog } from './Schedule.jsx'
@@ -84,10 +86,12 @@ function App() {
     () => [...new Map([...snapshot, ...Object.values(market)].map((s) => [s.code, s])).values()].map(enrich),
     [market],
   )
-  const stocks = useMemo(
+  const closing = useCloses()
+  const baseStocks = useMemo(
     () => (universe.active ? universe.active.rows.map(enrich) : original),
     [original, universe.active],
   )
+  const stocks = useMemo(() => withCloses(baseStocks, closing.data), [baseStocks, closing.data])
   const all = useMemo(() => {
     const result = catalog(stocks, prefs.hold)
     // Keep custom holdings accessible if they do not trade in the selected universe.
@@ -102,6 +106,8 @@ function App() {
     .join(',')
   const ctx = {
     ranking,
+    closing,
+    baseStocks,
     universe,
     schedule,
     original,

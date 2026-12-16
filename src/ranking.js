@@ -99,7 +99,7 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
           ? '未採点'
           : available < 40
             ? '暫定'
-            : listed
+            : listed || (stock.source === 'market-close' && !stock.filingUrl)
               ? '実績'
               : evaluation.usedAnnual.length
                 ? '併用'
