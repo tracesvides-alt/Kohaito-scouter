@@ -281,7 +281,18 @@ export function simulate(p, s, budget, unit, cap = 0) {
     afterYield: p.missingPrice || p.missing ? null : ((p.income + inc) / (p.value + cost || 1)) * 100,
   }
 }
-export function recommend(stocks, p, options, day = tokyoDay()) {
+export function stabilityCheck(s) {
+  const checks = [
+    ['非減配年数', s.noCut, (v) => v >= 3],
+    ['配当性向', s.payout, (v) => v >= 0 && v <= 80],
+    ['高値比', s.draw, (v) => v >= -40 && v <= 0],
+  ]
+  if (s.vol != null) checks.push(['年率変動率', s.vol, (v) => v >= 0 && v <= 40])
+  const missing = checks.filter(([, v]) => !valid(v)).map(([k]) => k)
+  const failed = checks.some(([, v, test]) => valid(v) && !test(v))
+  return { status: failed ? 'fail' : missing.length ? 'unknown' : 'pass', missing }
+}
+export function recommend(stocks, p, options, day = tokyoDay(), unverified) {
   const { goal, budget, unit, scope, cap, max, exclude = [] } = options
   if (![0, 1, 2].includes(goal) || !valid(budget) || budget <= 0 || ![1, 100].includes(unit)) return []
   if (cap && (p.missingPrice || p.missing)) return []
@@ -292,10 +303,15 @@ export function recommend(stocks, p, options, day = tokyoDay()) {
     if (!sim.qty || (scope === 'new' && sim.held) || (scope === 'held' && !sim.held)) continue
     if (!sim.held && max && p.positions.length >= max) continue
     if (cap && Math.max(sim.valueShare, sim.incomeShare) > cap + 1e-8) continue
-    if (goal === 0 && (!(s.noCut >= 3) || s.payout > 80 || s.draw < -40 || s.vol > 40)) continue
+    const check = goal === 0 ? stabilityCheck(s) : null
+    if (check?.status === 'fail') continue
     if (goal === 2 && (!(s.epsYoY > 0 || s.eps3 > 0) || s.profitYoY < -15)) continue
     const detail = score(s, goal, sim.fit)
     if (detail.total < 40 || detail.available < 50) continue
+    if (check?.status === 'unknown') {
+      unverified?.push({ code: s.code, name: s.name, missing: check.missing })
+      continue
+    }
     result.push({ ...s, sim, detail })
   }
   return result.sort(

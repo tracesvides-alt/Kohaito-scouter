@@ -14,8 +14,8 @@ function readQuotes() {
       Object.entries(data).filter(
         ([, q]) =>
           record(q) &&
-          dateOk(q.checked) &&
-          Object.hasOwn(sources, q.via) &&
+          ((dateOk(q.checked) && Object.hasOwn(sources, q.via)) ||
+            (!q.forecast && !!q.close && Object.hasOwn(sources, q.close.provider))) &&
           (!q.forecast ||
             (record(q.forecast) &&
               typeof q.forecast.provider === 'string' &&

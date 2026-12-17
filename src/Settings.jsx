@@ -1,3 +1,10 @@
+import { encodeBackup, decodeBackup } from './privateBackup.js'
+import { previousSettings, clearPositions } from './preferences.js'
+import { backupPreview, previewCsv } from './importReview.js'
+import { clearIndividualCache } from './store.js'
+import { deleteAccess } from './localAccess.js'
+import { openCache } from './useUniverse.js'
+import { storageKey } from './useCloses.js'
 import React, { useState, useRef, useEffect } from 'react'
 import { Upload, Download, ExternalLink, ChevronRight, RefreshCw, Pause } from 'lucide-react'
 import { forecastCount } from './dividends.js'
@@ -109,6 +116,9 @@ export function Settings({ close }) {
     dividends,
     ranking,
     original: stocks,
+    stocks: displayed,
+    prefState,
+    schedule,
     universe,
     closing,
     prefs,
@@ -133,6 +143,75 @@ export function Settings({ close }) {
     waiter.current?.()
   }
   useEffect(() => () => stop(), [])
+  const password = useRef()
+  const [working, workingOn] = useState(false)
+  const locked =
+    working ||
+    busy ||
+    universe.busy ||
+    dividends.sync.busy ||
+    dividends.running ||
+    schedule.busy ||
+    closing.busy
+  const catalogCodes = () =>
+    new Set([...directory.keys(), ...ranking.byCode.keys(), ...stocks.map((s) => s.code)])
+  async function perform(task) {
+    if (working) return
+    workingOn(true)
+    try {
+      await task()
+    } catch (e) {
+      message(
+        e.name === 'Error' ? e.message : '処理を完了できませんでした。保存領域とファイルを確認してください。',
+      )
+    } finally {
+      workingOn(false)
+    }
+  }
+  async function backupFile() {
+    const pass = password.current?.value
+    if (!pass && !confirm('保有情報を暗号化せず保存します。自分専用の場所に保管してください。続けますか？'))
+      return
+    const text = await encodeBackup(prefs, pass)
+    download(pass ? 'scouter-encrypted.json' : 'scouter-private.json', text, 'application/json')
+    if (password.current) password.current.value = ''
+  }
+  async function restoreSettings(settings, duplicates = 0) {
+    const summary = backupPreview(prefs, settings, catalogCodes(), duplicates)
+    if (!confirm(summary + '\nこの内容で復元しますか？')) return
+    if (!(await replace(settings))) return
+    notify('復元しました')
+    close()
+  }
+  async function clearLocal(type) {
+    const label = {
+      portfolio:
+        '保有・お気に入り・通知・診断条件と復旧用の控えを削除します。接続中は営業日の同期対象も更新されます。',
+      access:
+        'この端末の個別取得キーと同期資格を削除します。サーバー側の監視銘柄も削除する場合は先に「自動更新」から接続を解除してください。',
+      cache:
+        '取得した株価・決算・予想・専用リンクの終値・途中データを削除します。保有情報とCSVは残ります。自動更新を設定中の場合は再取得されます。',
+    }[type]
+    if (!confirm(label + '\n他のタブを閉じてから実行してください。元に戻せません。続けますか？')) return
+    if (type === 'portfolio') await clearPositions(prefState)
+    else {
+      const db = await openCache()
+      try {
+        if (type === 'access') {
+          await deleteAccess()
+          await db.entry('schedule-link', null)
+        } else {
+          await db.clearMarket()
+          await clearIndividualCache()
+          for (const k of ['kohaito_forecasts_v1', 'kohaito_annual_v1', storageKey])
+            localStorage.removeItem(k)
+        }
+      } finally {
+        db.close()
+      }
+    }
+    location.reload()
+  }
   async function upload(e, backup) {
     const file = e.target.files?.[0]
     e.target.value = ''
@@ -141,22 +220,23 @@ export function Settings({ close }) {
       if (file.size > 12e6) throw Error('12MB以下のファイルを選択してください。')
       const text = await file.text()
       if (backup) {
-        const settings = restore(
-          text,
-          new Set([...directory.keys(), ...ranking.byCode.keys(), ...stocks.map((s) => s.code)]),
-          prefs,
-        )
-        if (confirm('現在の保有株・お気に入り・目標利回り・保存された診断条件を置き換えますか？')) {
-          if (!(await replace(settings))) return
-          notify('復元しました')
-          close()
-        }
+        const decoded = await decodeBackup(text, password.current?.value)
+        const settings = restore(decoded, catalogCodes(), prefs)
+        await restoreSettings(settings, JSON.parse(decoded).settings.favs.length - settings.favs.length)
         return
       }
       const rows = parseCSV(text)
-      if (confirm(rows.length + '銘柄のデータを取り込みますか？ 同じコードは上書きします。')) {
-        await put(rows)
-        message(rows.length + '銘柄を更新しました')
+      const known = new Map(stocks.map((s) => [s.code, s]))
+      for (const s of displayed)
+        if (!known.has(s.code) || known.get(s.code).date < s.date) known.set(s.code, s)
+      const report = previewCsv(rows, known)
+      if (!report.accepted.length) {
+        message(report.message)
+        return
+      }
+      if (confirm(report.message + '\n対象の銘柄を取り込みますか？')) {
+        await put(report.accepted)
+        message(report.accepted.length + '銘柄を更新しました。除外 ' + report.skips.length + '件。')
       }
     } catch (e) {
       message(e.message)
@@ -427,7 +507,7 @@ export function Settings({ close }) {
       <details>
         <summary>銘柄データをCSVで追加・更新</summary>
         <p>
-          株価・年間配当・EPSは1株当たり円、率は%単位。historyは分割調整した年次実績を古い順に「|」で区切ります。予想対象期末（forecastEnd）は年-月-日で入力してください。未指定の銘柄は買い候補と通知から外れます。見本の行は自動で除外します。UTF-8形式で保存してください。
+          株価・年間配当・EPSは1株当たり円、率は%単位。historyは分割調整した年次実績を古い順に「|」で区切ります。コード・銘柄名・業種を銘柄一覧と照合し、不一致の行は取り込みません。予想対象期末（forecastEnd）は年-月-日で入力してください。未指定の銘柄は買い候補と通知から外れます。見本の行は自動で除外します。UTF-8形式で保存してください。
         </p>
         <div className="actions">
           <button className="secondary" onClick={() => download('stocks.csv', csvExample(), 'text/csv')}>
@@ -437,7 +517,12 @@ export function Settings({ close }) {
           <label className="secondary file">
             <Upload size={16} />
             CSVを選ぶ
-            <input type="file" accept=".csv" onChange={(e) => upload(e, false)} />
+            <input
+              type="file"
+              accept=".csv"
+              disabled={working}
+              onChange={(e) => perform(() => upload(e, false))}
+            />
           </label>
         </div>
         {note && <p className="hint">{note}</p>}
@@ -447,27 +532,65 @@ export function Settings({ close }) {
         <p>
           保有株、取得単価、お気に入り、目標利回り、診断条件を含むファイルです。別端末で追加銘柄を使う場合は、先に同じ銘柄を取り込んでください。
         </p>
+        <label>
+          暗号化用パスワード（任意・12文字以上）
+          <input
+            type="password"
+            ref={password}
+            autoComplete="new-password"
+            maxLength={256}
+            placeholder="空欄の場合は平文で保存"
+          />
+        </label>
+        <p>
+          暗号化したファイルの復元には同じパスワードが必要です。紛失時は復旧できません。APIキーはバックアップに含みません。
+        </p>
         <div className="actions">
-          <button
-            className="secondary"
-            onClick={() =>
-              download(
-                'scouter-private.json',
-                JSON.stringify({
-                  version: 1,
-                  settings: prefs,
-                }),
-                'application/json',
-              )
-            }
-          >
+          <button className="secondary" disabled={working} onClick={() => perform(backupFile)}>
             バックアップ
           </button>
           <label className="secondary file">
             復元する
-            <input type="file" accept=".json" onChange={(e) => upload(e, true)} />
+            <input
+              type="file"
+              accept=".json"
+              disabled={working}
+              onChange={(e) => perform(() => upload(e, true))}
+            />
           </label>
+          <button
+            className="link"
+            disabled={working}
+            onClick={() => perform(() => restoreSettings(previousSettings()))}
+          >
+            前回の保存内容に戻す
+          </button>
         </div>
+        {note && <p className="hint">{note}</p>}
+      </details>
+      <details>
+        <summary>この端末のデータ管理</summary>
+        <p>
+          保有情報と取得結果はブラウザに期限なく残ります。専用リンクは繰り返し使えるため、他の人に共有しないでください。共有端末では利用後にデータを削除してください。
+        </p>
+        <div className="stack">
+          {[
+            ['access', '保存したキー・同期資格を削除'],
+            ['cache', '取得キャッシュを削除'],
+            ['portfolio', '保有情報と設定を削除'],
+          ].map(([type, label]) => (
+            <button
+              type="button"
+              className="danger"
+              disabled={locked}
+              key={type}
+              onClick={() => perform(() => clearLocal(type))}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {locked && <p>通信・保存の終了後に操作できます。</p>}
         {note && <p className="hint">{note}</p>}
       </details>
       <details>

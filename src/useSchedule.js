@@ -10,7 +10,9 @@ import { record, readBundle } from './validation.js'
 function checkedSummary(meta) {
   if (
     !record(meta) ||
-    !['week', 'watchDay', 'scan', 'asOf', 'watchAsOf'].every((k) => meta[k] == null || dateOk(meta[k])) ||
+    !['week', 'watchDay', 'scan', 'asOf', 'watchAsOf', 'pendingSince', 'financeCompleted'].every(
+      (k) => meta[k] == null || dateOk(meta[k]),
+    ) ||
     (meta.checkedAt != null &&
       (typeof meta.checkedAt !== 'string' || !Number.isFinite(Date.parse(meta.checkedAt)))) ||
     (meta.status != null && typeof meta.status !== 'string') ||
@@ -32,6 +34,9 @@ async function exchange(link, body) {
     credentials: 'omit',
     signal: AbortSignal.timeout(30000),
   })
+  if (res.status === 409)
+    throw Error('監視リストの更新が競合しました。再読み込み後に最新の保存結果を反映してください。')
+  if (res.status === 429) throw Error('同期の回数制限に達しました。しばらく待って再度お試しください。')
   if (res.status === 404)
     throw Error('初回の更新結果がまだありません。GitHubで monthly を実行し、完了後に接続してください。')
   if (res.status === 403) throw Error('接続できません。GitHubに登録したキーと同じか確認してください。')
@@ -55,7 +60,13 @@ export function useSchedule(universe, prefs, paused = false) {
   const latest = useRef()
   latest.current = { codes, universe, paused }
 
-  async function sync({ secret, manual = false, disconnect = false } = {}) {
+  async function sync(options = {}) {
+    if (lock.current) return
+    const run = () => syncLocked(options)
+    if (navigator.locks?.request) return navigator.locks.request('kohaito-schedule-sync', run)
+    return run()
+  }
+  async function syncLocked({ secret, manual = false, disconnect = false } = {}) {
     if (latest.current.paused || lock.current || latest.current.universe.busy) return
     lock.current = true
     setBusy(true)
@@ -64,34 +75,52 @@ export function useSchedule(universe, prefs, paused = false) {
     let cache
     try {
       cache = await openCache()
-      let link = secret != null ? await credentials(secret.trim()) : await cache.entry('schedule-link')
+      const existing = await cache.entry('schedule-link')
+      const requested = secret != null ? await credentials(secret.trim()) : null
+      const link = requested && requested.proof !== existing?.proof ? requested : existing
       if (!link) {
+        setInfo(null)
         last.current = Date.now()
         return
       }
       if (disconnect) {
-        let cleared = true
-        try {
-          await exchange(link, { op: 'watch', data: await seal(link.key, 'watch', []) })
-        } catch {
-          cleared = false
-        }
+        if (link.device)
+          await exchange(link, {
+            op: 'watch',
+            device: link.device,
+            watchRevision: link.watchRevision ?? null,
+            remove: true,
+            data: await seal(link.key, 'watch', []),
+          })
         await cache.entry('schedule-link', null)
         setInfo(null)
-        notify(
-          cleared
-            ? 'この端末の接続と営業日の対象リストを解除しました。'
-            : '端末の接続を解除しました。サーバーのリストを消去できなかったため、GitHubで自動更新を停止してください。',
-        )
+        synced.current = null
+        notify('この端末の接続を解除しました。他の端末の対象リストは維持されます。')
         return
       }
       if (link.summary) setInfo(checkedSummary(link.summary))
-      const { state } = await exchange(link, { op: 'read', revision: manual ? null : link.revision })
+      const migrate = !link.device
+      link.device ??= crypto.randomUUID()
+      const { state, watchRevision, legacy } = await exchange(link, {
+        op: 'read',
+        device: link.device,
+        revision: manual || migrate ? null : link.revision,
+      })
+      if (watchRevision !== undefined && (link.watchRevision ?? null) !== watchRevision) {
+        if (!manual)
+          throw Error('この端末の監視リストに変更があります。「最新の保存結果を反映」で再同期してください。')
+        link.watchRevision = watchRevision
+      }
+      if (legacy && link.codes != null) {
+        const codes = await unseal(link.key, 'watch', legacy)
+        if (Array.isArray(codes) && codes.join(',') === link.codes) link.legacy = legacy.slice(0, 16)
+      }
       let applied = false
       if (state) {
-        const { prices, finance, pending, ...meta } = await unseal(link.key, 'state', state)
+        const { prices, finance, pending, pendingDates, ...meta } = await unseal(link.key, 'state', state)
         link.summary = checkedSummary({ ...meta, pending: pending?.length || 0 })
-        if (meta.week) {
+        setInfo(link.summary)
+        if (meta.week && Date.parse(tokyoDay()) - Date.parse(meta.asOf) <= 11 * 86400000) {
           const res = await fetch('/annual-history.json', { signal: AbortSignal.timeout(18000) })
           if (!res.ok) throw Error('配当実績を読み込めません。再度お試しください。')
           const history = readBundle(await res.json()).rows
@@ -118,9 +147,18 @@ export function useSchedule(universe, prefs, paused = false) {
       }
       if (latest.current.paused) return
       const current = latest.current.codes
-      if (current !== link.codes || manual) {
+      if (current !== link.codes || manual || migrate || !link.watchRevision) {
         const data = await seal(link.key, 'watch', current ? current.split(',') : [])
-        await exchange(link, { op: 'watch', data })
+        const ack = await exchange(link, {
+          op: 'watch',
+          data,
+          device: link.device,
+          watchRevision: link.watchRevision ?? null,
+          legacy: link.legacy,
+        })
+        if (!ack.watchRevision) throw Error('監視リストの保存を確認できません。再度お試しください。')
+        link.watchRevision = ack.watchRevision
+        delete link.legacy
         link.codes = current
         await cache.entry('schedule-link', link)
       }
@@ -131,7 +169,7 @@ export function useSchedule(universe, prefs, paused = false) {
           applied
             ? '自動更新の結果を反映しました。'
             : link.summary.week
-              ? '最新の保存結果を確認しました。'
+              ? '保存結果を確認しました。株価の取得日と基準日をご確認ください。'
               : '接続しました。全銘柄の更新結果を待っています。',
         )
     } catch (e) {

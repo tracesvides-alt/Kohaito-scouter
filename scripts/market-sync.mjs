@@ -29,9 +29,10 @@ async function send(proof, op, data) {
 
 async function run(secret) {
   const { key, proof } = await credentials(secret)
-  const { state, watch } = await send(proof, 'load')
+  const { state, watch, watches = [] } = await send(proof, 'load')
   const old = state ? await unseal(key, 'state', state) : {}
-  const codes = watch ? await unseal(key, 'watch', watch) : []
+  const sources = watch ? [watch, ...watches] : watches
+  const codes = [...new Set((await Promise.all(sources.map((data) => unseal(key, 'watch', data)))).flat())]
   async function publish(data) {
     await send(proof, 'publish', await seal(key, 'state', data))
   }
@@ -45,6 +46,8 @@ async function run(secret) {
   })
   if (!result) return console.log('No update due.')
   await publish(result)
+  if (result.pending?.length)
+    console.log('::notice::Earnings still pending. The next weekly run will resume the queue.')
   if (result.status === 'budget') console.log('::notice::Stopped at the monthly reserve.')
   else if (result.status !== 'ok') throw Error('incomplete')
   else console.log('Encrypted update saved.')
@@ -65,7 +68,13 @@ if (process.argv[2] === '--probe') {
     } else await new Promise((resolve) => setTimeout(resolve, 10000))
   }
 } else if (!process.env.ZENITH_API_KEY) {
-  console.log('::notice::Set the ZENITH_API_KEY Actions secret to activate private updates.')
+  if (
+    process.env.MARKET_UPDATES_ENABLED === 'true' ||
+    process.env.GITHUB_EVENT_NAME === 'workflow_dispatch'
+  ) {
+    console.error('::error::Updates requested but the ZENITH_API_KEY Actions secret is missing.')
+    process.exitCode = 1
+  } else console.log('::notice::Updates skipped. ZENITH_API_KEY is not configured.')
 } else {
   run(process.env.ZENITH_API_KEY).catch((error) => {
     // Avoid logging provider URLs, responses, headers or the watch list on a public repository.

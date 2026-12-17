@@ -112,6 +112,7 @@ export function applyQuote(stock, quote, day) {
   if (
     validForecast(f, day) &&
     (!previous || f.published >= previous) &&
+    (!stock.forecastEnd || f.period >= stock.forecastEnd) &&
     !staleSnapshot &&
     (stock.dps == null || !['手入力', 'CSV'].includes(stock.dividendSource))
   ) {

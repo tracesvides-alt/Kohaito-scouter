@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { checkedCloses, closeDay, closeFile, readCloses } from './closePrices.js'
 
-const storageKey = 'kohaito_close_' + closeDay
+export const storageKey = 'kohaito_close_' + closeDay
 function previous() {
   try {
     return checkedCloses(JSON.parse(localStorage.getItem(storageKey)))

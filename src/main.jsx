@@ -5,6 +5,9 @@ import snapshot from './snapshot.json'
 import { useDividends, useTokyoDay } from './useDividends.js'
 import { useRanking } from './useRanking.js'
 import { withCloses } from './closePrices.js'
+import { marketQuotes } from './marketQuotes.js'
+import { csvProblem, csvIdentity } from './importReview.js'
+import { useForecastSync } from './useForecastSync.js'
 import { useCloses } from './useCloses.js'
 import { useUniverse } from './useUniverse.js'
 import { useSchedule } from './useSchedule.js'
@@ -60,7 +63,9 @@ function App() {
   useEffect(() => {
     storage()
       .then((rows) => {
-        const safe = rows.filter(validStock)
+        const safe = rows.filter(
+          (s) => validStock(s) && (s.source !== 'csv' || (!csvProblem(s, day) && !csvIdentity(s))),
+        )
         if (safe.length !== rows.length)
           fail('端末の銘柄データに読み込めない行があります。該当行を除いて表示しています。')
         merge(safe)
@@ -97,10 +102,13 @@ function App() {
     () => (universe.active ? universe.active.rows.map((row) => enrich(row, day)) : original),
     [original, universe.active, day],
   )
-  const stocks = useMemo(
+  const prices = useMemo(
     () => withCloses(baseStocks, closing.data, undefined, day),
     [baseStocks, closing.data, day],
   )
+  const members = useMemo(() => catalog(prices, prefs.hold), [prices, prefs.hold])
+  const sync = useForecastSync(members, prefs.hold, ready && !prefState.blocked, day)
+  const stocks = useMemo(() => marketQuotes(prices, sync.quotes, day), [prices, sync.quotes, day])
   const all = useMemo(() => {
     const result = catalog(stocks, prefs.hold)
     // Keep custom holdings accessible if they do not trade in the selected universe.
@@ -108,10 +116,10 @@ function App() {
     return result
   }, [stocks, original, prefs.hold])
   const ranking = useRanking(stocks, universe.metrics?.rows, day)
-  const dividends = useDividends(all, prefs.hold, ready && !prefState.blocked, day)
+  const dividends = useDividends(all, prefs.hold, ready && !prefState.blocked, day, sync)
   const p = portfolio(dividends.positions, prefs.hold)
   const marker = alerts(stocks, prefs.targets, day)
-    .map((s) => s.code + '-' + s.date + '-' + s.price)
+    .map((s) => s.code + '-' + s.date + '-' + s.price + '-' + s.dps)
     .join(',')
   const ctx = {
     ranking,

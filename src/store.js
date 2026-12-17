@@ -1,3 +1,4 @@
+import { csvProblem } from './importReview.js'
 import { dateOk, tokyoDay } from './dates.js'
 import { directory } from './directory.js'
 import Papa from 'papaparse'
@@ -29,7 +30,24 @@ export function storage(items, reset = false) {
       const t = c.transaction('stocks', items ? 'readwrite' : 'readonly'),
         s = t.objectStore('stocks')
       if (reset) s.clear()
-      if (items) items.forEach((row) => s.put(row))
+      let conflict = false
+      if (items)
+        items.forEach((row) => {
+          if (reset) return s.put(row)
+          const current = s.get(row.code)
+          current.onsuccess = () => {
+            if (
+              current.result?.date > row.date &&
+              dateOk(current.result.date) &&
+              current.result.date <= tokyoDay()
+            ) {
+              conflict = true
+              t.abort()
+              return
+            }
+            s.put(row)
+          }
+        })
       const req = items ? null : s.getAll()
       t.oncomplete = () => {
         resolve(req?.result)
@@ -37,7 +55,43 @@ export function storage(items, reset = false) {
       }
       t.onabort = () => {
         c.close()
-        reject(Error('端末にデータを保存できません。空き容量を確認してください。'))
+        reject(
+          Error(
+            conflict
+              ? '端末に新しい株価があります。再読み込み後に確認してください。'
+              : '端末にデータを保存できません。空き容量を確認してください。',
+          ),
+        )
+      }
+    }
+  })
+}
+export function clearIndividualCache() {
+  return new Promise((resolve, reject) => {
+    const db = indexedDB.open('kohaito-market', 1)
+    db.onupgradeneeded = () => db.result.createObjectStore('stocks', { keyPath: 'code' })
+    db.onerror = () => reject(Error('取得履歴に接続できません。'))
+    db.onsuccess = () => {
+      const c = db.result
+      if (!c.objectStoreNames.contains('stocks')) {
+        c.close()
+        return reject(Error('取得履歴を確認できません。'))
+      }
+      const tx = c.transaction('stocks', 'readwrite')
+      const req = tx.objectStore('stocks').openCursor()
+      req.onsuccess = () => {
+        const cursor = req.result
+        if (!cursor) return
+        if (cursor.value?.source === 'jquants') cursor.delete()
+        cursor.continue()
+      }
+      tx.oncomplete = () => {
+        c.close()
+        resolve()
+      }
+      tx.onabort = () => {
+        c.close()
+        reject(Error('取得履歴を削除できません。'))
       }
     }
   })
@@ -152,6 +206,7 @@ export function parseCSV(text, today = tokyoDay()) {
         stock[field] = null
         continue
       }
+      if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) fail(field)
       stock[field] = Number(raw)
       if (!Number.isFinite(stock[field])) fail(field)
     }
@@ -163,6 +218,8 @@ export function parseCSV(text, today = tokyoDay()) {
     if (stock.history.some((a) => a != null && (!Number.isFinite(a) || a < 0)) || stock.history.length > 40)
       fail('history')
     if (stock.history.length && !Number.isInteger(stock.year)) fail('year')
+    const problem = csvProblem(stock, today)
+    if (problem) fail(problem)
     list.push(stock)
   }
   if (!list.length) throw Error('有効な銘柄がありません。見本の行は取り込まれません。')

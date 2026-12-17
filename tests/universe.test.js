@@ -62,7 +62,7 @@ test('J-Quants queries market days instead of individual positions; complete bef
   const picks = recommend(stocks, portfolio(stocks, held), { goal: 0, scope: 'new', unit: 1, budget: 100000 })
   assert.deepEqual(
     picks.map((s) => s.code),
-    ['3402'],
+    [], // High is unknown, so stability is not confirmed.
   )
   assert.equal(holdingDividend(stocks[0], { price: 1500, dps: 0 }, null, day).dps, 0)
   assert.equal(holdingDividend(stocks[0], { price: 1500, dps: 0 }, null, day).price, 1500)

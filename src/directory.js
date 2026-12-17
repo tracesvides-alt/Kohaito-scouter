@@ -76,6 +76,9 @@ function terms(s) {
 }
 const names = new Map([...directory.values()].map((s) => [s.code, terms(s)]))
 
+export const matchesListedName = (code, name) =>
+  typeof name === 'string' && names.get(code)?.includes(fold(name))
+
 function relevance(s, q) {
   if (s.code === q) return 0
   const variants =

@@ -1,3 +1,4 @@
+import { guard, jsonWithin } from '../lib/resources.js'
 import { readOverview, readSegments } from '../lib/company.js'
 import listings from '../src/listings.json' with { type: 'json' }
 import { sectors } from '../src/finance.js'
@@ -17,7 +18,7 @@ async function request(path) {
     resumeAt = Math.max(resumeAt, time || Date.now() + 30000)
   }
   if (!response.ok) throw new Error('upstream error')
-  return response.json()
+  return (await jsonWithin(response, 2 * 1024 * 1024)).value
 }
 
 async function lookup(code) {
@@ -39,7 +40,7 @@ async function lookup(code) {
   }
 }
 
-export default async function company(req, res) {
+async function company(req, res) {
   const code = req.query?.code
   res.setHeader('Cache-Control', 'no-store')
   if (req.method !== 'GET') return res.status(405).json({ message: 'GET required' })
@@ -55,7 +56,12 @@ export default async function company(req, res) {
       code,
       lookup(code).finally(() => pending.delete(code)),
     )
-  const result = await pending.get(code)
+  let result
+  try {
+    result = await pending.get(code)
+  } catch {
+    return res.status(502).json({ message: '企業情報の形式を確認できません。' })
+  }
   if (result.partial && !result.doc && !result.excerpt && !result.segments) {
     if (resumeAt > Date.now()) return blocked()
     return res.status(502).json({ message: '企業情報を取得できませんでした。' })
@@ -64,3 +70,4 @@ export default async function company(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400')
   return res.json(result)
 }
+export default guard('company', company)

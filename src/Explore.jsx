@@ -863,6 +863,17 @@ export function Detail({ s, close }) {
         </>
       )}
       <p className="subtle">
+        {s.priceProvider && (
+          <>
+            個別更新の終値　{s.priceProvider}（{s.date}）<br />
+          </>
+        )}
+        {s.latestForecast && (
+          <>
+            個別更新の配当　{s.dividendSource}（{s.latestForecast.published} 開示）
+            <br />
+          </>
+        )}
         {s.disclosure && (
           <>
             {s.disclosure.note}{' '}

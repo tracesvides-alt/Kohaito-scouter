@@ -1,7 +1,8 @@
+import { guard, jsonWithin } from '../lib/resources.js'
 import { master, prepare } from '../src/jquants.js'
 
 // This endpoint uses only the requesting user's own key, never a shared account.
-export default async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store')
   const fail = (status, message) => res.status(status).json({ message })
   if (req.method !== 'POST' || !req.headers['content-type']?.includes('application/json'))
@@ -38,23 +39,34 @@ export default async function handler(req, res) {
       (!holdings && (typeof name !== 'string' || typeof sector !== 'string')))
   )
     return fail(400, '銘柄コードを確認してください')
+  const deadline = AbortSignal.timeout(45000)
+  let remaining = 24 * 1024 * 1024
   async function get(path) {
-    const list = []
+    const list = [],
+      cursors = new Set()
     const url = new URL('https://api.jquants.com/v2/' + path)
     if (code) url.searchParams.set('code', code)
     if (series) url.searchParams.set('date', day)
     for (let n = 0; n < 20; n++) {
       const response = await fetch(url, {
         headers: { 'x-api-key': key },
-        signal: AbortSignal.timeout(18000),
+        signal: AbortSignal.any([deadline, AbortSignal.timeout(18000)]),
         redirect: 'error',
         cache: 'no-store',
       })
       if (!response.ok) throw Object.assign(new Error('J-Quants'), { status: response.status })
-      const data = await response.json()
-      if (!Array.isArray(data.data)) throw Error('format')
+      const { value: data, bytes } = await jsonWithin(response, remaining)
+      remaining -= bytes
+      if (!Array.isArray(data.data) || data.data.length + list.length > 40000) throw Error('format')
       list.push(...data.data)
       if (!data.pagination_key) return list
+      if (
+        typeof data.pagination_key !== 'string' ||
+        data.pagination_key.length > 2048 ||
+        cursors.has(data.pagination_key)
+      )
+        throw Error('page')
+      cursors.add(data.pagination_key)
       url.searchParams.set('pagination_key', data.pagination_key)
     }
     throw Error('未完了')
@@ -100,3 +112,5 @@ export default async function handler(req, res) {
     return fail(502, 'J-Quantsから取得できませんでした。時間をおいて再度お試しください。')
   }
 }
+
+export default guard('market', handler)

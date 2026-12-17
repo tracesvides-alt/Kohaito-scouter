@@ -13,7 +13,7 @@ on:
         options: [monthly, weekly, watch]
   push:
     branches: [main]
-    paths: ['.github/workflows/market.yml', 'scripts/market-sync.mjs', 'scripts/zenith-client.mjs', 'src/schedule.js', 'api/sync.js', 'src/privateSync.js']
+    paths: ['.github/workflows/market.yml', 'scripts/**', 'src/**', 'api/**', 'lib/**', 'tests/**', 'package*.json', 'vercel.json']
 permissions:
   contents: read
 jobs:
@@ -46,8 +46,35 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/market-sync.mjs --probe
-  refresh:
+  configuration:
     if: github.event_name != 'push' && github.ref == 'refs/heads/main' && github.repository == 'tracesvides-alt/Kohaito-scouter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      enabled: ${{ steps.config.outputs.enabled }}
+    steps:
+      - name: Check schedule configuration
+        id: config
+        env:
+          ENABLED: ${{ vars.MARKET_UPDATES_ENABLED }}
+          KEY_PRESENT: ${{ secrets.ZENITH_API_KEY != '' }}
+        run: |
+          if [ "$ENABLED" = "false" ]; then
+            echo "Updates disabled. Skipping refresh." >> "$GITHUB_STEP_SUMMARY"
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          elif [ "$KEY_PRESENT" = "true" ]; then
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          elif [ "$ENABLED" = "true" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo '::error::ZENITH_API_KEY is required for the requested update.'
+            exit 1
+          else
+            echo '::notice::Private updates are not configured. Refresh skipped.'
+            echo 'Not configured. No refresh performed.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          fi
+  refresh:
+    needs: configuration
+    if: needs.configuration.outputs.enabled == 'true'
     permissions:
       contents: read
       id-token: write
@@ -65,6 +92,7 @@ jobs:
           node-version: 24
       - name: Update private market snapshot
         env:
+          MARKET_UPDATES_ENABLED: 'true'
           MODE: ${{ inputs.mode || 'auto' }}
           ZENITH_API_KEY: ${{ secrets.ZENITH_API_KEY }}
         run: node scripts/market-sync.mjs

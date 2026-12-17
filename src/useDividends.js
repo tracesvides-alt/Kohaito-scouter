@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { annualEligible, holdingDividend, tokyoDay, validActual } from './dividends.js'
-import { applyQuote } from './forecast.js'
-import { useForecastSync } from './useForecastSync.js'
 
 import { record } from './validation.js'
 import { dateOk } from './dates.js'
@@ -34,14 +32,14 @@ export function useTokyoDay() {
   }, [])
   return day
 }
-export function useDividends(all, hold, ready, day) {
+export function useDividends(all, hold, ready, day, sync) {
   const [bundle, setBundle] = useState(null)
   const [live, setLive] = useState(readCache)
   const [status, setStatus] = useState('')
   const [running, start] = useState(false)
   const [request, force] = useState(0)
   const consumed = useRef(0)
-  const sync = useForecastSync(all, hold, ready, day)
+
   useEffect(() => {
     let done = false
     fetch('/annual-dividends.json', { signal: AbortSignal.timeout(10000) })
@@ -61,7 +59,7 @@ export function useDividends(all, hold, ready, day) {
       refreshed = live[s.code]?.actual
     const latest =
       validActual(refreshed, day) && (!validActual(row, day) || refreshed[0] >= row[0]) ? refreshed : row
-    return applyQuote(holdingDividend(s, hold[s.code]?.entry, latest, day), sync.quotes[s.code], day)
+    return holdingDividend(s, hold[s.code]?.entry, latest, day)
   }
   const positions = Object.keys(hold)
     .map((c) => all.get(c))

@@ -212,7 +212,11 @@ test('encrypted storage authenticates each operation, isolates keys and rejects 
       {
         headers: { 'content-type': 'application/json', 'x-sync-proof': p, authorization: 'Bearer ' + token },
         method: 'POST',
-        body: { op, data },
+        body: {
+          op,
+          data,
+          ...(op === 'watch' && { device: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', watchRevision: null }),
+        },
       },
       res,
     )
@@ -227,7 +231,7 @@ test('encrypted storage authenticates each operation, isolates keys and rejects 
   assert.equal((await call('watch', await seal(key, 'watch', ['3402'])))[0], 200)
   assert.ok(!JSON.stringify(db).includes(proof))
   const [, result] = await call('load', undefined, proof, 'test')
-  assert.deepEqual(await unseal(key, 'watch', result.watch), ['3402'])
+  assert.deepEqual(await unseal(key, 'watch', result.watches[0]), ['3402'])
   assert.deepEqual(await unseal(key, 'state', result.state), { secret: 'private' })
   assert.equal((await call('read'))[1].state, encrypted)
 })

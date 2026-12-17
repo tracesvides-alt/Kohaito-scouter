@@ -130,10 +130,22 @@ async function finance(state, api, list, watched, day) {
         priority(b) - priority(a) ||
         next[b].dps / state.prices[b].price - next[a].dps / state.prices[a].price,
     )
+    const oldDates = state.pendingDates ?? {}
+    state.pendingDates = Object.fromEntries(
+      queue.map((c) => [c, oldQueue.has(c) ? oldDates[c] || state.pendingSince || state.scan || day : day]),
+    )
     state.finance = next
     state.pending = queue
     state.scan = day
   }
+  await resumeFinance(state, api, day)
+}
+
+async function resumeFinance(state, api, day) {
+  state.pendingDates ??= Object.fromEntries(
+    state.pending.map((c) => [c, state.pendingSince || state.scan || day]),
+  )
+  state.pendingSince = Object.values(state.pendingDates).sort()[0] ?? null
   while (state.pending.length) {
     const code = state.pending[0]
     const { rows } = await api.request('earnings-forecast?symbol=' + code + '&limit=6', 1)
@@ -141,8 +153,11 @@ async function finance(state, api, list, watched, day) {
     const item = state.finance[code]
     const stock = withEarnings({ code, ...item }, rows, day)
     state.finance[code] = financialFields(stock)
+    delete state.pendingDates[code]
     state.pending.shift()
   }
+  state.pendingSince = null
+  state.financeCompleted = day
 }
 
 // Publish only complete quote batches. Finance uses a resumable per-symbol queue.
@@ -167,6 +182,7 @@ export async function updateMarket({
     auto &&
     saturday &&
     old.week === day &&
+    !old.pending?.length &&
     (old.scan?.slice(0, 7) === day.slice(0, 7) || +day.slice(-2) > 7)
   )
     return null
@@ -181,6 +197,10 @@ export async function updateMarket({
   const snapshot = (status) => ({
     ...state,
     status,
+    pendingSince: state.pending?.length
+      ? Object.values(state.pendingDates ?? {}).sort()[0] || state.pendingSince || state.scan || day
+      : null,
+    financeStatus: state.pending?.length ? 'pending' : state.scan ? 'complete' : 'unavailable',
     remaining: api.remaining ?? null,
     reserved: api.floor,
     checkedAt: new Date().toISOString(),
@@ -196,6 +216,10 @@ export async function updateMarket({
     if (monthly) {
       if (all) await checkpoint(snapshot('running'))
       await finance(state, api, list, watched, day)
+    } else if (!daily && state.pending?.length) {
+      // Preserve weekly quotes even if the remaining earnings run is interrupted.
+      if (all) await checkpoint(snapshot('running'))
+      await resumeFinance(state, api, day)
     }
     return snapshot('ok')
   } catch (error) {

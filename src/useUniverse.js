@@ -54,7 +54,21 @@ export function openCache() {
           }
         })
       }
-      resolve({ entry, change, close: () => db.close() })
+      function clearMarket() {
+        return new Promise((yes, no) => {
+          const tx = db.transaction('data', 'readwrite')
+          const req = tx.objectStore('data').openCursor()
+          req.onsuccess = () => {
+            const cursor = req.result
+            if (!cursor) return
+            if (cursor.key !== 'schedule-link') cursor.delete()
+            cursor.continue()
+          }
+          tx.oncomplete = yes
+          tx.onabort = () => no(Error('取得キャッシュを削除できませんでした。'))
+        })
+      }
+      resolve({ entry, change, clearMarket, close: () => db.close() })
     }
   })
 }

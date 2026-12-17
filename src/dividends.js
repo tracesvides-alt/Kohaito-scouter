@@ -50,7 +50,8 @@ export function holdingDividend(stock, entry, reported, today = tokyoDay()) {
     'market-close': stock.filingUrl ? '会社予想' : undefined,
   }[stock.source]
   if ((fromApi && stock.review) || forecastIssue(stock, today)) dps = null
-  if (disclosure && !newer && stock.source !== 'csv' && !stock.withdrawn) {
+  if (stock.latestForecast) source = stock.dividendSource
+  if (disclosure && !newer && stock.source !== 'csv' && !stock.withdrawn && !stock.latestForecast) {
     dps = disclosure.dps
     source = '会社予想'
   }
@@ -58,15 +59,31 @@ export function holdingDividend(stock, entry, reported, today = tokyoDay()) {
     dps = custom
     source = '手入力'
   }
-  const manualPrice =
-    !!(market || stock.closeDate || ['snapshot', 'manual'].includes(stock.source)) && entry?.price > 0
+  const manualPrice = Number.isFinite(entry?.price) && entry.price > 0
   const price = manualPrice ? entry.price : stock.price
   const yld = price > 0 && dps != null ? (100 * dps) / price : null
   return {
     ...stock,
     price,
     manualPrice,
-    priceDate: (market || stock.closeDate) && !manualPrice ? stock.date : undefined,
+    priceDate:
+      (market || stock.closeDate || stock.priceProvider || stock.source === 'jquants') && !manualPrice
+        ? stock.date
+        : undefined,
+    priceSource: manualPrice
+      ? '手入力'
+      : (stock.priceProvider ??
+        (stock.closeDate
+          ? '終値'
+          : {
+              snapshot: '固定例',
+              csv: 'CSV',
+              manual: '手入力',
+              jquants: 'J-Quants',
+              'market-zenith': 'ZENITH Code',
+              'market-jq': 'J-Quants',
+            }[stock.source])),
+    latestForecast: custom != null ? undefined : stock.latestForecast,
     dps,
     yld,
     actual,

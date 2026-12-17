@@ -1,6 +1,7 @@
 import React, { useRef } from 'react'
 import { Clock, ExternalLink, RefreshCw } from 'lucide-react'
 import { Dialog, fmt, useApp } from './ui.jsx'
+import { tokyoDay } from './dividends.js'
 import { domestic } from './universe.js'
 
 const repo = 'https://github.com/tracesvides-alt/Kohaito-scouter'
@@ -36,12 +37,29 @@ export function ScheduleDialog({ close }) {
       minute: '2-digit',
     })
   const pending = info?.pending || 0
+  const late = info?.week && Date.parse(tokyoDay()) - Date.parse(info.week) > 8 * 86400000
   return (
     <Dialog title="自動更新" close={close}>
       <div className="stack forecast-form schedule-form">
         {info && (
           <section className="universe-summary">
             <b>ZENITH Code ・ {checked} 確認</b>
+            <div>
+              <span>全銘柄の株価取得成功日</span>
+              <strong>{info.week || '未取得'}</strong>
+            </div>
+            <div>
+              <span>財務更新</span>
+              <strong>
+                {pending
+                  ? '未完了'
+                  : info.financeCompleted
+                    ? '完了 ' + info.financeCompleted
+                    : info.scan
+                      ? '照合済み'
+                      : '未取得'}
+              </strong>
+            </div>
             <div>
               <span>月間残量の目安</span>
               <strong>{fmt(info.remaining)} トークン</strong>
@@ -75,10 +93,17 @@ export function ScheduleDialog({ close }) {
             <small>残量は自動処理時点の推計です。ほかの端末や手動取得で変動します。</small>
           </section>
         )}
+        {late && (
+          <div role="alert" className="warning">
+            全銘柄の株価更新から8日を超えています。GitHub Actionsの実行状況とキー設定を確認してください。
+          </div>
+        )}
         {info && explanation[info.status] && <div className="warning">{explanation[info.status]}</div>}
         {info && pending > 0 && (
           <small>
-            取得待ちの銘柄は、次の月次更新で順次確認します。予想EPSが未取得の間は買い候補から外れます。
+            {info.pendingSince || info.scan}
+            から取得待ちです。次の週次更新で残量を確認し、続きから再開します。すぐに再開するにはGitHub
+            Actionsの weekly を実行してください。予想EPSが未取得の間は買い候補から外れます。
           </small>
         )}
         <section className="schedule-times">
@@ -106,12 +131,14 @@ export function ScheduleDialog({ close }) {
         {!info ? (
           <>
             <div className="forecast-notes">
+              <p>この端末は未接続です。定期更新の稼働状況はGitHub Actionsで確認してください。</p>
               <b>初回設定 ・ リポジトリの所有者用</b>
               <ol>
                 <li>
                   <Link href="https://zenithcode.net/">ZENITH Code</Link>のキーを
                   <Link href={repo + '/settings/secrets/actions/new'}>GitHubのシークレット</Link>に{' '}
-                  <code>ZENITH_API_KEY</code> という名前で保存します。
+                  <code>ZENITH_API_KEY</code> という名前で保存します。稼働を必須にする場合はActionsの変数
+                  MARKET_UPDATES_ENABLED を true にすると、キーがないときに失敗として通知されます。
                 </li>
                 <li>
                   <Link href={workflow}>GitHub Actions</Link> の「Run workflow」で <b>monthly</b>{' '}
@@ -168,8 +195,9 @@ export function ScheduleDialog({ close }) {
         {info && (
           <>
             <small>
-              保有・お気に入りの変更を暗号化して同期します。解除すると営業日の対象リストを消去します。全銘柄の自動取得も停止するには
-              <Link href={repo + '/settings/secrets/actions'}>GitHubでシークレットを削除</Link>してください。
+              保有・お気に入りの変更を暗号化して同期します。複数端末の対象を合わせ、重複を除いて取得します。解除するとこの端末の対象だけを消去します。全銘柄の自動取得も停止するには
+              <Link href={repo + '/settings/secrets/actions'}>GitHubでシークレットを削除</Link>
+              し、Actions変数の MARKET_UPDATES_ENABLED を false にしてください。
             </small>
             <button className="link" disabled={blocked} onClick={() => s.sync({ disconnect: true })}>
               この端末の接続を解除

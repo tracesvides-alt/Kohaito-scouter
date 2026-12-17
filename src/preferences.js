@@ -4,6 +4,18 @@ const fallback = namespace + '_previous'
 const damaged = namespace + '_damaged'
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 export const backupText = (settings) => JSON.stringify({ version: 1, settings })
+export function previousSettings() {
+  const raw = localStorage.getItem(fallback)
+  if (raw == null) throw Error('前回の保存内容がありません。')
+  return decode(raw)
+}
+export async function clearPositions(base) {
+  await withPreferenceLock(() => {
+    if (localStorage.getItem(namespace) !== base.raw)
+      throw Error('別のタブで変更されました。再読み込みしてください。')
+    for (const k of [damaged, fallback, namespace]) localStorage.removeItem(k)
+  })
+}
 function decode(raw) {
   const value = JSON.parse(raw)
   if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.hasOwn(value, 'hold'))

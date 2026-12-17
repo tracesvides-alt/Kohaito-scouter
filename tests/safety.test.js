@@ -190,14 +190,12 @@ test('a small gap and a single stale quote retain the last good values with thei
 })
 test('yield-only batches reject stale dates, and retain missing metrics including zero', async () => {
   const request = async () => ({
-    rows: list
-      .slice(0, 2)
-      .map(({ code }, i) => ({
-        symbol: code,
-        dividendCurrency: 'JPY',
-        priceDate: i ? '2025-10-12' : day,
-        dividendYield: 0.03,
-      })),
+    rows: list.slice(0, 2).map(({ code }, i) => ({
+      symbol: code,
+      dividendCurrency: 'JPY',
+      priceDate: i ? '2025-10-12' : day,
+      dividendYield: 0.03,
+    })),
   })
   await assert.rejects(zenithYields({ list: list.slice(0, 4), day, request }), /前回/)
   const quick = (date) => ({
@@ -230,6 +228,7 @@ test('a stale weekly update cannot replace the last usable dataset', async () =>
 })
 test('forecast end is inclusive, then all screens remove the stale estimate even before a new quote', () => {
   const s = {
+    high: 1200,
     ...row(list[0], '2026-11-29'),
     forecastEnd: '2026-11-30',
     reportedEpsGrowth: 22,

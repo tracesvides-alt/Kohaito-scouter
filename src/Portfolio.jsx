@@ -49,7 +49,7 @@ export function Holding({ code, close, initialQuery = '' }) {
     s?.source === 'manual' ||
     s?.source?.startsWith('market-') ||
     !!s?.closeDate ||
-    (s?.source === 'snapshot' && !!old?.entry)
+    ['snapshot', 'csv', 'jquants'].includes(s?.source)
   const manualValue = (key) =>
     old?.entry?.[key] ?? (!market || s?.source === 'manual' ? s?.[key] : null) ?? ''
   const hits = useMemo(() => lookup(all, q), [all, q])
@@ -524,6 +524,7 @@ export function Portfolio() {
                 <div className="num">
                   <b>{fmt(s.qty)}株</b>
                   <small>{s.value == null ? '株価未入力' : yenInt(s.value)}</small>
+                  {s.priceSource && <small>株価　{s.priceSource}</small>}
                   {s.priceDate && <small>{s.priceDate.slice(5).replace('-', '/')} 終値</small>}
                 </div>
                 <div className="num divnum">
@@ -660,7 +661,8 @@ export function Suggest() {
     edit({ ...form, [k]: v })
   }
   const args = (t) => ({ value: form[t], onChange: (e) => field(t, e.target.value) })
-  const rows = result ? recommend(stocks, p, result) : []
+  const unverified = []
+  const rows = result ? recommend(stocks, p, result, undefined, unverified) : []
   async function submit(e) {
     e.preventDefault()
     if (form.goal == null) return
@@ -830,6 +832,25 @@ export function Suggest() {
               評価基準
             </button>
           </div>
+          {unverified.length > 0 && (
+            <details className="panel padded">
+              <summary>安定性の必須データが不足　{fmt(unverified.length)}銘柄</summary>
+              <p>下記の項目を確認できないため、候補から外しています。先頭10銘柄を表示します。</p>
+              {unverified.slice(0, 10).map((item) => (
+                <p key={item.code}>
+                  <button className="link" onClick={() => open('detail', item.code)}>
+                    {item.name}
+                  </button>
+                  　{item.missing.join('・')}
+                </p>
+              ))}
+            </details>
+          )}
+          {p.positions.some((s) => s.manualPrice || s.dividendSource === '手入力') && (
+            <p className="subtle">
+              保有評価は手入力を優先します。新規購入分の試算には銘柄一覧の株価・配当を使います。
+            </p>
+          )}
           {rows.some((s) => s.sim.concentrated) && (
             <p className="subtle">現在の構成比が30%を超える業種は、ほかの業種の後に表示します。</p>
           )}

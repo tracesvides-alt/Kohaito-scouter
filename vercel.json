@@ -3,6 +3,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
+    "api/sync.js": { "maxDuration": 45 },
+    "api/dividend.js": { "maxDuration": 20 },
     "api/company.js": {
       "maxDuration": 30
     },
