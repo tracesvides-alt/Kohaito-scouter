@@ -116,7 +116,7 @@ function App() {
     return result
   }, [stocks, original, prefs.hold])
   const ranking = useRanking(stocks, universe.metrics?.rows, day)
-  const dividends = useDividends(all, prefs.hold, ready && !prefState.blocked, day, sync)
+  const dividends = useDividends(all, prefs.hold, ready && !prefState.blocked, day, sync, ranking.financials)
   const p = portfolio(dividends.positions, prefs.hold)
   const marker = alerts(stocks, prefs.targets, day)
     .map((s) => s.code + '-' + s.date + '-' + s.price + '-' + s.dps)

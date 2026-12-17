@@ -81,7 +81,7 @@ export function DonutScore({ value }) {
     </span>
   )
 }
-export function Identity({ s, hideSector = false }) {
+export function Identity({ s, hideSector = false, badge }) {
   const { open, ranking } = useApp()
   return (
     <button className="ident" onClick={() => open(ranking.byCode.has(s.code) ? 'detail' : 'holding', s.code)}>
@@ -95,6 +95,7 @@ export function Identity({ s, hideSector = false }) {
           </>
         )}
       </span>
+      {badge && <span className="policy-badge">{badge}</span>}
     </button>
   )
 }

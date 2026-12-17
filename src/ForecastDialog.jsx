@@ -18,8 +18,10 @@ export function ForecastDialog({ close }) {
   const source = sources[provider]
   const total = sync.codes.length
   const locked = sync.busy || sync.auto === null
-  function submit(e) {
+  const starting = useRef(false)
+  async function submit(e) {
     e.preventDefault()
+    if (locked || starting.current) return
     const secret = field.current?.value.trim() || ''
     if (!sync.auto) {
       if (!/^[\x21-\x7E]{8,512}$/.test(secret)) return report('APIキーを確認してください。')
@@ -30,7 +32,12 @@ export function ForecastDialog({ close }) {
       field.current.value = ''
     }
     report('')
-    sync.run({ provider, target, secret, remember: remember && !sync.auto && !target })
+    starting.current = true
+    try {
+      await sync.run({ provider, target, secret, remember: remember && !sync.auto && !target })
+    } finally {
+      starting.current = false
+    }
     toggle(false)
   }
   return (

@@ -1,9 +1,11 @@
+import { DividendPolicy } from './DividendPolicy.jsx'
+import { policyFilters, matchesPolicy, policyBadge } from './dividendPolicy.js'
 import { CompanyProfile } from './CompanyProfile.jsx'
 import { rankValue as valueOf, compareRows, tabSort, meetsThreshold } from './rankViews.js'
 import { lookup } from './directory.js'
 import { closeSource } from './closePrices.js'
 import { UniverseBar } from './Universe.jsx'
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useRef, useSyncExternalStore } from 'react'
 import {
   Search,
   SlidersHorizontal,
@@ -97,7 +99,15 @@ function ScoreBadge({ s }) {
     </span>
   )
 }
+const pageSize = 50
+const smallScreen = window.matchMedia('(max-width: 760px)')
+function subscribeScreen(change) {
+  smallScreen.addEventListener('change', change)
+  return () => smallScreen.removeEventListener('change', change)
+}
+
 const blank = {
+  policy: '',
   score: '',
   complete: false,
   domestic: false,
@@ -112,6 +122,17 @@ const blank = {
   perSector: false,
 }
 function Filter({ filter, set, close }) {
+  const { ranking } = useApp()
+  const counts = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.keys(policyFilters).map((key) => [
+          key,
+          ranking.rows.filter((s) => matchesPolicy(s.returnPolicy, key)).length,
+        ]),
+      ),
+    [ranking.rows],
+  )
   const [f, edit] = useState(filter)
   return (
     <Dialog title="絞り込み条件" close={close}>
@@ -131,6 +152,22 @@ function Filter({ filter, set, close }) {
               <option key={s}>{s}</option>
             ))}
           </select>
+        </label>
+        <label>
+          株主還元方針
+          <select
+            aria-label="株主還元方針"
+            value={f.policy}
+            onChange={(e) => edit({ ...f, policy: e.target.value })}
+          >
+            <option value="">指定なし（未確認を含む）</option>
+            {Object.entries(policyFilters).map(([key, title]) => (
+              <option key={key} value={key}>
+                {title}（{counts[key]}社）
+              </option>
+            ))}
+          </select>
+          <small>件数はランキング全体のうち、企業開示を確認した銘柄です。</small>
         </label>
         <div className="fields">
           {[
@@ -190,39 +227,53 @@ export function Explore({ favorites = false }) {
     [show, filters] = useState(false),
     [sort, order] = useState('score'),
     [reverse, rev] = useState(false),
-    [limit, more] = useState(25)
+    [page, setPage] = useState(0)
+  const mobile = useSyncExternalStore(subscribeScreen, () => smallScreen.matches)
+  const list = useRef(null)
   const searching = !favorites && !!q.trim()
   const found = useMemo(() => (searching ? lookup(all, q) : []), [all, q, searching])
   function setOrder(k) {
     order(k)
     rev(sort === k ? !reverse : false)
-    more(25)
+    setPage(0)
   }
   const count = Object.values(filter).filter(Boolean).length
-  let data = ranking.rows.filter(
-    (s) =>
-      (!favorites || prefs.favs.includes(s.code)) &&
-      match(s, q) &&
-      (!filter.sector || s.sector === filter.sector) &&
-      (!filter.min ||
-        (s.displayYield && s.displayYield.basis !== '期末参考' && s.displayYield.value >= +filter.min)) &&
-      (!filter.current || (s.displayYield && s.displayYield.basis !== '期末参考')) &&
-      (!filter.forward || s.displayYield?.basis === '予想') &&
-      (!filter.score || (s.score != null && s.score >= +filter.score)) &&
-      (!filter.domestic || !s.otherMarket) &&
-      (!filter.complete || s.evaluation.available >= 40) &&
-      (!filter.max || (valueOf(s, 'payout') != null && valueOf(s, 'payout') <= +filter.max)) &&
-      (!filter.years || (s.streak != null && s.streak >= +filter.years)) &&
-      (!filter.profitable || (valueOf(s, 'epsYoY') > 0 && valueOf(s, 'profitYoY') > 0)) &&
-      (!filter.safe || s.eligible),
-  )
-  const hits = tab ? data.filter((s) => meetsThreshold(s, tab)) : data
-  const hitCount = filter.perSector ? new Set(hits.map((s) => s.sector)).size : hits.length
-  if (strict) data = hits
-  data.sort((a, b) => compareRows(a, b, sort, reverse))
-  if (filter.perSector) {
-    const seen = new Set()
-    data = data.filter((s) => !seen.has(s.sector) && seen.add(s.sector))
+  const { data, hitCount } = useMemo(() => {
+    let data = ranking.rows.filter(
+      (s) =>
+        (!favorites || prefs.favs.includes(s.code)) &&
+        match(s, q) &&
+        matchesPolicy(s.returnPolicy, filter.policy) &&
+        (!filter.sector || s.sector === filter.sector) &&
+        (!filter.min ||
+          (s.displayYield && s.displayYield.basis !== '期末参考' && s.displayYield.value >= +filter.min)) &&
+        (!filter.current || (s.displayYield && s.displayYield.basis !== '期末参考')) &&
+        (!filter.forward || s.displayYield?.basis === '予想') &&
+        (!filter.score || (s.score != null && s.score >= +filter.score)) &&
+        (!filter.domestic || !s.otherMarket) &&
+        (!filter.complete || s.evaluation.available >= 40) &&
+        (!filter.max || (valueOf(s, 'payout') != null && valueOf(s, 'payout') <= +filter.max)) &&
+        (!filter.years || (s.streak != null && s.streak >= +filter.years)) &&
+        (!filter.profitable || (valueOf(s, 'epsYoY') > 0 && valueOf(s, 'profitYoY') > 0)) &&
+        (!filter.safe || s.eligible),
+    )
+    const hits = tab ? data.filter((s) => meetsThreshold(s, tab)) : data
+    const hitCount = filter.perSector ? new Set(hits.map((s) => s.sector)).size : hits.length
+    if (strict) data = hits
+    data.sort((a, b) => compareRows(a, b, sort, reverse))
+    if (filter.perSector) {
+      const seen = new Set()
+      data = data.filter((s) => !seen.has(s.sector) && seen.add(s.sector))
+    }
+    return { data, hitCount }
+  }, [ranking.rows, favorites, prefs.favs, q, filter, tab, strict, sort, reverse])
+  const pages = Math.ceil(data.length / pageSize)
+  const current = Math.max(0, Math.min(page, pages - 1))
+  const visible = data.slice(current * pageSize, (current + 1) * pageSize)
+  function jump(next) {
+    setPage(next)
+    list.current?.scrollIntoView({ block: 'start' })
+    list.current?.focus({ preventScroll: true })
   }
   const featured =
     ranking.rows.find((s) => s.opportunity) ??
@@ -235,7 +286,7 @@ export function Explore({ favorites = false }) {
     restrict(false)
     order('score')
     rev(false)
-    more(25)
+    setPage(0)
   }
   return (
     <>
@@ -274,7 +325,7 @@ export function Explore({ favorites = false }) {
                 value={q}
                 onChange={(e) => {
                   query(e.target.value)
-                  more(25)
+                  setPage(0)
                 }}
               />
             </label>
@@ -328,7 +379,7 @@ export function Explore({ favorites = false }) {
                   ranking.choose(i)
                   order(tabSort[tab])
                   rev(false)
-                  more(25)
+                  setPage(0)
                 }}
               >
                 {label}
@@ -359,7 +410,7 @@ export function Explore({ favorites = false }) {
                 restrict(false)
                 rev(false)
                 order(tabSort[i])
-                more(25)
+                setPage(0)
               }}
             >
               {t}
@@ -377,7 +428,7 @@ export function Explore({ favorites = false }) {
                 aria-pressed={!strict}
                 onClick={() => {
                   restrict(false)
-                  more(25)
+                  setPage(0)
                 }}
               >
                 全銘柄
@@ -386,7 +437,7 @@ export function Explore({ favorites = false }) {
                 aria-pressed={strict}
                 onClick={() => {
                   restrict(true)
-                  more(25)
+                  setPage(0)
                 }}
               >
                 {['', '3%以上のみ', '5年以上のみ', '押し目条件のみ'][tab]} ・ {fmt(hitCount)}件
@@ -410,7 +461,7 @@ export function Explore({ favorites = false }) {
         )}
         {!!count && (
           <div className="desc">
-            {filter.sector || '条件を適用中'}
+            {[filter.sector, policyFilters[filter.policy]].filter(Boolean).join(' ・ ') || '条件を適用中'}
             <button onClick={clear}>条件を解除</button>
           </div>
         )}
@@ -423,7 +474,12 @@ export function Explore({ favorites = false }) {
               </option>
             ))}
           </select>
-          <button onClick={() => rev(!reverse)}>
+          <button
+            onClick={() => {
+              rev(!reverse)
+              setPage(0)
+            }}
+          >
             <ArrowUpDown size={14} />
             {reverse ? '昇順' : '降順'}
           </button>
@@ -432,75 +488,78 @@ export function Explore({ favorites = false }) {
           </button>
         </div>
         {data.length > 0 ? (
-          <div className="scroll">
-            <table className="stocktable">
-              <thead>
-                <tr>
-                  <th>銘柄名 / 業種</th>
-                  {Object.entries(cols).map(([key, title]) => (
-                    <th key={key}>
-                      <button className={sort === key ? 'active' : ''} onClick={() => setOrder(key)}>
-                        {title}
-                        {sort === key ? reverse ? <ArrowUp /> : <ArrowDown /> : <ArrowUpDown />}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {data.slice(0, limit).map((s) => (
-                  <tr key={s.code} onClick={() => open('detail', s.code)}>
-                    <td>
-                      <div className="inline">
-                        <Favorite code={s.code} />
-                        <Identity s={s} />
-                      </div>
-                    </td>
-                    <td>
-                      <ScoreBadge s={s} />
-                    </td>
-                    <td>{money(s.price)}</td>
-                    <td className="yield">
-                      <Yield s={s} />
-                      {s.displayYield?.basis === '最新期' && (
-                        <small>{s.displayYield.date.replaceAll('-', '/')}</small>
-                      )}
-                      {s.displayYield?.basis === '期末参考' && (
-                        <small>{s.displayYield.date.slice(0, 7).replace('-', '/')}期</small>
-                      )}
-                    </td>
-                    <td>
-                      {money(s.displayYield?.adjusted ?? s.last ?? s.annual?.last)}
-                      {s.displayYield?.factor && <small>分割調整後</small>}
-                    </td>
-                    <td>{s.streak == null ? '—' : s.streak + '年' + (s.minStreak ? '+' : '')}</td>
-                    <td className={tone(s.growth)}>{signed(s.growth)}</td>
-                    <td>{shown(s, 'payout')}</td>
-                    <td className={tone(valueOf(s, 'epsYoY'))}>{shown(s, 'epsYoY')}</td>
-                    <td className={tone(valueOf(s, 'profitYoY'))}>{shown(s, 'profitYoY')}</td>
-                    <td className={tone(s.hike)}>{signed(s.hike)}</td>
-                    <td>{signed(s.draw)}</td>
-                    <td>{signed(s.monthChange)}</td>
-                    <td>{shown(s, 'pe')}</td>
+          <div className="scroll" ref={list} tabIndex={-1}>
+            {!mobile ? (
+              <table className="stocktable">
+                <thead>
+                  <tr>
+                    <th>銘柄名 / 業種</th>
+                    {Object.entries(cols).map(([key, title]) => (
+                      <th key={key}>
+                        <button className={sort === key ? 'active' : ''} onClick={() => setOrder(key)}>
+                          {title}
+                          {sort === key ? reverse ? <ArrowUp /> : <ArrowDown /> : <ArrowUpDown />}
+                        </button>
+                      </th>
+                    ))}
                   </tr>
+                </thead>
+                <tbody>
+                  {visible.map((s) => (
+                    <tr key={s.code} onClick={() => open('detail', s.code)}>
+                      <td>
+                        <div className="inline">
+                          <Favorite code={s.code} />
+                          <Identity s={s} badge={policyBadge(s.returnPolicy)} />
+                        </div>
+                      </td>
+                      <td>
+                        <ScoreBadge s={s} />
+                      </td>
+                      <td>{money(s.price)}</td>
+                      <td className="yield">
+                        <Yield s={s} />
+                        {s.displayYield?.basis === '最新期' && (
+                          <small>{s.displayYield.date.replaceAll('-', '/')}</small>
+                        )}
+                        {s.displayYield?.basis === '期末参考' && (
+                          <small>{s.displayYield.date.slice(0, 7).replace('-', '/')}期</small>
+                        )}
+                      </td>
+                      <td>
+                        {money(s.displayYield?.adjusted ?? s.last ?? s.annual?.last)}
+                        {s.displayYield?.factor && <small>分割調整後</small>}
+                      </td>
+                      <td>{s.streak == null ? '—' : s.streak + '年' + (s.minStreak ? '+' : '')}</td>
+                      <td className={tone(s.growth)}>{signed(s.growth)}</td>
+                      <td>{shown(s, 'payout')}</td>
+                      <td className={tone(valueOf(s, 'epsYoY'))}>{shown(s, 'epsYoY')}</td>
+                      <td className={tone(valueOf(s, 'profitYoY'))}>{shown(s, 'profitYoY')}</td>
+                      <td className={tone(s.hike)}>{signed(s.hike)}</td>
+                      <td>{signed(s.draw)}</td>
+                      <td>{signed(s.monthChange)}</td>
+                      <td>{shown(s, 'pe')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="mobilelist">
+                {visible.map((s) => (
+                  <div className="mobileitem" key={s.code} onClick={() => open('detail', s.code)}>
+                    <div className="inline">
+                      <Favorite code={s.code} />
+                      <Identity s={s} badge={policyBadge(s.returnPolicy)} />
+                    </div>
+                    <div className="num">
+                      <Yield s={s} />
+                      <small>{subtitle(s, sort)}</small>
+                    </div>
+                    <ScoreBadge s={s} />
+                  </div>
                 ))}
-              </tbody>
-            </table>
-            <div className="mobilelist">
-              {data.slice(0, limit).map((s) => (
-                <div className="mobileitem" key={s.code} onClick={() => open('detail', s.code)}>
-                  <div className="inline">
-                    <Favorite code={s.code} />
-                    <Identity s={s} />
-                  </div>
-                  <div className="num">
-                    <Yield s={s} />
-                    <small>{subtitle(s, sort)}</small>
-                  </div>
-                  <ScoreBadge s={s} />
-                </div>
-              ))}
-            </div>
+              </div>
+            )}
           </div>
         ) : searching && found.length ? (
           <p className="unranked">
@@ -521,11 +580,22 @@ export function Explore({ favorites = false }) {
               : '該当する銘柄はありません。'}
           </Empty>
         )}
-        {limit < data.length && (
-          <button className="load" onClick={() => more(limit + 50)}>
-            さらに表示（残り{data.length - limit}件）
-            <ChevronDown size={16} />
-          </button>
+        {pages > 1 && (
+          <div className="ranking-pages">
+            <button disabled={!current} onClick={() => jump(current - 1)}>
+              前へ
+            </button>
+            <select value={current} aria-label="表示する順位" onChange={(e) => jump(+e.target.value)}>
+              {Array.from({ length: pages }, (_, i) => (
+                <option key={i} value={i}>
+                  {fmt(i * pageSize + 1)}〜{fmt(Math.min(data.length, (i + 1) * pageSize))}件目
+                </option>
+              ))}
+            </select>
+            <button disabled={current >= pages - 1} onClick={() => jump(current + 1)}>
+              次へ
+            </button>
+          </div>
         )}
       </section>
       <div className="footnote">
@@ -535,7 +605,16 @@ export function Explore({ favorites = false }) {
           データの出典・更新
         </button>
       </div>
-      {show && <Filter filter={filter} set={setFilter} close={() => filters(false)} />}
+      {show && (
+        <Filter
+          filter={filter}
+          set={(value) => {
+            setPage(0)
+            setFilter(value)
+          }}
+          close={() => filters(false)}
+        />
+      )}
     </>
   )
 }
@@ -580,6 +659,7 @@ export function Detail({ s, close }) {
         </div>
         <ScoreBadge s={s} />
       </div>
+      {sectors.includes(s.sector) && <DividendPolicy s={s} />}
       {sectors.includes(s.sector) && <CompanyProfile key={s.code} code={s.code} />}
       {s.score == null ? (
         <div className="hint">
@@ -732,7 +812,6 @@ export function Detail({ s, close }) {
             )}
           </>
         )}
-      {s.policy && <p className="good">{s.policy}</p>}
       <DivChart s={s} />
       {s.reportedHistory && (
         <p className="subtle">

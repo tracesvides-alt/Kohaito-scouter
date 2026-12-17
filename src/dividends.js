@@ -13,6 +13,18 @@ export const validActual = (a, day) =>
   a[0] <= day &&
   Date.parse(day) - Date.parse(a[0]) <= 450 * 86400000 &&
   amount(a[1])
+// Both public files use the same issuer check and standalone JPY per share.
+// Do not infer a DPS from ratios, interim data or an older history series.
+export function bestActual(code, today, refreshed, bundled, financials) {
+  const report = financials?.rows[code]
+  const fallback = report && !financials.yieldInputs[code]?.[2] && [report[0], report[8]]
+  return [refreshed, bundled, fallback].reduce(
+    (last, candidate) =>
+      validActual(candidate, today) && (!last || candidate[0] > last[0]) ? candidate : last,
+    null,
+  )
+}
+
 export function readAnnual(payload, code, day) {
   const series = payload?.timeseries?.result?.find(
     (s) => s.meta?.symbol?.[0] === code + '.T' && s.meta.type?.[0] === 'annualDividendPerShare',

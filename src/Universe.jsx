@@ -128,13 +128,20 @@ export function UniverseDialog({ close, quick = false }) {
   const saved = sync.auto === choice && useSaved
   const resume = pending?.provider === choice && pending?.free === free
   const blocked = u.busy || !u.started || sync.busy
-  function start(restart) {
+  const starting = useRef(false)
+  async function start(restart) {
+    if (blocked || starting.current) return
     const key = saved ? '' : field.current?.value.trim() || ''
     if (!saved && (!/^[\x21-\x7e]{8,512}$/.test(key) || zen !== key.startsWith('zenith_')))
       return message('取得先とAPIキーを確認してください。')
     if (field.current) field.current.value = ''
     message('')
-    u.run({ quick, provider: choice, key, free, resume: resume && !restart })
+    starting.current = true
+    try {
+      await u.run({ quick, provider: choice, key, free, resume: resume && !restart })
+    } finally {
+      starting.current = false
+    }
   }
   const stats = u.active && {
     prices: stocks.length,

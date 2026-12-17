@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { annualEligible, holdingDividend, tokyoDay, validActual } from './dividends.js'
+import { annualEligible, bestActual, holdingDividend, tokyoDay, validActual } from './dividends.js'
 
 import { record } from './validation.js'
 import { dateOk } from './dates.js'
@@ -32,7 +32,7 @@ export function useTokyoDay() {
   }, [])
   return day
 }
-export function useDividends(all, hold, ready, day, sync) {
+export function useDividends(all, hold, ready, day, sync, financials) {
   const [bundle, setBundle] = useState(null)
   const [live, setLive] = useState(readCache)
   const [status, setStatus] = useState('')
@@ -43,7 +43,10 @@ export function useDividends(all, hold, ready, day, sync) {
   useEffect(() => {
     let done = false
     fetch('/annual-dividends.json', { signal: AbortSignal.timeout(10000) })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw Error()
+        return res.json()
+      })
       .then((data) => {
         if (!done) setBundle(record(data?.rows) && dateOk(data.asOf) ? data : { rows: {} })
       })
@@ -57,8 +60,7 @@ export function useDividends(all, hold, ready, day, sync) {
   function resolve(s) {
     const row = bundle?.rows[s.code],
       refreshed = live[s.code]?.actual
-    const latest =
-      validActual(refreshed, day) && (!validActual(row, day) || refreshed[0] >= row[0]) ? refreshed : row
+    const latest = bestActual(s.code, day, refreshed, row, financials)
     return holdingDividend(s, hold[s.code]?.entry, latest, day)
   }
   const positions = Object.keys(hold)

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { tokyoDay } from './dividends.js'
 import { prepareMarket } from './marketValidation.js'
 import { validCache, validJob, readBundle } from './validation.js'
+import { stagedEvictions } from './cacheLimits.js'
 import { reserve } from './schedule.js'
 import { access } from './localAccess.js'
 import { domestic, japanMarket, zenithMarket, zenithYields } from './universe.js'
@@ -47,11 +48,46 @@ export function openCache() {
               if (!result) return
               if (backup && base === current.result && base) store.put(base, key)
               store.put(result, id)
+              const slot = id === 'yields' ? 'yield-resume' : 'resume'
+              const marker = store.get(slot)
+              marker.onsuccess = () => {
+                if (result.id && marker.result?.id === result.id) store.delete(slot)
+              }
             } catch (e) {
               reason = e
               tx.abort()
             }
           }
+        })
+      }
+      // Read resume markers and remove only staged API pages in one transaction.
+      function prunePages(today) {
+        return new Promise((yes, no) => {
+          const tx = db.transaction('data', 'readwrite')
+          const store = tx.objectStore('data')
+          const jobs = new Set(),
+            pages = []
+          for (const id of ['resume', 'yield-resume']) {
+            const mark = store.get(id)
+            mark.onsuccess = () => {
+              if (validJob(mark.result)) jobs.add(mark.result.id)
+            }
+          }
+          let remaining = 2
+          for (const prefix of ['zenith:', 'jquants:']) {
+            const req = store.openCursor(IDBKeyRange.bound(prefix, prefix + '\uffff'))
+            req.onsuccess = () => {
+              const cursor = req.result
+              if (cursor) {
+                pages.push({ key: cursor.key, job: cursor.value?.job, saved: cursor.value?.saved })
+                cursor.continue()
+              } else if (--remaining === 0) {
+                for (const key of stagedEvictions(pages, jobs, today)) store.delete(key)
+              }
+            }
+          }
+          tx.oncomplete = yes
+          tx.onabort = () => no(Error('一時データを整理できません。'))
         })
       }
       function clearMarket() {
@@ -68,7 +104,7 @@ export function openCache() {
           tx.onabort = () => no(Error('取得キャッシュを削除できませんでした。'))
         })
       }
-      resolve({ entry, change, clearMarket, close: () => db.close() })
+      resolve({ entry, change, prunePages, clearMarket, close: () => db.close() })
     }
   })
 }
@@ -253,6 +289,7 @@ export function useUniverse() {
         }
       }
       cache = await openCache()
+      await cache.prunePages(tokyoDay())
       const rate = free ? (provider === 'zenith' ? 10 : 5) : 60
       const times = limits.current[provider]
       let connected = false

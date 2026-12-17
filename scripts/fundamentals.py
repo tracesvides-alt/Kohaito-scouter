@@ -6,12 +6,8 @@ import math
 from pathlib import Path
 import subprocess
 import time
-from dividends import BASE, URL
+from dividends import BASE, URL, issuer_matches
 
-# Listed companies whose source data had a code but no segment.
-# Match both identifiers to avoid assigning an unrelated company's figures.
-NEW_LISTINGS = {'581A':'E41784','618A':'E42057','604A':'E41918','505A':'E41309','559A':'E40689',
-                '607A':'E41973','584A':'E41753','598A':'E41917','634A':'E41715'}
 FIELDS = ['totalAssets', 'eps', 'roe', 'equityRatio', 'netIncome', 'per', 'payoutRatio', 'dividendPerShare']
 
 
@@ -118,7 +114,7 @@ def build(today, cache):
                 period = row['fiscalYearEnd']
                 if code not in codes or period > today.isoformat():
                     continue
-                if not row['marketSegment'] and NEW_LISTINGS.get(code) != row['edinetCode']:
+                if not issuer_matches(code, row):
                     continue
                 companies.setdefault(code, {}).setdefault(period, {})[scope] = row
     reports = {c: report(s) for c, s in sorted(companies.items()) if max(s) >= earliest}

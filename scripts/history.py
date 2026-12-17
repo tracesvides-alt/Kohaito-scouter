@@ -1,7 +1,7 @@
 """Generate reported annual DPS series for the J-Quants market screen."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from dividends import BASE, pages
+from dividends import BASE, pages, issuer_matches
 import argparse
 import json
 
@@ -19,7 +19,7 @@ def build(today, cache):
             continue
         for row in pages(year, cache):
             code = row['symbol'].removesuffix('.T')
-            if code not in codes or not row['marketSegment']:
+            if code not in codes or not issuer_matches(code, row):
                 continue
             end, value = row['fiscalYearEnd'], row.get('dividendPerShare')
             if end > today.isoformat() or not isinstance(value, (int, float)) or not 0 <= value <= 100000:

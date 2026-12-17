@@ -25,6 +25,7 @@ function Link({ href, children }) {
 export function ScheduleDialog({ close }) {
   const { schedule: s, universe } = useApp()
   const field = useRef()
+  const starting = useRef(false)
   const info = s.info
   const blocked = !s.ready || s.busy || universe.busy
   const checked =
@@ -183,10 +184,16 @@ export function ScheduleDialog({ close }) {
         <button
           className="primary full"
           disabled={blocked}
-          onClick={() => {
+          onClick={async () => {
+            if (blocked || starting.current) return
+            starting.current = true
             const secret = field.current?.value
             if (field.current) field.current.value = ''
-            s.sync({ secret, manual: true })
+            try {
+              await s.sync({ secret, manual: true })
+            } finally {
+              starting.current = false
+            }
           }}
         >
           <RefreshCw />

@@ -13,22 +13,24 @@ on:
         options: [monthly, weekly, watch]
   push:
     branches: [main]
-    paths: ['.github/workflows/market.yml', 'scripts/**', 'src/**', 'api/**', 'lib/**', 'tests/**', 'package*.json', 'vercel.json']
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 24
+          node-version: 26
       - run: npm ci --ignore-scripts && npm test && npm run build
+      - run: npm run test:browser
       - run: node scripts/market-sync.mjs
   check-storage:
     if: github.event_name == 'push' && github.repository == 'tracesvides-alt/Kohaito-scouter'
@@ -39,15 +41,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 24
+          node-version: 26
       - run: node scripts/market-sync.mjs --probe
   configuration:
-    if: github.event_name != 'push' && github.ref == 'refs/heads/main' && github.repository == 'tracesvides-alt/Kohaito-scouter'
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.repository == 'tracesvides-alt/Kohaito-scouter'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
@@ -84,12 +86,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 24
+          node-version: 26
       - name: Update private market snapshot
         env:
           MARKET_UPDATES_ENABLED: 'true'

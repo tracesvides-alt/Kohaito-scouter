@@ -36,6 +36,7 @@ export function useRanking(stocks, metrics, day) {
     ...result,
     goal,
     choose,
+    financials: bundle.financials,
     date: bundle.financials?.asOf,
     loading: !bundle.done,
     incomplete: bundle.incomplete,

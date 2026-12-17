@@ -10,6 +10,16 @@ BASE = Path(__file__).resolve().parents[1]
 URL = 'https://query1.jfnc.org/jf/v1/screener'
 
 
+# Listed companies whose source data had a code but no segment.
+# Match both identifiers to avoid assigning an unrelated company's figures.
+NEW_LISTINGS = {'581A':'E41784','618A':'E42057','604A':'E41918','505A':'E41309','559A':'E40689',
+                '607A':'E41973','584A':'E41753','598A':'E41917','634A':'E41715'}
+
+def issuer_matches(code, row):
+    expected = NEW_LISTINGS.get(code)
+    return row['edinetCode'] == expected if expected else bool(row['marketSegment'])
+
+
 def pages(year, cache):
     offset = 0
     seen = set()
@@ -53,7 +63,7 @@ def build(today, cache):
             continue
         for row in pages(year, cache):
             code = row['symbol'].removesuffix('.T')
-            if code not in codes or not row['marketSegment']:
+            if code not in codes or not issuer_matches(code, row):
                 continue
             period, value = row['fiscalYearEnd'], row.get('dividendPerShare')
             if not (today-timedelta(days=450)).isoformat() <= period <= today.isoformat():

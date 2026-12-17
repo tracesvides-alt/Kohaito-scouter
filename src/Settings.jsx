@@ -243,6 +243,7 @@ export function Settings({ close }) {
     }
   }
   async function run(mode, row) {
+    if (ctl.current) return
     const key = secret.current.value.trim()
     if (!key) return setStatus('APIキーを入力してください')
     const controller = new AbortController()
@@ -314,6 +315,7 @@ export function Settings({ close }) {
     } catch (err) {
       setStatus(err.name === 'AbortError' ? '更新を停止しました。完了した銘柄は保存済みです。' : err.message)
     } finally {
+      ctl.current = null
       running(false)
     }
   }

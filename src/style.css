@@ -783,12 +783,6 @@ label {
 .empty > svg {
   color: #7668e6;
 }
-.load {
-  display: flex;
-  margin: 15px auto;
-  color: var(--primary);
-  height: 36px;
-}
 .footnote {
   margin-top: 14px;
   line-height: 1.8;
@@ -2554,3 +2548,63 @@ td.yield small {
   font-size: 12px;
   margin-top: 6px;
 }
+
+/* Ranking pages and published capital return policies */
+.listing .scroll { scroll-margin-top: 82px; }
+.ranking-pages {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 8px;
+}
+.ranking-pages button, .ranking-pages select {
+  height: 40px;
+  font-size: 13px;
+}
+.ranking-pages button { padding: 0 10px; color: var(--primary); }
+.ranking-pages select { width: auto; max-width: 55%; }
+.ident .policy-badge {
+  display: inline-block;
+  color: #5042bb;
+  background: #f1efff;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.policy {
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: #f7f8fe;
+  border: 1px solid #e4e5f7;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.policy-heading, .policy-heading a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.policy-heading h3 { margin: 0; font-size: 15px; }
+.policy-heading a { color: var(--primary); font-size: 12px; font-weight: 600; }
+.policy p, .policy dl { margin: 7px 0 0; }
+.policy .policy-date, .policy-caption {
+  font-size: 12px;
+  color: #55627a;
+  margin-top: 6px;
+}
+.policy dl > div {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  padding: 6px 0;
+  border-top: 1px solid #e1e4f0;
+}
+.policy dt { color: #4f5671; }
+.policy dd { margin: 0; font-weight: 650; }
+.policy-caption { margin-top: 9px; }

@@ -2,25 +2,30 @@ import React, { useEffect, useState } from 'react'
 import { Building2, ChevronDown, ExternalLink } from 'lucide-react'
 import { fmt, pct } from './ui.jsx'
 import { notes } from './companyNotes.js'
+import { trimCompanies } from './cacheLimits.js'
 import initial from './companySeed.json' with { type: 'json' }
 
 const cache = new Map()
 function loadCompany(code) {
   const found = cache.get(code)
   if (found?.until > Date.now()) return found.request
+  function discard() {
+    if (cache.get(code)?.request === request) cache.delete(code)
+  }
   const request = fetch('/api/company?code=' + code, { signal: AbortSignal.timeout(22000) })
     .then(async (response) => {
       if (!response.ok) throw new Error('unavailable')
       const data = await response.json()
       if (data.code !== code) throw new Error('wrong company')
-      if (data.partial) cache.delete(code)
+      if (data.partial) discard()
       return data
     })
     .catch(() => {
-      cache.delete(code)
+      discard()
       return null
     })
   cache.set(code, { request, until: Date.now() + 3600000 })
+  trimCompanies(cache, Date.now())
   return request
 }
 

@@ -1,0 +1,486 @@
+{
+  "1605": {
+    "issuer": "INPEX",
+    "source": "https://www.inpex.com/ir/shareholder/dividend.html",
+    "checked": "2026-12-17",
+    "period": "2025〜2027年度",
+    "through": "2027-12-31",
+    "progressive": "年90円を起点に累進配当",
+    "total": "50%以上を目指す",
+    "note": "事業環境や財務状況に応じて自己株式も取得。"
+  },
+  "1802": {
+    "issuer": "大林組",
+    "source": "https://ir.obayashi.co.jp/ja/ir/ir-news/news202611131800/main/0/link/20261113presentation_note.pdf#page=43",
+    "checked": "2026-12-17",
+    "period": "2026年度説明資料",
+    "through": "2027-03-31",
+    "doe": "5%が目安",
+    "note": "普通配当を対象とし、長期的な安定配当を重視。"
+  },
+  "1925": {
+    "issuer": "大和ハウス工業",
+    "source": "https://www.daiwahouse.co.jp/ir/governance/pdf/principle1-3_2.pdf#page=1",
+    "checked": "2026-12-17",
+    "period": "第7次中期経営計画",
+    "through": "2027-03-31",
+    "payout": "35%以上",
+    "note": "親会社株主に帰属する純利益が基準。安定配当を重視。"
+  },
+  "1928": {
+    "issuer": "積水ハウス",
+    "source": "https://www.sekisuihouse.co.jp/company/financial/library/ir_document/_227230/2025_kaiji/20260305-1.pdf#page=56",
+    "checked": "2026-12-17",
+    "period": "2026〜2028年度",
+    "through": "2029-01-31",
+    "payout": "中期平均40%以上",
+    "floor": "年145円／株",
+    "note": "自己株式の取得は資金配分と財務状況を踏まえて判断。"
+  },
+  "2768": {
+    "issuer": "双日",
+    "source": "https://www.sojitz.com/pdf/jp/ir/reports/2027j_02_07_investors_guide.pdf#page=8",
+    "checked": "2026-12-17",
+    "period": "中期経営計画2026",
+    "through": "2027-03-31",
+    "progressive": "株主資本を基準に累進配当",
+    "doe": "4.5%",
+    "note": "自己資本からその他の構成要素を除いて計算。3年累計の基礎的営業CFの約3割を株主に還元。"
+  },
+  "2802": {
+    "issuer": "味の素",
+    "source": "https://www.ajinomoto.co.jp/company/jp/ir/stock/dividend.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "progressive": "利益の一時的な落ち込みでも維持または増配",
+    "total": "50%以上が目安",
+    "note": "一時的な減損の影響を抑えるため、事業利益に基づいて配当額を決定。"
+  },
+  "2914": {
+    "issuer": "日本たばこ産業",
+    "source": "https://www.jti.co.jp/investors/finance/yield/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "75%が目安",
+    "note": "上下5ポイント程度の幅を持たせて判断。"
+  },
+  "3002": {
+    "issuer": "グンゼ",
+    "source": "https://www.gunze.co.jp/ir/shareholders/dividend/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "doe": "4.0%以上が目安",
+    "note": "連結ROEが8%に達するまでは還元性向100%超を掲げる。"
+  },
+  "3105": {
+    "issuer": "日清紡ホールディングス",
+    "source": "https://www.nisshinbo.co.jp/ir/stock/paperwork.html",
+    "checked": "2026-12-17",
+    "period": "2026年度までの目標",
+    "through": "2026-12-31",
+    "maintain": "配当維持または増配が基本",
+    "floor": "年36円／株",
+    "payout": "連結40%を目指す"
+  },
+  "3106": {
+    "issuer": "倉敷紡績",
+    "source": "https://www.kurabo.co.jp/ir/assets/202603_4q_ir.pdf#page=22",
+    "checked": "2026-12-17",
+    "period": "中期計画 Accelerate’27",
+    "through": "2028-03-31",
+    "doe": "4%が目標",
+    "note": "株主資本にその他の包括利益累計額を加え、期首と期末の平均を使用。"
+  },
+  "3741": {
+    "issuer": "セック",
+    "source": "https://www.sec.co.jp/ja/ir/stockinfo/dividend.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "当面40%が目安"
+  },
+  "4043": {
+    "issuer": "トクヤマ",
+    "source": "https://www.tokuyama.co.jp/ir/pdf/2026mar_managementplan.pdf#page=19",
+    "checked": "2026-12-17",
+    "period": "中期経営計画2030",
+    "through": "2031-03-31",
+    "doe": "2030年度に4.0%が目標",
+    "note": "継続的な増配を目指す。最終年度の目標値。"
+  },
+  "4202": {
+    "issuer": "ダイセル",
+    "source": "https://www.daicel.com/ir/stock/return/",
+    "checked": "2026-12-17",
+    "period": "2026年度から",
+    "doe": "5%以上が目標",
+    "progressive": "累進配当を継続",
+    "total": "各年度60%以上が目標",
+    "note": "自己株式も機動的に取得。"
+  },
+  "4204": {
+    "issuer": "積水化学工業",
+    "source": "https://www.sekisui.co.jp/news/pdf/261030.pdf#page=1",
+    "checked": "2026-12-17",
+    "period": "中期経営計画 Accelerate 2028",
+    "through": "2029-03-31",
+    "doe": "3.5%以上",
+    "progressive": "累進配当を実施",
+    "payout": "40%以上",
+    "total": "D/Eレシオが0.5以下なら50%以上",
+    "note": "資金残高や投資の進み具合、株価を考慮して追加還元も検討。"
+  },
+  "4502": {
+    "issuer": "武田薬品工業",
+    "source": "https://www.takeda.com/jp/investors/stock-information/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "progressive": "年間配当を毎年維持または増額"
+  },
+  "4507": {
+    "issuer": "塩野義製薬",
+    "source": "https://www.shionogi.com/content/dam/shionogi/jp/investors/ir-library/presentation-materials/fy2026/2q/J_20261104%20%282%29.pdf#page=48",
+    "checked": "2026-12-17",
+    "period": "2026年度中間決算説明資料",
+    "through": "2027-03-31",
+    "doe": "4%以上が目標",
+    "note": "投資の進捗や市場環境に応じ、自己株式も取得。"
+  },
+  "4523": {
+    "issuer": "エーザイ",
+    "source": "https://www.eisai.co.jp/company/governance/cgregulations/pdf/cgovernance20250618.pdf#page=2",
+    "checked": "2026-12-17",
+    "period": "コーポレートガバナンス方針",
+    "doe": "判断指標に採用",
+    "note": "親会社所有者帰属持分を基準に、フリーキャッシュフローも考慮。"
+  },
+  "5020": {
+    "issuer": "ENEOSホールディングス",
+    "source": "https://www.hd.eneos.co.jp/ir/stock/dividend.html",
+    "checked": "2026-12-17",
+    "period": "第4次中期経営計画",
+    "through": "2028-03-31",
+    "progressive": "年30円を起点に業績に応じて増配",
+    "total": "3年平均で50%以上",
+    "note": "在庫影響を除いた当期利益が基準。自己株式取得を含む。"
+  },
+  "5401": {
+    "issuer": "日本製鉄",
+    "source": "https://www.nipponsteel.com/ir/stock/dividend.html",
+    "checked": "2026-12-17",
+    "period": "2026〜2030年度",
+    "through": "2031-03-31",
+    "payout": "連結で年30%程度",
+    "floor": "年24円／株"
+  },
+  "5411": {
+    "issuer": "JFEホールディングス",
+    "source": "https://www.jfe-holdings.co.jp/common/pdf/investor/personal/presentation/20261026_presentation.pdf#page=24",
+    "checked": "2026-12-17",
+    "period": "第8次中期経営計画（2025〜2027年度）",
+    "through": "2028-03-31",
+    "payout": "30%程度",
+    "floor": "年80円／株"
+  },
+  "5802": {
+    "issuer": "住友電気工業",
+    "source": "https://sumitomoelectric.com/jp/ir/stock-info/dividend",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "note": "安定配当を基本に、連結業績・配当性向・内部留保を考慮して決定。"
+  },
+  "5803": {
+    "issuer": "フジクラ",
+    "source": "https://www.fujikura.co.jp/newsrelease/management/__icsFiles/afieldfile/2026/05/19/260519.pdf#page=24",
+    "checked": "2026-12-17",
+    "period": "2026〜2028年度の資金配分計画",
+    "through": "2029-03-31",
+    "payout": "40%を想定",
+    "note": "3年間の資金配分計画に示した水準。毎年の下限を示すものではありません。"
+  },
+  "6013": {
+    "issuer": "タクマ",
+    "source": "https://www.takuma.co.jp/investor/pdf/statementaccounts/2026/2026_2q_supplementary.pdf#page=10",
+    "checked": "2026-12-17",
+    "period": "第14次中期経営計画",
+    "through": "2027-03-31",
+    "doe": "4.0%",
+    "payout": "50%",
+    "note": "2つの基準から算出した配当額のうち、高い方を目標に設定。"
+  },
+  "6301": {
+    "issuer": "小松製作所",
+    "source": "https://www.komatsu.jp/ja/ir/shares/dividends",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "連結40%以上",
+    "note": "安定した配当の継続を重視。"
+  },
+  "6501": {
+    "issuer": "日立製作所",
+    "source": "https://www.hitachi.com/ja-jp/ir/stock/dividend/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "note": "安定配当を基本に、自己株式も機動的に取得。"
+  },
+  "6503": {
+    "issuer": "三菱電機",
+    "source": "https://www.mitsubishielectric.co.jp/investors/data/negotiable-securities/pdf/155.pdf#page=62",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "doe": "調整後3%程度",
+    "note": "その他の包括利益累計額を除いた株主資本が基準。"
+  },
+  "6645": {
+    "issuer": "オムロン",
+    "source": "https://www.omron.com/jp/ja/ir/kabunushi/haibun.html",
+    "checked": "2026-12-17",
+    "period": "2026年度から",
+    "doe": "3%程度が基準",
+    "note": "中長期の成長投資を優先し、過去の配当実績も考慮。"
+  },
+  "6701": {
+    "issuer": "日本電気",
+    "source": "https://jpn.nec.com/press/202611/images/0901-01-01.pdf#page=1",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "note": "利益と必要な資金を踏まえ、安定的な増配と機動的な自己株式取得を目指す。"
+  },
+  "6988": {
+    "issuer": "日東電工",
+    "source": "https://www.nitto.com/jp/ja/ir/stock/dividend/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "doe": "4%以上が目標",
+    "total": "60%以上が目標"
+  },
+  "7167": {
+    "issuer": "めぶきフィナンシャルグループ",
+    "source": "https://www2.jpx.co.jp/disc/71670/140120261110572324.pdf#page=2",
+    "checked": "2026-12-17",
+    "period": "2027年度までの目標",
+    "through": "2028-03-31",
+    "payout": "2027年度までに40%以上",
+    "note": "利益成長を通じて1株当たり配当の継続的な増加を目指す。"
+  },
+  "7203": {
+    "issuer": "トヨタ自動車",
+    "source": "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_presentation_2_jp.pdf#page=15",
+    "checked": "2026-12-17",
+    "period": "2027年3月期の配当方針",
+    "through": "2027-03-31",
+    "note": "長期保有の株主への還元として、安定して増配を続ける方針。"
+  },
+  "7327": {
+    "issuer": "第四北越フィナンシャルグループ",
+    "source": "https://www2.jpx.co.jp/disc/73270/140120261112575139.pdf#page=2",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "progressive": "1株当たり配当は原則累進",
+    "payout": "40%程度"
+  },
+  "7552": {
+    "issuer": "ハピネット",
+    "source": "https://www.happinet.co.jp/ir/stock/dividend.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "連結40%が目標",
+    "note": "安定配当として年30円／株の維持を掲げる。"
+  },
+  "8001": {
+    "issuer": "伊藤忠商事",
+    "source": "https://www.itochu.co.jp/ja/ir/financial_statements/2026/__icsFiles/afieldfile/2026/05/01/26_ended_01.pdf#page=9",
+    "checked": "2026-12-17",
+    "period": "2026年度",
+    "through": "2027-03-31",
+    "progressive": "累進配当を明記",
+    "floor": "年44円／株（2026年度計画）"
+  },
+  "8002": {
+    "issuer": "丸紅",
+    "source": "https://www.marubeni.com/jp/news/2026/release/data/202611041_1J.pdf#page=8",
+    "checked": "2026-12-17",
+    "period": "GC2027（2026年3月期〜2028年3月期）",
+    "through": "2028-03-31",
+    "progressive": "中長期の利益成長に応じた累進配当"
+  },
+  "8031": {
+    "issuer": "三井物産",
+    "source": "https://www.mitsui.com/jp/ja/ir/library/meeting/pdf/ja_263_4q_chukei_notice.pdf#page=1",
+    "checked": "2026-12-17",
+    "period": "2027年3月期〜2029年3月期",
+    "through": "2029-03-31",
+    "progressive": "維持または増配",
+    "floor": "年140円／株",
+    "note": "3年累計の基礎営業キャッシュフローの約50%を、配当と自己株式取得で還元する方針。"
+  },
+  "8035": {
+    "issuer": "東京エレクトロン",
+    "source": "https://www.tel.co.jp/ir/stocks/dividend/index.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "50%が目安",
+    "floor": "年10円／株",
+    "note": "親会社株主に帰属する利益が基準。2期連続で利益が出ない場合は配当の見直しを検討。"
+  },
+  "8053": {
+    "issuer": "住友商事",
+    "source": "https://www.sumitomocorp.com/ja/jp/ir/stock/information",
+    "checked": "2026-12-17",
+    "period": "中期経営計画2026以降",
+    "progressive": "年間配当を維持し、利益成長に応じて増配を目指す",
+    "total": "40%以上"
+  },
+  "8058": {
+    "issuer": "三菱商事",
+    "source": "https://www.mitsubishicorp.com/jp/ja/ir/shareholder/allot/",
+    "checked": "2026-12-17",
+    "period": "経営戦略2027",
+    "through": "2028-03-31",
+    "progressive": "累進配当を継続"
+  },
+  "8267": {
+    "issuer": "イオン",
+    "source": "https://www.aeon.info/ir/stock/dividend/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "maintain": "年間配当を前年以上に維持",
+    "payout": "連結30%が目標"
+  },
+  "8306": {
+    "issuer": "三菱UFJフィナンシャル・グループ",
+    "source": "https://www.mufg.jp/ir/stock/return/index.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "40%程度",
+    "note": "利益の成長に合わせ、1株当たり配当を安定して増やす方針。"
+  },
+  "8316": {
+    "issuer": "三井住友フィナンシャルグループ",
+    "source": "https://www.smfg.co.jp/investor/stock/dividend.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "progressive": "累進的な配当を維持",
+    "payout": "40%を維持"
+  },
+  "8411": {
+    "issuer": "みずほフィナンシャルグループ",
+    "source": "https://www.mizuho-fg.co.jp/investors/financial/briefing/pdf/20261120_2.pdf#page=39",
+    "checked": "2026-12-17",
+    "period": "2026年11月説明資料",
+    "progressive": "毎期5円の増配が目安",
+    "total": "50%以上が目安",
+    "note": "業績・資本の状況や投資機会を踏まえ、自己株式取得を判断。"
+  },
+  "8566": {
+    "issuer": "リコーリース",
+    "source": "https://www2.jpx.co.jp/disc/85660/140120260507517980.pdf#page=2",
+    "checked": "2026-12-17",
+    "period": "2026〜2031年度の特別配当",
+    "through": "2032-03-31",
+    "progressive": "2032年度以降も特別配当込みの水準で累進配当の継続を目指す",
+    "note": "2026年度から6期連続で特別配当を予定。"
+  },
+  "8591": {
+    "issuer": "オリックス",
+    "source": "https://www.orix.co.jp/grp/company/ir/stock/dividend.html",
+    "checked": "2026-12-17",
+    "period": "2027年3月期の配当予想の基準",
+    "through": "2027-03-31",
+    "payout": "調整後EPSの39%",
+    "floor": "年156.10円／株",
+    "note": "調整後EPSから計算した額と下限額のうち高い方を採用。"
+  },
+  "8593": {
+    "issuer": "三菱HCキャピタル",
+    "source": "https://www.mitsubishi-hc-capital.com/investors/stock/assets/pdf/2026052201.pdf#page=25",
+    "checked": "2026-12-17",
+    "period": "2027年3月期に適用の中期経営計画",
+    "through": "2027-03-31",
+    "payout": "45%以上",
+    "note": "利益成長を通じた配当総額の拡大を目指す。"
+  },
+  "8622": {
+    "issuer": "水戸証券",
+    "source": "https://www2.jpx.co.jp/disc/86220/140120260917537797.pdf#page=2",
+    "checked": "2026-12-17",
+    "period": "2026年3月期〜2030年3月期",
+    "through": "2030-03-31",
+    "payout": "50%程度",
+    "floor": "年30円／株"
+  },
+  "8725": {
+    "issuer": "MS&ADインシュアランスグループホールディングス",
+    "source": "https://www2.jpx.co.jp/disc/87250/140120260520542381.pdf#page=1",
+    "checked": "2026-12-17",
+    "period": "2026年5月配当決議時の方針",
+    "through": "2027-03-31",
+    "total": "グループ修正利益の50%が基本",
+    "note": "1株当たり配当の安定を重視し、自己株式取得も含めて還元。"
+  },
+  "8766": {
+    "issuer": "東京海上ホールディングス",
+    "source": "https://www.tokiomarinehd.com/ir/cfomessage/",
+    "checked": "2026-12-17",
+    "period": "2026年度から",
+    "payout": "原則50%",
+    "note": "IFRS修正純利益の3年平均が基準。移行初年度は従来の方針による増配水準も考慮。"
+  },
+  "9020": {
+    "issuer": "東日本旅客鉄道",
+    "source": "https://www.jreast.co.jp/company/ir/management/dividend/index.html/",
+    "checked": "2026-12-17",
+    "period": "2027年度に向けた目標",
+    "through": "2028-03-31",
+    "payout": "段階的に40%へ",
+    "note": "成長投資の進捗を踏まえ、利益成長による増配を目指す。"
+  },
+  "9432": {
+    "issuer": "NTT",
+    "source": "https://group.ntt/jp/ir/shares/dividend.html",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "note": "継続した増配と機動的な自己株式取得を基本とする。"
+  },
+  "9433": {
+    "issuer": "KDDI",
+    "source": "https://www.kddi.com/corporate/ir/stock-rating/dividend",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "payout": "連結40%超を維持",
+    "note": "事業成長に合わせた安定増配を目指す。"
+  },
+  "9434": {
+    "issuer": "ソフトバンク",
+    "source": "https://www.softbank.jp/corp/ir/stock/performance/",
+    "checked": "2026-12-17",
+    "period": "2027年3月期〜2031年3月期",
+    "through": "2031-03-31",
+    "note": "普通株式を対象に、利益の伸びに合わせて継続的な増配を目指す。"
+  },
+  "9470": {
+    "issuer": "学研ホールディングス",
+    "source": "https://www.gakken.co.jp/ja/ir/news/news-251119_4Q_Briefing_Gakken2027text/main/0/link/Briefing%28JP%29_Financial%20Result%20for%20the%20Fiscal%20Year%20Ended%20September%2030%2C%202026.pdf#page=30",
+    "checked": "2026-12-17",
+    "period": "2027年9月期の計画",
+    "through": "2027-09-30",
+    "doe": "2.5%を計画",
+    "note": "配当の安定性を重視し、2026年9月期からDOEを導入。"
+  },
+  "9532": {
+    "issuer": "大阪瓦斯",
+    "source": "https://www.osakagas.co.jp/company/ir/stock/return/",
+    "checked": "2026-12-17",
+    "period": "基本方針",
+    "doe": "3.5%が目標",
+    "progressive": "累進配当が基本",
+    "note": "大阪ガス単体の分配可能額の範囲で、業績や経営計画も考慮。"
+  },
+  "156A": {
+    "issuer": "マテリアルグループ",
+    "source": "https://www2.jpx.co.jp/disc/156A0/140120261014550723.pdf#page=53",
+    "checked": "2026-12-17",
+    "period": "2026年8月期決算説明資料",
+    "progressive": "原則として維持または増配",
+    "payout": "連結33%が目安"
+  }
+}

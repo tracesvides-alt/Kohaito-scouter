@@ -4,6 +4,7 @@ import disclosures from './disclosures.json' with { type: 'json' }
 import otherMarkets from './other-markets.json' with { type: 'json' }
 import { dividendYield } from './rankViews.js'
 import { validAnnual, validInputs, validHistory } from './validation.js'
+import { currentPolicy } from './dividendPolicy.js'
 import { domestic } from './universe.js'
 
 // All financial results stay in a separate record. A reported DPS is never a forecast.
@@ -100,6 +101,7 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
     const item = {
       ...stock,
       annual: a,
+      returnPolicy: currentPolicy(stock.code, today),
       displayYield: dividendYield(stock, a, bundle.metrics?.[stock.code], today),
       evaluation,
       score: total,
