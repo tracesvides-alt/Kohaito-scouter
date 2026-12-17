@@ -79,6 +79,11 @@ export function UniverseBar() {
             )}
           </>
         )}
+        {u.active?.retained > 0 && (
+          <small>
+            前回の株価を維持した銘柄　{fmt(u.active.retained)}件。各銘柄の基準日をご確認ください。
+          </small>
+        )}
         {ranking.incomplete && !ranking.loading && (
           <small>
             決算・配当実績の一部を読み込めません。
@@ -143,6 +148,7 @@ export function UniverseDialog({ close, quick = false }) {
         {quick && u.metrics && (
           <div className="sync-state">
             取得済み　{fmt(u.metrics.count)}銘柄 ・ 最新の基準日 {u.metrics.asOf}
+            {u.metrics.retained > 0 && ' ・ 前回値 ' + fmt(u.metrics.retained) + '件'}
           </div>
         )}
         {!quick && stats && (

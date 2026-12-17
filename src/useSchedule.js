@@ -5,6 +5,22 @@ import { tokyoDay } from './dividends.js'
 import { scheduledRows } from './schedule.js'
 import { openCache } from './useUniverse.js'
 
+import { dateOk } from './dates.js'
+import { record, readBundle } from './validation.js'
+function checkedSummary(meta) {
+  if (
+    !record(meta) ||
+    !['week', 'watchDay', 'scan', 'asOf', 'watchAsOf'].every((k) => meta[k] == null || dateOk(meta[k])) ||
+    (meta.checkedAt != null &&
+      (typeof meta.checkedAt !== 'string' || !Number.isFinite(Date.parse(meta.checkedAt)))) ||
+    (meta.status != null && typeof meta.status !== 'string') ||
+    !['count', 'pending', 'total', 'reserved', 'remaining'].every(
+      (k) => meta[k] == null || (Number.isSafeInteger(meta[k]) && meta[k] >= 0),
+    )
+  )
+    throw Error('自動更新の記録を読み込めません。接続設定を確認してください。')
+  return meta
+}
 const known = new Set(domestic.map((s) => s.code))
 async function exchange(link, body) {
   const res = await fetch('/api/sync', {
@@ -23,7 +39,7 @@ async function exchange(link, body) {
   return res.json()
 }
 
-export function useSchedule(universe, prefs) {
+export function useSchedule(universe, prefs, paused = false) {
   const codes = [...new Set([...Object.keys(prefs.hold), ...prefs.favs])]
     .filter((c) => known.has(c))
     .sort()
@@ -37,10 +53,10 @@ export function useSchedule(universe, prefs) {
   const last = useRef(0)
   const synced = useRef(null)
   const latest = useRef()
-  latest.current = { codes, universe }
+  latest.current = { codes, universe, paused }
 
   async function sync({ secret, manual = false, disconnect = false } = {}) {
-    if (lock.current || latest.current.universe.busy) return
+    if (latest.current.paused || lock.current || latest.current.universe.busy) return
     lock.current = true
     setBusy(true)
     fail('')
@@ -69,16 +85,16 @@ export function useSchedule(universe, prefs) {
         )
         return
       }
-      if (link.summary) setInfo(link.summary)
+      if (link.summary) setInfo(checkedSummary(link.summary))
       const { state } = await exchange(link, { op: 'read', revision: manual ? null : link.revision })
       let applied = false
       if (state) {
         const { prices, finance, pending, ...meta } = await unseal(link.key, 'state', state)
-        link.summary = { ...meta, pending: pending?.length || 0 }
+        link.summary = checkedSummary({ ...meta, pending: pending?.length || 0 })
         if (meta.week) {
           const res = await fetch('/annual-history.json', { signal: AbortSignal.timeout(18000) })
           if (!res.ok) throw Error('配当実績を読み込めません。再度お試しください。')
-          const history = (await res.json()).rows
+          const history = readBundle(await res.json()).rows
           const rows = scheduledRows({ prices, finance, pending }, history, tokyoDay())
           if (!rows.length) throw Error('株価データを確認できません。')
           applied = await latest.current.universe.adopt(
@@ -88,7 +104,7 @@ export function useSchedule(universe, prefs) {
               scheduled: true,
               free: true,
               day: meta.week,
-              asOf: meta.asOf,
+              asOf: meta.watchAsOf > meta.asOf ? meta.watchAsOf : meta.asOf,
               total: meta.total,
               rows,
               on: true,
@@ -100,6 +116,7 @@ export function useSchedule(universe, prefs) {
         await cache.entry('schedule-link', link)
         setInfo(link.summary)
       }
+      if (latest.current.paused) return
       const current = latest.current.codes
       if (current !== link.codes || manual) {
         const data = await seal(link.key, 'watch', current ? current.split(',') : [])
@@ -127,7 +144,7 @@ export function useSchedule(universe, prefs) {
     }
   }
   useEffect(() => {
-    if (!universe.started) return
+    if (paused || !universe.started) return
     sync()
     function check() {
       if (document.visibilityState === 'visible' && Date.now() - last.current > 15 * 60 * 1000) sync()
@@ -140,11 +157,11 @@ export function useSchedule(universe, prefs) {
       document.removeEventListener('visibilitychange', check)
       clearInterval(timer)
     }
-  }, [universe.started])
+  }, [universe.started, paused])
   useEffect(() => {
-    if (!info || busy || error || universe.busy || synced.current === codes) return
+    if (paused || !info || busy || error || universe.busy || synced.current === codes) return
     const timer = setTimeout(() => sync(), 500)
     return () => clearTimeout(timer)
-  }, [codes, busy, info, error, universe.busy])
+  }, [codes, busy, info, error, universe.busy, paused])
   return { info, busy, error, message, ready, sync, count: codes ? codes.split(',').length : 0 }
 }

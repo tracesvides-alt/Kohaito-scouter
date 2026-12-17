@@ -3,10 +3,27 @@ import { annualEligible } from './dividends.js'
 import { sources, mergeQuote, queryData } from './forecast.js'
 import { access, storedSource, deleteAccess, saveAccess } from './localAccess.js'
 
+import { dateOk } from './dates.js'
+import { record } from './validation.js'
 const cacheKey = 'kohaito_forecasts_v1'
 function readQuotes() {
   try {
-    return JSON.parse(localStorage.getItem(cacheKey)) || {}
+    const data = JSON.parse(localStorage.getItem(cacheKey))
+    if (!record(data)) return {}
+    return Object.fromEntries(
+      Object.entries(data).filter(
+        ([, q]) =>
+          record(q) &&
+          dateOk(q.checked) &&
+          Object.hasOwn(sources, q.via) &&
+          (!q.forecast ||
+            (record(q.forecast) &&
+              typeof q.forecast.provider === 'string' &&
+              dateOk(q.forecast.period) &&
+              dateOk(q.forecast.published))) &&
+          (!q.close || (record(q.close) && dateOk(q.close.date) && Number.isFinite(q.close.price))),
+      ),
+    )
   } catch {
     return {}
   }

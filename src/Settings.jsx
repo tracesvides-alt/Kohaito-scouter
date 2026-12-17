@@ -141,9 +141,13 @@ export function Settings({ close }) {
       if (file.size > 12e6) throw Error('12MB以下のファイルを選択してください。')
       const text = await file.text()
       if (backup) {
-        const settings = restore(text, new Set([...ranking.byCode.keys(), ...stocks.map((s) => s.code)]))
-        if (confirm('現在の保有株・お気に入り・目標利回りを置き換えますか？')) {
-          replace(settings)
+        const settings = restore(
+          text,
+          new Set([...directory.keys(), ...ranking.byCode.keys(), ...stocks.map((s) => s.code)]),
+          prefs,
+        )
+        if (confirm('現在の保有株・お気に入り・目標利回り・保存された診断条件を置き換えますか？')) {
+          if (!(await replace(settings))) return
           notify('復元しました')
           close()
         }
@@ -423,7 +427,7 @@ export function Settings({ close }) {
       <details>
         <summary>銘柄データをCSVで追加・更新</summary>
         <p>
-          株価・年間配当・EPSは1株当たり円、率は%単位。historyは分割調整した年次実績を古い順に「|」で区切ります。見本の行は自動で除外します。UTF-8形式で保存してください。
+          株価・年間配当・EPSは1株当たり円、率は%単位。historyは分割調整した年次実績を古い順に「|」で区切ります。予想対象期末（forecastEnd）は年-月-日で入力してください。未指定の銘柄は買い候補と通知から外れます。見本の行は自動で除外します。UTF-8形式で保存してください。
         </p>
         <div className="actions">
           <button className="secondary" onClick={() => download('stocks.csv', csvExample(), 'text/csv')}>
@@ -441,7 +445,7 @@ export function Settings({ close }) {
       <details>
         <summary>保有情報のバックアップ・復元</summary>
         <p>
-          保有株、取得単価、お気に入り、目標利回りを含むファイルです。別端末で追加銘柄を使う場合は、先に同じ銘柄を取り込んでください。
+          保有株、取得単価、お気に入り、目標利回り、診断条件を含むファイルです。別端末で追加銘柄を使う場合は、先に同じ銘柄を取り込んでください。
         </p>
         <div className="actions">
           <button
@@ -451,7 +455,7 @@ export function Settings({ close }) {
                 'scouter-private.json',
                 JSON.stringify({
                   version: 1,
-                  settings: { hold: prefs.hold, favs: prefs.favs, targets: prefs.targets },
+                  settings: prefs,
                 }),
                 'application/json',
               )

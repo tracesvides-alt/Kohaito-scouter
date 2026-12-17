@@ -1,7 +1,8 @@
+import { dateOk, tokyoDay } from './dates.js'
 import { directory } from './directory.js'
 import Papa from 'papaparse'
 import { sectors } from './finance.js'
-const namespace = 'kohaito_v1'
+export const namespace = 'kohaito_v1'
 export const empty = {
   hold: {},
   favs: [],
@@ -13,24 +14,19 @@ export const empty = {
   exclude: [],
   seen: '',
 }
-export function load() {
-  try {
-    return { ...empty, ...JSON.parse(localStorage.getItem(namespace) || '{}') }
-  } catch {
-    return empty
-  }
-}
-export function save(settings) {
-  localStorage.setItem(namespace, JSON.stringify(settings))
-}
 export function storage(items, reset = false) {
   return new Promise((resolve, reject) => {
     const db = indexedDB.open('kohaito-market', 1)
     db.onupgradeneeded = () => db.result.createObjectStore('stocks', { keyPath: 'code' })
     db.onerror = () => reject(Error('端末のストレージに接続できません'))
     db.onsuccess = () => {
-      const c = db.result,
-        t = c.transaction('stocks', items ? 'readwrite' : 'readonly'),
+      const c = db.result
+      if (!c.objectStoreNames.contains('stocks')) {
+        c.close()
+        reject(Error('銘柄データを読み込めません。端末の保存領域を確認してください。'))
+        return
+      }
+      const t = c.transaction('stocks', items ? 'readwrite' : 'readonly'),
         s = t.objectStore('stocks')
       if (reset) s.clear()
       if (items) items.forEach((row) => s.put(row))
@@ -85,6 +81,7 @@ export function csvExample() {
         'profit3',
         'vol',
         'policy',
+        'forecastEnd',
       ],
       [
         '0000',
@@ -112,11 +109,12 @@ export function csvExample() {
         10,
         18,
         '累進配当',
+        '2027-03-31',
       ],
     ])
   )
 }
-export function parseCSV(text) {
+export function parseCSV(text, today = tokyoDay()) {
   const parsed = Papa.parse(text.replace(/^\uFEFF/, ''), {
     header: true,
     skipEmptyLines: 'greedy',
@@ -135,18 +133,15 @@ export function parseCSV(text) {
     seen.add(code)
     if (!r.name?.trim()) fail('name')
     if (!sectors.includes(r.sector)) fail('sector')
-    if (
-      !/^\d{4}-\d{2}-\d{2}$/.test(r.date) ||
-      !Number.isFinite(Date.parse(r.date)) ||
-      new Date(r.date).toISOString().slice(0, 10) !== r.date
-    )
-      fail('date')
+    if (!dateOk(r.date) || r.date > today) fail('date')
+    if (r.forecastEnd && !dateOk(r.forecastEnd)) fail('forecastEnd')
     const stock = {
       code,
       name: r.name.trim().slice(0, 80),
       sector: r.sector,
       date: r.date,
       source: 'csv',
+      forecastEnd: r.forecastEnd || null,
       policy: r.policy?.slice(0, 90),
     }
     for (const field of 'price dps eps prevEPS profit prevProfit year high refYield refPe rank revision roe equity special streak eps3 profit3 vol'.split(
@@ -173,13 +168,16 @@ export function parseCSV(text) {
   if (!list.length) throw Error('有効な銘柄がありません。見本の行は取り込まれません。')
   return list
 }
-export function restore(text, codes) {
+const record = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+const symbol = (c) => typeof c === 'string' && /^[0-9][A-Z0-9]{3,4}$/.test(c)
+export function restore(text, codes, defaults = empty) {
   const obj = JSON.parse(text)
-  if (obj.version !== 1 || !obj.settings?.hold || !Array.isArray(obj.settings.favs))
+  if (obj?.version !== 1 || !record(obj.settings?.hold) || !Array.isArray(obj.settings.favs))
     throw Error('バックアップ形式を確認してください。')
   const s = obj.settings
   for (const [c, p] of Object.entries(s.hold)) {
-    if (p?.entry != null) {
+    if (!record(p)) throw Error('保有データの形式が正しくありません。')
+    if (p.entry != null) {
       const { name, sector, price, dps } = p.entry
       if (
         typeof name !== 'string' ||
@@ -190,7 +188,7 @@ export function restore(text, codes) {
         !(dps == null || (Number.isFinite(dps) && dps >= 0))
       )
         throw Error('登録した銘柄の名前・業種・金額を確認してください。')
-    } else if (!codes.has(c)) throw Error('先に ' + c + ' の銘柄データを追加してください。')
+    } else if (codes && !codes.has(c)) throw Error('先に ' + c + ' の銘柄データを追加してください。')
     if (
       (!pattern.test(c) && !/^[0-9][A-Z0-9]{4}$/.test(c)) ||
       !Number.isInteger(p.qty) ||
@@ -200,8 +198,25 @@ export function restore(text, codes) {
     )
       throw Error('株数・取得単価に誤りがあります。')
   }
-  const targets = {}
-  for (const [c, v] of Object.entries(s.targets || {}))
-    if (codes.has(c) && Number.isFinite(v) && v > 0) targets[c] = v
-  return { ...empty, hold: s.hold, targets, favs: s.favs.filter((c) => codes.has(c)) }
+  const next = { ...defaults, ...s }
+  if (
+    !record(next.targets) ||
+    !s.favs.every(symbol) ||
+    !Object.entries(next.targets).every(([c, v]) => symbol(c) && Number.isFinite(v) && v > 0 && v <= 100) ||
+    !Number.isFinite(next.budget) ||
+    next.budget <= 0 ||
+    ![1, 100].includes(next.unit) ||
+    !Number.isInteger(next.max) ||
+    next.max < 0 ||
+    !Number.isFinite(next.cap) ||
+    next.cap < 0 ||
+    next.cap > 100 ||
+    !Array.isArray(next.exclude) ||
+    !next.exclude.every((v) => sectors.includes(v)) ||
+    typeof next.seen !== 'string'
+  )
+    throw Error('設定の金額・銘柄・業種を確認してください。')
+  const result = Object.fromEntries(Object.keys(empty).map((k) => [k, next[k]]))
+  result.favs = [...new Set(s.favs)]
+  return result
 }

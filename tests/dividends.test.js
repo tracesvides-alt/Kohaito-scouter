@@ -47,7 +47,7 @@ test('forecasts have a validity window and interim-only filings never count as a
   assert.equal(s.dps, null)
 })
 test('compare disclosure dates, not quote dates, and respect a revised or withdrawn forecast', () => {
-  const base = { ...directory.get('6701'), source: 'jquants', date: day, dps: 44 }
+  const base = { ...directory.get('6701'), source: 'jquants', date: day, forecastEnd: '2027-03-31', dps: 44 }
   const get = (changes) => holdingDividend({ ...base, ...changes }, null, null, day).dps
   assert.equal(get({ dividendDate: '2026-09-30' }), 40)
   assert.equal(get({ dividendDate: '2026-11-30' }), 44)

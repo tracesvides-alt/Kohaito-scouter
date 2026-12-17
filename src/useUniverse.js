@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { tokyoDay } from './dividends.js'
+import { prepareMarket } from './marketValidation.js'
+import { validCache, validJob, readBundle } from './validation.js'
 import { reserve } from './schedule.js'
 import { access } from './localAccess.js'
 import { domestic, japanMarket, zenithMarket, zenithYields } from './universe.js'
@@ -12,6 +14,11 @@ export function openCache() {
     open.onerror = () => reject(Error('端末の保存領域を開けません。'))
     open.onsuccess = () => {
       const db = open.result
+      if (!db.objectStoreNames.contains('data')) {
+        db.close()
+        reject(Error('市場データの保存領域を読み込めません。'))
+        return
+      }
       function entry(id, value) {
         return new Promise((yes, no) => {
           const t = db.transaction('data', value === undefined ? 'readonly' : 'readwrite')
@@ -21,7 +28,33 @@ export function openCache() {
           t.onabort = () => no(Error('端末に保存できません。空き容量を確認してください。'))
         })
       }
-      resolve({ entry, close: () => db.close() })
+      // Validate against the latest committed value inside a single cross-tab transaction.
+      function change(id, build, backup = true) {
+        return new Promise((yes, no) => {
+          const tx = db.transaction('data', 'readwrite')
+          const store = tx.objectStore('data')
+          const key = id + '-previous'
+          const current = store.get(id),
+            prior = store.get(key)
+          let result, reason
+          tx.oncomplete = () => yes(result)
+          tx.onabort = () => no(reason ?? Error('端末に保存できません。前回の結果を維持しました。'))
+          prior.onsuccess = () => {
+            try {
+              const valid = (v) => validCache(v, id === 'yields')
+              const base = valid(current.result) ? current.result : valid(prior.result) ? prior.result : null
+              result = build(base)
+              if (!result) return
+              if (backup && base === current.result && base) store.put(base, key)
+              store.put(result, id)
+            } catch (e) {
+              reason = e
+              tx.abort()
+            }
+          }
+        })
+      }
+      resolve({ entry, change, close: () => db.close() })
     }
   })
 }
@@ -80,6 +113,7 @@ export function useUniverse() {
   const [yieldJob, setYieldJob] = useState(null)
   const [saved, setSaved] = useState(null)
   const [pending, setPending] = useState(null)
+  const [cacheWarning, warn] = useState('')
   const [started, enable] = useState(false)
   const [busy, setBusy] = useState(false)
   const [quickMode, setQuickMode] = useState(false)
@@ -100,16 +134,34 @@ export function useUniverse() {
           c.entry('yield-resume'),
         ])
         if (!alive) return
-        if (yields) setMetrics(yields)
-        if (queued && queued.id !== yields?.id) setYieldJob(queued)
-        if (last) setSaved(last)
-        if (job && job.id !== last?.id) setPending(job)
+        const recover = async (value, id, quick) => {
+          if (value == null || validCache(value, quick)) return value
+          const previous = await c.entry(id + '-previous')
+          const ok = validCache(previous, quick)
+          warn(
+            '端末の市場データに不整合があります。' +
+              (ok ? '前回の正常なデータを使用しています。' : '不正なデータを除外しました。') +
+              '保有情報は変更していません。',
+          )
+          return ok ? previous : null
+        }
+        const active = await recover(last, 'active', false)
+        const restored = await recover(yields, 'yields', true)
+        if (!alive) return
+        if (restored) setMetrics(restored)
+        if (validJob(queued) && queued.provider === 'zenith' && queued.id !== restored?.id)
+          setYieldJob(queued)
+        if (active) setSaved(active)
+        if (validJob(job) && job.id !== active?.id) setPending(job)
       } finally {
         c.close()
       }
     }
     load()
-      .catch((e) => fail(e.message))
+      .catch((e) => {
+        fail(e.message)
+        warn('市場データの読み込みに失敗しました。初期データを表示しています。')
+      })
       .finally(() => enable(true))
     return () => {
       alive = false
@@ -120,20 +172,22 @@ export function useUniverse() {
     if (ctrl.current) throw Error('手動更新の完了後にもう一度お試しください。')
     const cache = await openCache()
     try {
-      const last = await cache.entry('active')
-      if (
-        !manual &&
-        last &&
-        (!last.on || last.id === record.id || (!last.scheduled && last.asOf >= record.asOf))
-      )
-        return false
-      if (last?.asOf > record.asOf) {
-        if (manual) throw Error('端末に新しい株価があります。表示はそのままにしました。')
-        return false
-      }
-      if (ctrl.current) throw Error('手動更新の完了後にもう一度お試しください。')
-      await cache.entry('active', record)
-      setSaved(record)
+      const output = await cache.change('active', (last) => {
+        if (ctrl.current) throw Error('手動更新の完了後にもう一度お試しください。')
+        if (
+          !manual &&
+          last &&
+          (!last.on ||
+            last.id === record.id ||
+            (!last.scheduled && last.asOf >= record.asOf) ||
+            last.asOf > record.asOf)
+        )
+          return null
+        return prepareMarket(record, last, domestic, tokyoDay())
+      })
+      if (!output) return false
+      setSaved(output)
+      warn('')
       return true
     } finally {
       cache.close()
@@ -141,11 +195,19 @@ export function useUniverse() {
   }
   async function activate(on) {
     if (!saved || ctrl.current) return
-    const record = { ...saved, on }
+
     let c
     try {
       c = await openCache()
-      await c.entry('active', record)
+      const record = await c.change(
+        'active',
+        (last) => {
+          if (!last || last.id !== saved.id)
+            throw Error('市場データが変更されました。再読み込みしてください。')
+          return { ...last, on }
+        },
+        false,
+      )
       setSaved(record)
     } catch (e) {
       fail(e.message)
@@ -232,12 +294,18 @@ export function useUniverse() {
         // A resumed request can cross a trading day. Each metric keeps its own quote date.
         const result = await zenithYields({ day: tokyoDay(), request })
         signal.throwIfAborted()
-        const output = { ...job, ...result }
-        if (metrics?.asOf > result.asOf) throw Error('前回より株価基準日が古いため、更新を見送りました。')
-        await cache.entry('yields', output)
+        const output = await cache.change('yields', (last) => {
+          signal.throwIfAborted()
+          return prepareMarket({ ...job, ...result }, last, domestic, tokyoDay(), true)
+        })
         setMetrics(output)
         setYieldJob(null)
-        status(result.count.toLocaleString('ja-JP') + '銘柄の利回りを取得しました。')
+        status(
+          output.fresh.toLocaleString('ja-JP') +
+            '銘柄の利回りを取得しました。前回値を維持 ' +
+            output.retained +
+            '件。',
+        )
         return
       }
       const runMarket = provider === 'zenith' ? zenithMarket : japanMarket
@@ -247,17 +315,18 @@ export function useUniverse() {
           signal: AbortSignal.any([signal, AbortSignal.timeout(18000)]),
         })
         if (!response.ok) throw Error('配当履歴を読み込めません。もう一度お試しください。')
-        history = (await response.json()).rows
+        history = readBundle(await response.json()).rows
       }
-      const result = await runMarket({ ...job, progress: status, request, history })
+      const result = await runMarket({ ...job, progress: status, request, history, expected: domestic })
       signal.throwIfAborted()
-      if (!result.rows.length || !result.rows.some((r) => r.dps != null && r.eps != null))
-        throw Error('株価・年間配当予想・EPSが揃う銘柄を確認できません。前回の結果を維持しました。')
-      const output = { ...job, ...result, on: true }
-      await cache.entry('active', output)
+      const output = await cache.change('active', (last) => {
+        signal.throwIfAborted()
+        return prepareMarket({ ...job, ...result, on: true }, last, domestic, tokyoDay())
+      })
+      warn('')
       setSaved(output)
       setPending(null)
-      status('全銘柄の更新が完了しました。')
+      status('更新 ' + output.fresh + '件、前回値を維持 ' + output.retained + '件。')
     } catch (e) {
       fail(
         signal.aborted
@@ -276,6 +345,7 @@ export function useUniverse() {
   }
   return {
     saved,
+    cacheWarning,
     adopt,
     active: saved?.on ? saved : null,
     activate,

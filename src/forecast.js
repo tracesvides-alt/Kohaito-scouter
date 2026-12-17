@@ -1,14 +1,11 @@
+import { dateOk } from './dates.js'
+
 // Only the requesting investor's own credentials are used. Never put keys in URLs.
 export const sources = {
   zenith: { name: 'ZENITH Code', signup: 'https://zenithcode.net/', perMinute: 10 },
   jquants: { name: 'J-Quants', signup: 'https://jpx-jquants.com/ja/', perMinute: 5 },
 }
 
-const dateOk = (s) =>
-  typeof s === 'string' &&
-  /^\d{4}-\d{2}-\d{2}$/.test(s) &&
-  Number.isFinite(Date.parse(s)) &&
-  new Date(s).toISOString().slice(0, 10) === s
 const validPrice = (price, date, day) => Number.isFinite(price) && price > 0 && dateOk(date) && date <= day
 export function validForecast(f, day) {
   return (

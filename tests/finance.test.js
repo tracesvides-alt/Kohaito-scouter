@@ -17,6 +17,8 @@ import {
 import { csvExample, parseCSV, restore } from '../src/store.js'
 
 const rows = JSON.parse(readFileSync(new URL('../src/snapshot.json', import.meta.url)))
+// These fixtures describe the December 2026 market, including forecasts with an expiry.
+test.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-17T00:00:00Z') })
 const stocks = rows.map(enrich)
 const fuji = stocks.find((s) => s.code === '5803')
 const empty = portfolio(stocks, {})

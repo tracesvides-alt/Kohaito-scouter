@@ -1,3 +1,4 @@
+import { forecastIssue, tokyoDay, unconfirmed } from './dates.js'
 export const sectors =
   '水産・農林業 鉱業 建設業 食料品 繊維製品 パルプ・紙 化学 医薬品 石油・石炭製品 ゴム製品 ガラス・土石製品 鉄鋼 非鉄金属 金属製品 機械 電気機器 輸送用機器 精密機器 その他製品 電気・ガス業 陸運業 海運業 空運業 倉庫・運輸関連業 情報・通信業 卸売業 小売業 銀行業 証券・商品先物取引業 保険業 その他金融業 不動産業 サービス業'.split(
     ' ',
@@ -45,7 +46,22 @@ const mean = (...xs) => {
   const v = xs.filter(valid)
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
 }
-export function enrich(row) {
+export function enrich(row, asOf) {
+  const today = typeof asOf === 'string' ? asOf : tokyoDay()
+  const issue = forecastIssue(row, today)
+  if (issue)
+    row = {
+      ...row,
+      dps: null,
+      eps: null,
+      profit: null,
+      reportedEpsGrowth: null,
+      reportedProfitGrowth: null,
+      revision: null,
+      special: null,
+      forecastIssue: issue,
+    }
+
   const h = row.history || []
   const last = h.at(-1)
   const dy = ratio(row.dps, row.price)
@@ -62,7 +78,9 @@ export function enrich(row) {
   const draw = change(row.price, row.high),
     mult = ratio(yld, row.refYield)
   const warnings = []
-  if (!row.dps)
+  if (unconfirmed(row) && row.dps != null) warnings.push('CSVの予想対象期が未確認です')
+  if (issue) warnings.push(issue)
+  else if (!row.dps)
     warnings.push(
       row.dps === 0
         ? '無配'
@@ -263,13 +281,13 @@ export function simulate(p, s, budget, unit, cap = 0) {
     afterYield: p.missingPrice || p.missing ? null : ((p.income + inc) / (p.value + cost || 1)) * 100,
   }
 }
-export function recommend(stocks, p, options) {
+export function recommend(stocks, p, options, day = tokyoDay()) {
   const { goal, budget, unit, scope, cap, max, exclude = [] } = options
   if (![0, 1, 2].includes(goal) || !valid(budget) || budget <= 0 || ![1, 100].includes(unit)) return []
   if (cap && (p.missingPrice || p.missing)) return []
   const result = []
   for (const s of stocks) {
-    if (!s.eligible || exclude.includes(s.sector)) continue
+    if (!s.eligible || unconfirmed(s) || forecastIssue(s, day) || exclude.includes(s.sector)) continue
     const sim = simulate(p, s, budget, unit, cap)
     if (!sim.qty || (scope === 'new' && sim.held) || (scope === 'held' && !sim.held)) continue
     if (!sim.held && max && p.positions.length >= max) continue
@@ -291,6 +309,11 @@ export function recommend(stocks, p, options) {
 export function yieldOnCost(y, rate, years) {
   return y != null ? y * (1 + rate / 100) ** years : null
 }
-export function alerts(stocks, targets) {
-  return stocks.filter((s) => (targets[s.code] > 0 && s.yld >= targets[s.code]) || s.opportunity)
+export function alerts(stocks, targets, day = tokyoDay()) {
+  return stocks.filter(
+    (s) =>
+      !unconfirmed(s) &&
+      !forecastIssue(s, day) &&
+      ((targets[s.code] > 0 && s.yld >= targets[s.code]) || s.opportunity),
+  )
 }

@@ -3,38 +3,51 @@ import { annualEligible, holdingDividend, tokyoDay, validActual } from './divide
 import { applyQuote } from './forecast.js'
 import { useForecastSync } from './useForecastSync.js'
 
+import { record } from './validation.js'
+import { dateOk } from './dates.js'
 const cacheKey = 'kohaito_annual_v1'
 function readCache() {
   try {
-    return JSON.parse(localStorage.getItem(cacheKey) || '{}') ?? {}
+    const data = JSON.parse(localStorage.getItem(cacheKey))
+    if (!record(data)) return {}
+    return Object.fromEntries(
+      Object.entries(data).filter(
+        ([, v]) => record(v) && dateOk(v.day) && (!v.actual || validActual(v.actual, v.day)),
+      ),
+    )
   } catch {
     return {}
   }
 }
-export function useDividends(all, hold, ready) {
+export function useTokyoDay() {
+  const [day, today] = useState(tokyoDay)
+  useEffect(() => {
+    const onFocus = () => today(tokyoDay())
+    window.addEventListener('focus', onFocus)
+    document.addEventListener('visibilitychange', onFocus)
+    const timer = setInterval(onFocus, 60000)
+    return () => {
+      window.removeEventListener('focus', onFocus)
+      document.removeEventListener('visibilitychange', onFocus)
+      clearInterval(timer)
+    }
+  }, [])
+  return day
+}
+export function useDividends(all, hold, ready, day) {
   const [bundle, setBundle] = useState(null)
   const [live, setLive] = useState(readCache)
   const [status, setStatus] = useState('')
   const [running, start] = useState(false)
   const [request, force] = useState(0)
   const consumed = useRef(0)
-  const [day, today] = useState(tokyoDay)
   const sync = useForecastSync(all, hold, ready, day)
-  useEffect(() => {
-    const onFocus = () => today(tokyoDay())
-    window.addEventListener('focus', onFocus)
-    const timer = setInterval(onFocus, 60000)
-    return () => {
-      window.removeEventListener('focus', onFocus)
-      clearInterval(timer)
-    }
-  }, [])
   useEffect(() => {
     let done = false
     fetch('/annual-dividends.json', { signal: AbortSignal.timeout(10000) })
       .then((res) => res.json())
       .then((data) => {
-        if (!done) setBundle(data.rows ? data : { rows: {} })
+        if (!done) setBundle(record(data?.rows) && dateOk(data.asOf) ? data : { rows: {} })
       })
       .catch(() => {
         if (!done) setBundle({ rows: {} })
@@ -46,7 +59,8 @@ export function useDividends(all, hold, ready) {
   function resolve(s) {
     const row = bundle?.rows[s.code],
       refreshed = live[s.code]?.actual
-    const latest = validActual(refreshed, day) && (!row || refreshed[0] >= row[0]) ? refreshed : row
+    const latest =
+      validActual(refreshed, day) && (!validActual(row, day) || refreshed[0] >= row[0]) ? refreshed : row
     return applyQuote(holdingDividend(s, hold[s.code]?.entry, latest, day), sync.quotes[s.code], day)
   }
   const positions = Object.keys(hold)

@@ -8,6 +8,8 @@ import financials from '../public/fundamentals.json' with { type: 'json' }
 import history from '../public/annual-history.json' with { type: 'json' }
 
 const bundle = { financials, history }
+// These fixtures describe the December 2026 market, including forecasts with an expiry.
+test.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-17T00:00:00Z') })
 const stocks = snapshot.map(enrich)
 // New listings may not have filed their first accounts. Keep the exact baseline
 // assertion for the original bundle, then check evidence and coverage on future rolls.
@@ -62,7 +64,14 @@ test('annual actuals never become forward dividends, prices, or recommendations'
   const options = { goal: 1, unit: 1, budget: 300000, scope: 'all', max: 10 }
   const codes = (list) => recommend(list, p, options).map((s) => s.code)
   assert.deepEqual(codes(r.rows), codes(stocks))
-  const updated = enrich({ ...toray, source: 'market-jq', price: 1000, dps: 0, eps: 50 })
+  const updated = enrich({
+    ...toray,
+    source: 'market-jq',
+    price: 1000,
+    forecastEnd: '2027-03-31',
+    dps: 0,
+    eps: 50,
+  })
   const current = rankingRows([updated], bundle, 1, [toray]).byCode.get('3402')
   assert.equal(current.yld, 0)
   assert.equal(current.evaluation.parts[4], 0)

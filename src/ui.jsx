@@ -10,6 +10,7 @@ export const signed = (n, d = 1) => (valid(n) ? (n > 0 ? '+' : '') + pct(n, d) :
 export const tone = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : '')
 export { match } from './directory.js'
 export function Dialog({ title, close, children, wide }) {
+  const { saveError, clearSaveError } = useApp()
   const ref = useRef()
   useEffect(() => {
     const d = ref.current
@@ -36,6 +37,14 @@ export function Dialog({ title, close, children, wide }) {
             <X />
           </button>
         </div>
+        {saveError && (
+          <div role="alert" className="warning save-error">
+            {saveError}
+            <button className="link" onClick={clearSaveError}>
+              閉じる
+            </button>
+          </div>
+        )}
         <div className="modalbody">{children}</div>
       </section>
     </dialog>
@@ -49,9 +58,10 @@ export function Favorite({ code }) {
       className={'icon fav ' + (active ? 'selected' : '')}
       aria-pressed={active}
       aria-label={code + ' お気に入り'}
-      onClick={(e) => {
+      onClick={async (e) => {
         e.stopPropagation()
-        update({ favs: active ? prefs.favs.filter((c) => c !== code) : [...prefs.favs, code] })
+        if (!(await update({ favs: active ? prefs.favs.filter((c) => c !== code) : [...prefs.favs, code] })))
+          return
         notify(active ? 'お気に入りから削除しました' : 'お気に入りに追加しました')
       }}
     >

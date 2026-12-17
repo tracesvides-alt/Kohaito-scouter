@@ -1,4 +1,5 @@
 import { domestic, shiftDay, zenithRows, withEarnings, withReportedHistory } from './universe.js'
+import { usableQuote, checkCoverage } from './marketValidation.js'
 import { parsePrices } from './forecast.js'
 
 // https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html
@@ -33,8 +34,18 @@ async function quotes(api, codes, day, prev, all) {
     const { rows } = await api.request('batch-quote?symbols=' + batch.join(','), 10)
     Object.assign(prices, parsePrices(rows, batch, day))
   }
-  const valid = Object.keys(prices).filter((c) => !prev[c] || prices[c].date >= prev[c].date)
-  if (!valid.length || (all && valid.length < codes.length * 0.9)) throw Error('coverage')
+  const valid = Object.keys(prices).filter((c) => usableQuote(prices[c].date, day, prev[c]?.date))
+  if (!valid.length) throw Error('coverage')
+  if (all) {
+    try {
+      checkCoverage(
+        new Set(valid),
+        codes.map((code) => ({ code })),
+      )
+    } catch {
+      throw Error('coverage')
+    }
+  }
   const merged = { ...prev }
   for (const code of valid) merged[code] = prices[code]
   return {

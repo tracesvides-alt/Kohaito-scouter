@@ -2,6 +2,7 @@ import { directory } from './directory.js'
 import { annualEligible } from './dividends.js'
 import { prepare } from './jquants.js'
 import { parsePrices, parseZenith, parseYields } from './forecast.js'
+import { checkCoverage, usableQuote } from './marketValidation.js'
 import { change, consecutive } from './finance.js'
 
 export const domestic = [...directory.values()].filter(annualEligible)
@@ -91,7 +92,7 @@ export function withReportedHistory(row, history) {
     review: row.review || largeChange,
   }
 }
-export async function japanMarket({ day, free, request, progress, lookback = 125, history = {} }) {
+export async function japanMarket({ day, free, request, progress, lookback = 125, history = {}, expected }) {
   const through = shiftDay(day, free ? -85 : 0)
   const list = await request('master', {}, '国内普通株の一覧を照合中')
   const allowed = list.filter(annualEligible)
@@ -104,6 +105,13 @@ export async function japanMarket({ day, free, request, progress, lookback = 125
     prices = await request('prices:' + asOf, { series: 'prices', day: asOf }, '全銘柄の終値を確認中 ' + asOf)
   }
   if (!prices.length) throw Error('対象期間に終値がありません。')
+  if (expected) {
+    const pricesByCode = new Set(prices.filter((v) => v.Date === asOf && numeric(v.C) > 0).map((v) => v.Code))
+    checkCoverage(
+      new Set(expected.filter((s) => pricesByCode.has(s.code + '0')).map((s) => s.code)),
+      expected,
+    )
+  }
   const values = await request('values:' + asOf, { series: 'values', day: asOf }, '全銘柄の予想EPSを照合中')
   const filings = []
   for (let i = 0; i < lookback; i++) {
@@ -223,6 +231,7 @@ export async function zenithMarket({ day, request, progress, list = domestic, pr
     const data = await request('prices:' + codes.join(','), 'batch-quote?symbols=' + codes.join(','), label)
     Object.assign(prices, parsePrices(data.rows, codes, day))
   }
+  checkCoverage(new Set(Object.keys(prices).filter((c) => usableQuote(prices[c].date, day))), list)
   // Ex-dividend dates precede fiscal year end. Include four completed years and the next annual forecast.
   const end = shiftDay(day, -1500)
   for (let to = shiftDay(day, 420); to >= end; to = shiftDay(to, -90)) {
@@ -274,7 +283,6 @@ export async function zenithYields({ day, request, list = domestic }) {
   const dates = Object.values(rows)
     .map((s) => s.date)
     .sort()
-  if (!dates.length || dates.length < list.length * 0.5)
-    throw Error('利回りの取得件数が少ないため、前回のデータを維持しました。')
+  checkCoverage(new Set(Object.keys(rows).filter((c) => usableQuote(rows[c].date, day))), list, true)
   return { rows, count: dates.length, asOf: dates.at(-1) }
 }

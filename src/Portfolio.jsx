@@ -33,26 +33,33 @@ import { periodName, annualEligible } from './dividends.js'
 import { UniverseBar } from './Universe.jsx'
 import { lookup, normalizeCode } from './directory.js'
 export function Holding({ code, close, initialQuery = '' }) {
-  const { dividends, all, prefs, update, notify, put } = useApp()
+  const { dividends, all, prefs, update, notify, prefState } = useApp()
   const [custom, manual] = useState(() => !!initialQuery && lookup(all, initialQuery).length === 0),
     [q, query] = useState(initialQuery),
     [limit, setLimit] = useState(30)
   const [selected, select] = useState(code),
     [error, setError] = useState('')
-  const old = prefs.hold[selected]
+  const [base] = useState(prefState)
+  const old = base.prefs.hold[selected]
   const s = all.get(selected)
   const estimate = s ? dividends.resolve(s) : null
   const forecast = estimate?.latestForecast ?? estimate?.disclosure
   const listed = s?.source === 'listing'
-  const market = s?.source?.startsWith('market-') || !!s?.closeDate
+  const market =
+    s?.source === 'manual' ||
+    s?.source?.startsWith('market-') ||
+    !!s?.closeDate ||
+    (s?.source === 'snapshot' && !!old?.entry)
+  const manualValue = (key) =>
+    old?.entry?.[key] ?? (!market || s?.source === 'manual' ? s?.[key] : null) ?? ''
   const hits = useMemo(() => lookup(all, q), [all, q])
   const proposed = normalizeCode(q)
   const isCode = /^[0-9][A-Z0-9]{3,4}$/.test(proposed)
-  function save(c, position) {
-    const hold = { ...prefs.hold }
+  async function save(c, position) {
+    const hold = { ...base.prefs.hold }
     if (!position) delete hold[c]
     else hold[c] = position
-    update({ hold })
+    if (!(await update({ hold }, base))) return
     close()
     notify(
       position
@@ -90,20 +97,7 @@ export function Holding({ code, close, initialQuery = '' }) {
         dps: r.dps ? Number(r.dps) : null,
       }
       if (!entry.name) return setError('銘柄名を入力してください')
-      if (s?.source === 'manual') {
-        try {
-          await put([
-            {
-              ...entry,
-              code: c,
-              date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }),
-              source: 'manual',
-            },
-          ])
-        } catch (err) {
-          return setError(err.message)
-        }
-      } else position.entry = entry
+      position.entry = entry
     }
     save(c, position)
   }
@@ -295,7 +289,7 @@ export function Holding({ code, close, initialQuery = '' }) {
                     min="0.0001"
                     max="100000000"
                     step=".0001"
-                    defaultValue={(market ? old?.entry?.price : s?.price) ?? ''}
+                    defaultValue={manualValue('price')}
                     placeholder={estimate?.priceDate ? '自動 ' + money(estimate.price) : '現在の株価'}
                   />
                 </label>
@@ -308,7 +302,7 @@ export function Holding({ code, close, initialQuery = '' }) {
                     min="0"
                     max="1000000"
                     step=".0001"
-                    defaultValue={(market ? old?.entry?.dps : s?.dps) ?? ''}
+                    defaultValue={manualValue('dps')}
                     placeholder={
                       forecast?.dps != null
                         ? '自動 ' + money(forecast.dps)
@@ -658,7 +652,8 @@ export function Portfolio() {
 }
 const icons = [ShieldCheck, Scale, TrendingUp]
 export function Suggest() {
-  const { p, prefs, update, open, stocks, go } = useApp()
+  const { p, prefs, update, open, stocks, go, prefState } = useApp()
+  const [base, setBase] = useState(prefState)
   const [form, edit] = useState({ ...prefs, goal: null, scope: 'all' }),
     [result, setResult] = useState(null)
   function field(k, v) {
@@ -666,7 +661,7 @@ export function Suggest() {
   }
   const args = (t) => ({ value: form[t], onChange: (e) => field(t, e.target.value) })
   const rows = result ? recommend(stocks, p, result) : []
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault()
     if (form.goal == null) return
     const options = {
@@ -676,7 +671,8 @@ export function Suggest() {
       cap: +form.cap,
       exclude: form.exclude,
     }
-    update(options)
+    if (!(await update(options, base))) return
+    setBase({ ...base, prefs: { ...base.prefs, ...options } })
     setResult({ ...options, scope: form.scope, goal: form.goal })
     window.scrollTo(0, 0)
   }

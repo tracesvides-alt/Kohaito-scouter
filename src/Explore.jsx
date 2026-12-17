@@ -204,7 +204,8 @@ export function Explore({ favorites = false }) {
       (!favorites || prefs.favs.includes(s.code)) &&
       match(s, q) &&
       (!filter.sector || s.sector === filter.sector) &&
-      (!filter.min || (s.displayYield && s.displayYield.value >= +filter.min)) &&
+      (!filter.min ||
+        (s.displayYield && s.displayYield.basis !== '期末参考' && s.displayYield.value >= +filter.min)) &&
       (!filter.current || (s.displayYield && s.displayYield.basis !== '期末参考')) &&
       (!filter.forward || s.displayYield?.basis === '予想') &&
       (!filter.score || (s.score != null && s.score >= +filter.score)) &&
@@ -399,7 +400,7 @@ export function Explore({ favorites = false }) {
                     fmt(data.filter((s) => s.displayYield).length) +
                     '件（期末参考 ' +
                     fmt(data.filter((s) => s.displayYield?.basis === '期末参考').length) +
-                    '件）。未取得は「—」です。',
+                    '件）。期末参考は後ろにまとめ、利回りの下限判定から除外します。',
                   '「+」は確認できた年数以上の連続増配を示します。',
                   '高値から25%以上下落し、利益成長・予想利回り1.5%以上などの条件を満たす銘柄を優先。高値がない場合は1か月の騰落率を参考表示します。',
                 ][tab]
@@ -539,7 +540,16 @@ export function Explore({ favorites = false }) {
   )
 }
 export function Detail({ s, close }) {
-  const { prefs, open, notify, update, ranking } = useApp()
+  const { prefs, open, notify, update, ranking, prefState } = useApp()
+  const [base, setBase] = useState(prefState)
+  async function saveTarget(value) {
+    const targets = { ...base.prefs.targets }
+    if (value == null) delete targets[s.code]
+    else targets[s.code] = value
+    if (!(await update({ targets }, base))) return false
+    setBase({ ...base, prefs: { ...base.prefs, targets } })
+    return true
+  }
   const [growth, setGrowth] = useState(5),
     [target, setTarget] = useState(String(prefs.targets[s.code] || 4))
   const { evaluation: d, annual: a } = s
@@ -559,7 +569,13 @@ export function Detail({ s, close }) {
             {s.code}　{s.otherMarket && s.otherMarket + ' ・ '}
             {s.sector}
             {s.sectorRank && ' 内 ' + s.sectorRank + '位 / ' + s.sectorSize + '銘柄'}
-            {s.date && <span style={{ whiteSpace: 'nowrap' }}> ・ {s.date}</span>}
+            {s.date && (
+              <span style={{ whiteSpace: 'nowrap' }}>
+                {' '}
+                ・ {s.date}
+                {s.retained ? '（前回値）' : ''}
+              </span>
+            )}
           </small>
         </div>
         <ScoreBadge s={s} />
@@ -801,9 +817,9 @@ export function Detail({ s, close }) {
           <p className="subtle">現在の株価で購入し、増配率が一定と仮定。税金・再投資は含みません。</p>
           <form
             className="stack"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault()
-              update({ targets: { ...prefs.targets, [s.code]: +target } })
+              if (!(await saveTarget(+target))) return
               notify('利回りアラートを保存しました')
             }}
           >
@@ -831,10 +847,8 @@ export function Detail({ s, close }) {
                 <button
                   type="button"
                   className="link"
-                  onClick={() => {
-                    const targets = { ...prefs.targets }
-                    delete targets[s.code]
-                    update({ targets })
+                  onClick={async () => {
+                    if (!(await saveTarget(null))) return
                     notify('解除しました')
                   }}
                 >

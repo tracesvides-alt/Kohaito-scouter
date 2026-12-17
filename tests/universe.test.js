@@ -173,7 +173,8 @@ test('ZENITH pages through each interval, requests all equity quotes and checks 
       day,
       progress() {},
       list: stockList,
-      request: async () => ({ rows: [], more: true, next: 0 }),
+      request: async (id, path) =>
+        path.startsWith('batch-quote') ? request(id, path) : { rows: [], more: true, next: 0 },
     }),
     /続き/,
   )

@@ -9,6 +9,8 @@ import financials from '../public/fundamentals.json' with { type: 'json' }
 import history from '../public/annual-history.json' with { type: 'json' }
 import snapshot from '../src/snapshot.json' with { type: 'json' }
 
+// These fixtures describe the December 2026 market, including forecasts with an expiry.
+test.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-17T00:00:00Z') })
 const day = '2026-12-15',
   bundle = { financials, history }
 const data = rankingRows(snapshot.map(enrich), bundle, 2)

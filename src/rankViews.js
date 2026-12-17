@@ -1,9 +1,10 @@
+import { forecastIssue, tokyoDay } from './dates.js'
 import { valid } from './finance.js'
 
 // Presentation only. Never give a historical value to alerts, scoring or recommendations as a forecast.
-export function dividendYield(s, annual, metric) {
+export function dividendYield(s, annual, metric, day = tokyoDay()) {
   const dated = s.date && s.price > 0
-  const forecast = valid(s.yld) && s.yld >= 0 && (!s.forecastEnd || !dated || s.forecastEnd >= s.date)
+  const forecast = valid(s.yld) && s.yld >= 0 && !forecastIssue(s, day)
   if (
     metric &&
     valid(metric.value) &&
@@ -18,9 +19,14 @@ export function dividendYield(s, annual, metric) {
   const recent = dated && Date.parse(s.date) - Date.parse(end) <= 450 * 86400000
   // A discontinuity in older years blocks growth calculations. For this close,
   // a matching annual DPS, EPS and payout can still verify the latest unit.
-  const checked = s.closeDate && annual.periodYield > 0 && !annual.checkUnits
+  const hasLedger = Array.isArray(s.splits)
+  const checked = hasLedger && annual.periodYield > 0 && !annual.checkUnits
+  const needsLedger = !!s.code && !!s.source && s.date > end
+  const unitsKnown = annual.adjustedThrough >= s.date || !needsLedger || hasLedger
+  const cutoff = annual.adjustedThrough > end ? annual.adjustedThrough : end
   if (
     recent &&
+    unitsKnown &&
     valid(amount) &&
     amount >= 0 &&
     !s.review &&
@@ -28,7 +34,7 @@ export function dividendYield(s, annual, metric) {
     !annual.checkUnits
   ) {
     const factor = (s.splits ?? []).reduce(
-      (acc, [effective, ratio]) => (effective > end && effective <= s.date ? acc * ratio : acc),
+      (acc, [effective, ratio]) => (effective > cutoff && effective <= s.date ? acc * ratio : acc),
       1,
     )
     return {
@@ -51,7 +57,7 @@ export function rankValue(s, key) {
 }
 export const tabSort = ['score', 'yld', 'streak', 'dip']
 export function meetsThreshold(s, tab) {
-  if (tab === 1) return rankValue(s, 'yld') >= 3
+  if (tab === 1) return s.displayYield?.basis !== '期末参考' && rankValue(s, 'yld') >= 3
   if (tab === 2) return s.streak >= 5
   if (tab === 3) return !!(s.candidate || s.opportunity)
   return true
@@ -72,6 +78,11 @@ function compareNumber(x, y, reverse) {
   return reverse ? x - y : y - x
 }
 export function compareRows(a, b, key, reverse = false) {
+  if (key === 'yld') {
+    const bucket = (s) => (!valid(rankValue(s, 'yld')) ? 2 : s.displayYield?.basis === '期末参考' ? 1 : 0)
+    const order = bucket(a) - bucket(b)
+    if (order) return order
+  }
   let diff
   if (key === 'dip') {
     diff =

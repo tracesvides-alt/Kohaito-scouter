@@ -1,3 +1,4 @@
+import { dateOk, tokyoDay } from './dates.js'
 import { unseal } from './privateSync.js'
 import { domestic } from './universe.js'
 import { enrich } from './finance.js'
@@ -16,13 +17,9 @@ export function checkedCloses(data) {
       ([code, events]) =>
         data.prices[code] > 0 &&
         Array.isArray(events) &&
+        new Set(events.map((e) => e?.[0])).size === events.length &&
         events.every(
-          (e) =>
-            Array.isArray(e) &&
-            /^\d{4}-\d{2}-\d{2}$/.test(e[0]) &&
-            e[0] <= data.date &&
-            Number.isFinite(e[1]) &&
-            e[1] > 1,
+          (e) => Array.isArray(e) && dateOk(e[0]) && e[0] <= data.date && Number.isFinite(e[1]) && e[1] > 1,
         ),
     )
   )
@@ -69,7 +66,7 @@ function reported(code, date) {
   return {}
 }
 
-export function withCloses(stocks, data, listings = domestic) {
+export function withCloses(stocks, data, listings = domestic, day = tokyoDay()) {
   if (!data) return stocks
   const { prices, date } = data
   const rows = new Map(stocks.map((s) => [s.code, s]))
@@ -78,12 +75,17 @@ export function withCloses(stocks, data, listings = domestic) {
     const price = prices[code]
     if (!(price > 0)) continue
     const prev = rows.get(code)
+    const splits = data.splits?.[code] ?? []
+    // The corporate-action record belongs to the symbol, regardless of which quote won.
+    const units = { splits, splitAsOf: date }
     if (
       prev &&
       (['csv', 'manual'].includes(prev.source) || prev.manualPrice || (prev.price > 0 && prev.date >= date))
-    )
+    ) {
+      if (splits.length || prev.source?.startsWith('market-') || prev.source === 'jquants')
+        rows.set(code, { ...prev, ...units })
       continue
-    const splits = data.splits?.[code] ?? []
+    }
     // A pre-split forecast or high may be on a different share basis.
     const crossedSplit = prev && splits.some(([effective]) => effective > prev.date)
     const base =
@@ -97,7 +99,7 @@ export function withCloses(stocks, data, listings = domestic) {
             ...(prev.forecastEnd && prev.forecastEnd < date && { dps: null, eps: null, profit: null }),
           }
         : { ...listing, source: 'market-close', ...reported(code, date) }
-    rows.set(code, enrich({ ...base, price, date, closeDate: date, splits }))
+    rows.set(code, enrich({ ...base, price, date, closeDate: date, ...units }, day))
   }
   return [...rows.values()]
 }

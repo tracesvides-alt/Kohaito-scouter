@@ -9,7 +9,14 @@ import { zenithClient } from '../scripts/zenith-client.mjs'
 const list = [{ code: '7203' }, { code: '3402' }]
 const day = '2027-01-02'
 const first = { list, day, watch: ['3402', '3402', '999X'] }
-function scenario({ budget = 5000, fail, change, partial = false, invalid = false } = {}) {
+function scenario({
+  priceDate = '2026-12-30',
+  budget = 5000,
+  fail,
+  change,
+  partial = false,
+  invalid = false,
+} = {}) {
   const paths = []
   const api = zenithClient(
     'test',
@@ -27,7 +34,7 @@ function scenario({ budget = 5000, fail, change, partial = false, invalid = fals
             ? []
             : arg('symbols')
                 .split(',')
-                .map((symbol) => ({ symbol, price: 1000, priceDate: '2026-12-30' })),
+                .map((symbol) => ({ symbol, price: 1000, priceDate })),
         )
       if (path === 'dividends-calendar') {
         assert.ok(Date.parse(arg('to')) - Date.parse(arg('from')) <= 89 * 86400000)
@@ -86,7 +93,7 @@ test('weekly covers every symbol, only first Saturday takes monthly data, prices
   assert.equal(await updateMarket({ old: result, day: result.week, api }), null)
 })
 test('monthly detects updates without a dividend change and skips unchanged symbols', async () => {
-  const { api, paths } = scenario({ change: '3402' })
+  const { api, paths } = scenario({ change: '3402', priceDate: '2027-02-05' })
   const old = await initial()
   const result = await updateMarket({ ...first, api, old, day: '2027-02-06' })
   assert.equal(result.status, 'ok')
@@ -125,7 +132,7 @@ test('rejects incomplete or quota-limited batches and keeps previous good state'
 })
 test('malformed pagination cannot replace financial data or spin', async () => {
   const old = await initial()
-  const { api, paths } = scenario({ invalid: true })
+  const { api, paths } = scenario({ invalid: true, priceDate: '2027-02-05' })
   const result = await updateMarket({ ...first, api, old, day: '2027-02-06' })
   assert.equal(result.status, 'error')
   assert.deepEqual(result.finance, old.finance)

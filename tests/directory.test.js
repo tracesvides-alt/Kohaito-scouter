@@ -4,6 +4,8 @@ import data from '../src/snapshot.json' with { type: 'json' }
 import { catalog, directory, lookup, match } from '../src/directory.js'
 import { portfolio, recommend, enrich, simulate, sectors } from '../src/finance.js'
 import { restore } from '../src/store.js'
+// These fixtures describe the December 2026 market, including forecasts with an expiry.
+test.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-17T00:00:00Z') })
 const stocks = data.map(enrich)
 const all = catalog(stocks, {})
 const opts = { goal: 2, budget: 300000, unit: 100, scope: 'all' }

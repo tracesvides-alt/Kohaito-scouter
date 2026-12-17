@@ -1,20 +1,26 @@
+import { forecastIssue, tokyoDay } from './dates.js'
 import { enrich, rankingScore, valid, consecutive, cagr } from './finance.js'
 import disclosures from './disclosures.json' with { type: 'json' }
 import otherMarkets from './other-markets.json' with { type: 'json' }
 import { dividendYield } from './rankViews.js'
+import { validAnnual, validInputs, validHistory } from './validation.js'
 import { domestic } from './universe.js'
 
 // All financial results stay in a separate record. A reported DPS is never a forecast.
 export function annualRecord(code, bundle) {
   const row = bundle.financials?.rows?.[code]
+  if (row != null && !validAnnual(row)) return null
   const supplement = disclosures[code]
   if (!row && supplement?.end) return { ...supplement, history: [] }
   const periods = bundle.history?.rows?.[code] ?? {}
+  if (!validHistory(periods)) return null
   const [end, consolidated, eps, epsYoY, profitYoY, roe, equity, pe, dps, payout] = row ?? []
   const latest = end?.slice(0, 7) ?? Object.keys(periods).sort().at(-1)
   if (!latest) return null
   const year = Number(latest.slice(0, 4))
-  const [reportedPayout, reportedPe, checkUnits] = bundle.financials?.yieldInputs?.[code] ?? []
+  const inputs = bundle.financials?.yieldInputs?.[code]
+  if (inputs != null && !validInputs(inputs)) return null
+  const [reportedPayout, reportedPe, checkUnits] = inputs ?? []
   const periodYield =
     valid(reportedPayout) && reportedPayout > 0 && valid(reportedPe) && reportedPe > 0
       ? reportedPayout / reportedPe
@@ -59,6 +65,7 @@ export function annualRecord(code, bundle) {
 }
 
 export function rankingRows(stocks, bundle, goal, listings = domestic) {
+  const today = bundle.day ?? tokyoDay()
   const sources = new Map(listings.map((s) => [s.code, s]))
   for (const s of stocks) sources.set(s.code, s)
   const byCode = new Map(),
@@ -69,14 +76,19 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
     const listed = raw.source === 'listing'
     const annual = annualRecord(raw.code, bundle)
     const disclosure = disclosures[raw.code]
-    const release = disclosure?.forecast
+    const release =
+      disclosure?.forecast && disclosure.forecast.date <= today && !forecastIssue(disclosure.forecast, today)
+        ? disclosure.forecast
+        : null
     const stock = listed
-      ? enrich(release ? { ...raw, ...release, source: 'disclosure' } : { ...raw, source: 'annual' })
-      : raw
+      ? enrich(release ? { ...raw, ...release, source: 'disclosure' } : { ...raw, source: 'annual' }, today)
+      : forecastIssue(raw, today)
+        ? enrich(raw, today)
+        : raw
     const a = annual && { ...annual, sector: stock.sector }
     let evaluation = rankingScore(stock, goal, a)
     const useReference = !listed && evaluation.total == null && !!release
-    if (useReference) evaluation = rankingScore(enrich({ ...raw, ...release, price: null }), goal, a)
+    if (useReference) evaluation = rankingScore(enrich({ ...raw, ...release, price: null }, today), goal, a)
     const { total, available } = evaluation
     const extend =
       a?.history.length > stock.history.length &&
@@ -88,7 +100,7 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
     const item = {
       ...stock,
       annual: a,
-      displayYield: dividendYield(stock, a, bundle.metrics?.[stock.code]),
+      displayYield: dividendYield(stock, a, bundle.metrics?.[stock.code], today),
       evaluation,
       score: total,
       otherMarket: otherMarkets[stock.code],
