@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Building2, ChevronDown, ExternalLink } from 'lucide-react'
-import { fmt, pct } from './ui.jsx'
+import { getReports, reportLinks } from './policySources.js'
+import { tokyoDay } from './dates.js'
+import { fmt, pct, useApp } from './ui.jsx'
 import { notes } from './companyNotes.js'
 import { trimCompanies } from './cacheLimits.js'
 import initial from './companySeed.json' with { type: 'json' }
@@ -137,6 +139,7 @@ function Breakdown({ segments }) {
 }
 
 export function CompanyProfile({ code }) {
+  const { rememberThemes } = useApp()
   const [result, setResult] = useState(undefined)
   const [attempt, setAttempt] = useState(0)
   const [expanded, setExpanded] = useState(false)
@@ -151,6 +154,18 @@ export function CompanyProfile({ code }) {
       active = false
     }
   }, [code, attempt])
+  useEffect(() => {
+    if (result?.code !== code || !result.doc || !Object.keys(result.themeTerms ?? {}).length) return
+    let live = true
+    getReports().then((index) => {
+      const ref = reportLinks(index, code, tokyoDay())
+      if (live && ref && index.rows[code][1] === result.doc)
+        rememberThemes(code, { terms: result.themeTerms, filed: ref.filed, doc: result.doc })
+    })
+    return () => {
+      live = false
+    }
+  }, [code, result, rememberThemes])
   const loading = result === undefined
   const failed = result === null || result?.partial
   const data = result ?? seed

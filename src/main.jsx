@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react'
+import { buildThemes } from './themes.js'
+import React, { useState, useMemo, useEffect, useCallback } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Bell, Search, Wallet, Star, Radar, Settings, Database, Info } from 'lucide-react'
 import snapshot from './snapshot.json'
@@ -89,6 +90,13 @@ function App() {
     }
   }, [toast])
   const day = useTokyoDay()
+  const [themeUpdates, setThemeUpdates] = useState({})
+  const rememberThemes = useCallback(
+    (code, report) =>
+      setThemeUpdates((old) => (old[code]?.doc === report.doc ? old : { ...old, [code]: report })),
+    [],
+  )
+  const themeIndex = useMemo(() => buildThemes(day, themeUpdates), [day, themeUpdates])
   const universe = useUniverse()
   const schedule = useSchedule(universe, prefs, prefState.blocked)
   const original = useMemo(
@@ -123,6 +131,8 @@ function App() {
     .map((s) => s.code + '-' + s.date + '-' + s.price + '-' + s.dps)
     .join(',')
   const ctx = {
+    themeIndex,
+    rememberThemes,
     ranking,
     closing,
     baseStocks,

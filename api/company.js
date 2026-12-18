@@ -1,3 +1,4 @@
+import { extractMentions } from '../src/themeMatcher.js'
 import { guard, jsonWithin } from '../lib/resources.js'
 import { readOverview, readSegments } from '../lib/company.js'
 import listings from '../src/listings.json' with { type: 'json' }
@@ -32,6 +33,9 @@ async function lookup(code) {
   return {
     code,
     ...overview,
+    themeTerms: overview.doc
+      ? extractMentions(profile.value?.quoteSummary?.result?.[0]?.assetProfile?.longBusinessSummary)
+      : {},
     segments,
     partial,
     credit:

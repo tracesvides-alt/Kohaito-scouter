@@ -158,7 +158,9 @@ test('同時アクセスは銘柄単位で統合し、企業情報・内訳だ�
   t.mock.method(globalThis, 'fetch', async (url) => {
     urls.push(url)
     return Response.json(
-      url.includes('segments') ? packet([row('サービス', 1)]) : profile('当社は製品を製造しております。'),
+      url.includes('segments')
+        ? packet([row('サービス', 1)])
+        : profile('当社は製品を製造しております。\n産業用ロボットに組み込むＡＩ技術を開発しています。'),
     )
   })
   const [a, b] = await Promise.all([api('5803'), api('5803')])
@@ -172,6 +174,7 @@ test('同時アクセスは銘柄単位で統合し、企業情報・内訳だ�
   assert.match(a.headers['Cache-Control'], /s-maxage=604800/)
   assert.ok(!JSON.stringify(a).includes('非表示情報'))
   assert.equal(a.data.segments.total, 1)
+  assert.deepEqual(a.data.themeTerms, { ai: 'AI', robot: '産業用ロボット' })
 })
 test('部分障害でも取得できた情報を返し、失敗した応答を共有キャッシュしない', async (t) => {
   t.mock.method(globalThis, 'fetch', async (url) =>

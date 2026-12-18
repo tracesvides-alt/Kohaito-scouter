@@ -2637,3 +2637,99 @@ td.yield small {
 @media (max-width: 400px) {
   .policy-tools small { font-size: 11px; }
 }
+
+/* Keep industry, disclosure and technology labels visually distinct. */
+.theme-shortcuts,
+.theme-options,
+.theme-line,
+.ident .theme-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.theme-shortcuts {
+  margin: 9px 22px 12px;
+  color: #52617a;
+  font-size: 12px;
+}
+.theme-shortcuts strong { margin-right: 4px; font-weight: 600; }
+.theme-shortcuts button, .theme-options button {
+  color: #106461;
+  border: 1px solid #cde5e2;
+  background: #f5fbfa;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 32px;
+  white-space: normal;
+}
+.theme-shortcuts button[aria-pressed='true'], .theme-options button[aria-pressed='true'] {
+  background: #0e716c;
+  border-color: #0e716c;
+  color: #fff;
+}
+.theme-shortcuts .more-themes {
+  color: var(--primary);
+  background: none;
+  border-color: transparent;
+}
+.theme-filter { margin:0; padding:0; border:0; min-width:0; }
+.theme-filter legend { font-weight: 650; font-size:14px; padding:0; }
+.theme-filter small { color: #53627a; font-size:12px; font-weight:400; display:block; line-height:1.6; margin-top:6px; }
+.theme-filter legend small {display:inline;}
+.theme-filter label {margin-top:12px;}
+.theme-options {margin:10px 0 12px;}
+.theme-options button {padding:6px 11px; min-height:35px;}
+.theme-options button span {font-weight:450; font-variant-numeric:tabular-nums;}
+.ident .theme-badges { gap: 4px; max-width: 100%; }
+.theme-badges b, .theme-line b {
+  background:#e7f7f4;
+  color:#0b605d;
+  padding:2px 6px;
+  border-radius:5px;
+  font-size:11px;
+  line-height:1.45;
+  font-weight:600;
+}
+.theme-badges .mention {background:#edf2f7; color:#4a6074;}
+.theme-badges em {font-style:normal; font-size:11px; color:#51687c;}
+.theme-panel {
+  margin:16px 0;
+  border:1px solid #d7e9e8;
+  border-radius:14px;
+  background:#fbfefd;
+  padding:14px 16px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.theme-panel h3 {margin:0; font-size:15px;}
+.theme-source {padding:10px 0; font-size:13px;}
+.theme-source + .theme-source {border-top:1px solid #dceceb;}
+.theme-line b { font-size:12px;}
+.theme-panel small {display:block; font-size:12px; color:#52637a;}
+.theme-line small {margin-left:auto;}
+.theme-source p {margin:6px 0 3px;}
+.theme-source a {display:inline-flex; gap:4px; align-items:center; font-size:12px; font-weight:600; color:var(--primary);}
+@media(max-width:720px) {
+  .theme-shortcuts {gap:5px; margin:9px 14px 10px;}
+  .theme-shortcuts button {padding:5px 9px;}
+  .theme-shortcuts .more-themes {padding-inline:2px;}
+}
+@media(max-width:470px){
+  .theme-shortcuts strong { display:none; }
+  .theme-shortcuts button {padding:5px 8px;}
+}
+@media(max-width:380px) {
+  .theme-shortcuts { gap:4px; }
+  .theme-shortcuts button {font-size:11px; padding:5px 6px;}
+}
+details.quicksearch {
+  padding: 9px 14px;
+  background: #fafaff;
+  border-radius: 9px;
+}
+details.quicksearch summary { font-size: 12px; color: var(--primary); cursor: pointer; }
+details.quicksearch .split { margin-top: 8px; font-size:13px; }
+.theme-shortcuts button, .theme-options button { transition: none; }

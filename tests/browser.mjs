@@ -1,5 +1,7 @@
 // Exercise the production bundle with offline APIs and a disposable browser profile.
 import financials from '../public/fundamentals.json' with { type: 'json' }
+import { buildThemes } from '../src/themes.js'
+import reports from '../public/policy-reports.json' with { type: 'json' }
 import { domestic } from '../src/universe.js'
 import { preview } from 'vite'
 import { chromium } from 'playwright-core'
@@ -78,6 +80,14 @@ try {
       })
     }
     if (target.origin !== new URL(url).origin) return r.abort()
+    if (target.pathname === '/api/company' && target.searchParams.get('code') === '6036')
+      return r.fulfill({
+        json: {
+          code: '6036',
+          doc: reports.rows['6036'][1],
+          themeTerms: { quantum: '量子通信', ai: 'untrusted' },
+        },
+      })
     if (target.pathname.startsWith('/api/') || target.pathname === '/annual-dividends.json')
       return r.fulfill({ status: 503, json: {} })
     if (target.pathname === '/fundamentals.json') {
@@ -128,6 +138,7 @@ try {
   assert.equal(await page.getByLabel('表示する順位').inputValue(), '9')
   await fit()
   await click('絞り込み')
+  await page.locator('dialog').getByRole('button', { name: '次世代太陽電池', exact: true }).click()
   await page.locator('select[aria-label="株主還元方針"]').selectOption('both')
   await click('適用する')
   await page.locator('.stocktable .ident').filter({ hasText: '4204' }).first().click()
@@ -150,9 +161,37 @@ try {
   await click('閉じる')
   await click('条件を解除')
   const search = page.locator('input[aria-label="銘柄を検索"]').filter({ visible: true }).first()
+  const summary = buildThemes('2026-12-18')
+  await search.fill('ロボット')
+  assert.equal(await page.locator('.listing h2 .count').textContent(), summary.counts.robot + '銘柄')
+  assert.equal(await page.locator('details.quicksearch[open]').count(), 0)
+  await fit()
+  await search.fill('')
+  await click('AI')
+  await click('全テーマ')
+  await page.locator('dialog').getByRole('button', { name: 'ロボット', exact: true }).click()
+  await page.getByLabel('選んだすべてのテーマに該当').check()
+  await page.getByLabel('テーマとの関わり方').selectOption('product')
+  await fit()
+  await click('適用する')
+  assert.equal(await page.locator('.mobileitem .ident').filter({ hasText: '8267' }).count(), 0)
+  await page.locator('.mobileitem .ident').filter({ hasText: '6954' }).first().click()
+  await page
+    .locator('.theme-panel')
+    .getByText(/フィジカルAI/)
+    .first()
+    .waitFor()
+  await click('閉じる')
+  await click('条件を解除')
   await search.fill('6036')
   await page.locator('.mobileitem .ident').first().click()
   await policy.getByText('中期目標45%').waitFor()
+  await page
+    .locator('.theme-panel')
+    .getByText(/量子通信/)
+    .first()
+    .waitFor()
+  assert.doesNotMatch(await page.locator('.theme-panel').innerText(), /untrusted/)
   await policy.getByText(/有報の「配当政策」/).waitFor()
   await click('閉じる')
   await search.fill('6758')

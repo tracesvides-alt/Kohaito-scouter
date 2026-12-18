@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useApp, Dialog, fmt } from './ui.jsx'
-import { listingDate } from './directory.js'
-import { issuerLinks, reportLinks } from './policySources.js'
+import { issuerLinks, reportLinks, getReports } from './policySources.js'
 import { tokyoDay } from './dates.js'
 import { ExternalLink } from 'lucide-react'
 import { publishedPolicy } from './dividendPolicy.js'
@@ -73,20 +72,6 @@ export function DividendPolicy({ s }) {
   )
 }
 
-let index
-function getReports() {
-  return (index ??= fetch('/policy-reports.json', { signal: AbortSignal.timeout(12000) })
-    .then(async (r) => {
-      if (!r.ok) throw Error()
-      const data = await r.json()
-      if (!data?.rows || data.directory !== listingDate) throw Error()
-      return data
-    })
-    .catch(() => {
-      index = null
-      return null
-    }))
-}
 function PolicyLinks({ code, source }) {
   const [reports, show] = useState()
   const [attempt, retry] = useState(0)

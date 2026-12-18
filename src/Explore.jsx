@@ -1,3 +1,5 @@
+import { ThemeFilter, ThemePanel } from './ThemePanel.jsx'
+import { themes, matchesThemes, toggleTag, describeThemeFilter, themeQuery } from './themes.js'
 import { DividendPolicy } from './DividendPolicy.jsx'
 import { policyFilters, matchesPolicy, policyBadge } from './dividendPolicy.js'
 import { CompanyProfile } from './CompanyProfile.jsx'
@@ -107,6 +109,9 @@ function subscribeScreen(change) {
 }
 
 const blank = {
+  tags: [],
+  allTags: false,
+  themeRole: '',
   policy: '',
   score: '',
   complete: false,
@@ -153,6 +158,7 @@ function Filter({ filter, set, close }) {
             ))}
           </select>
         </label>
+        <ThemeFilter value={f} edit={edit} />
         <label>
           株主還元方針
           <select
@@ -219,7 +225,7 @@ function Filter({ filter, set, close }) {
   )
 }
 export function Explore({ favorites = false }) {
-  const { stocks, ranking, all, prefs, go, open, universe } = useApp(),
+  const { stocks, ranking, all, prefs, go, open, universe, themeIndex } = useApp(),
     [tab, setTab] = useState(0),
     [strict, restrict] = useState(false),
     [q, query] = useState(''),
@@ -237,12 +243,20 @@ export function Explore({ favorites = false }) {
     rev(sort === k ? !reverse : false)
     setPage(0)
   }
-  const count = Object.values(filter).filter(Boolean).length
+  const keyword = themeQuery(q)
+  const LookupBox = keyword ? 'details' : 'div'
+  const count = Object.keys(filter).filter((k) =>
+    k === 'tags' ? filter.tags.length : k !== 'allTags' && filter[k],
+  ).length
+  const highlight = keyword ? [keyword, ...filter.tags] : filter.tags
   const { data, hitCount } = useMemo(() => {
     let data = ranking.rows.filter(
       (s) =>
         (!favorites || prefs.favs.includes(s.code)) &&
-        match(s, q) &&
+        (keyword
+          ? matchesThemes(themeIndex.byCode.get(s.code), { tags: [keyword], themeRole: filter.themeRole })
+          : match(s, q)) &&
+        matchesThemes(themeIndex.byCode.get(s.code), filter) &&
         matchesPolicy(s.returnPolicy, filter.policy) &&
         (!filter.sector || s.sector === filter.sector) &&
         (!filter.min ||
@@ -266,7 +280,7 @@ export function Explore({ favorites = false }) {
       data = data.filter((s) => !seen.has(s.sector) && seen.add(s.sector))
     }
     return { data, hitCount }
-  }, [ranking.rows, favorites, prefs.favs, q, filter, tab, strict, sort, reverse])
+  }, [ranking.rows, favorites, prefs.favs, q, filter, tab, strict, sort, reverse, themeIndex, keyword])
   const pages = Math.ceil(data.length / pageSize)
   const current = Math.max(0, Math.min(page, pages - 1))
   const visible = data.slice(current * pageSize, (current + 1) * pageSize)
@@ -308,9 +322,9 @@ export function Explore({ favorites = false }) {
       <section className="panel listing">
         <div className="listtop">
           <h2>
-            {favorites ? '登録銘柄' : searching ? '銘柄検索' : '銘柄ランキング'}
+            {favorites ? '登録銘柄' : keyword ? 'テーマ検索' : searching ? '銘柄検索' : '銘柄ランキング'}
             <span className="count">
-              {(searching ? found.length : data.length).toLocaleString('ja-JP')}銘柄
+              {(searching && !keyword ? found.length : data.length).toLocaleString('ja-JP')}銘柄
             </span>
           </h2>
           <div className="tools">
@@ -318,9 +332,7 @@ export function Explore({ favorites = false }) {
               <Search />
               <input
                 aria-label="銘柄を検索"
-                placeholder={
-                  favorites ? 'お気に入りを検索' : all.size.toLocaleString('ja-JP') + '銘柄から検索'
-                }
+                placeholder={favorites ? 'お気に入りを検索' : '銘柄・コード・テーマ'}
                 type="search"
                 value={q}
                 onChange={(e) => {
@@ -335,8 +347,30 @@ export function Explore({ favorites = false }) {
             </button>
           </div>
         </div>
-        {searching && (
-          <div className="quicksearch">
+        <div className="theme-shortcuts" role="group" aria-label="先進テーマで絞り込み">
+          <strong>先進テーマ</strong>
+          {['ai', 'robot', 'chip', 'space'].map((id) => (
+            <button
+              key={id}
+              aria-pressed={keyword === id || filter.tags.includes(id)}
+              onClick={() => {
+                if (keyword === id) {
+                  query('')
+                  if (filter.tags.includes(id)) setFilter(toggleTag(filter, id))
+                } else setFilter(toggleTag(filter, id))
+                setPage(0)
+              }}
+            >
+              {themes[id]}
+            </button>
+          ))}
+          <button className="more-themes" onClick={() => filters(true)}>
+            全テーマ
+          </button>
+        </div>
+        {searching && (!keyword || found.length > 0) && (
+          <LookupBox key={keyword || 'ordinary'} className="quicksearch">
+            {keyword && <summary>銘柄名で一致した{fmt(found.length)}件から保有登録</summary>}
             <div className="split">
               <b>保有銘柄に登録</b>
             </div>
@@ -366,9 +400,13 @@ export function Explore({ favorites = false }) {
                 {found.length ? '検索結果をすべて見る' : '手入力で登録する'}
               </button>
             )}
+          </LookupBox>
+        )}
+        {searching && (
+          <div className="analysis-result">
+            {keyword ? '「' + themes[keyword] + '」の関連銘柄' : 'ランキングの検索結果'}　{data.length}件
           </div>
         )}
-        {searching && <div className="analysis-result">ランキングの検索結果　{data.length}件</div>}
         <div className="rank-controls">
           <div className="rank-goals" role="group" aria-label="スコアの評価軸">
             {objectives.map((label, i) => (
@@ -469,7 +507,9 @@ export function Explore({ favorites = false }) {
         )}
         {!!count && (
           <div className="desc">
-            {[filter.sector, policyFilters[filter.policy]].filter(Boolean).join(' ・ ') || '条件を適用中'}
+            {[describeThemeFilter(filter), filter.sector, policyFilters[filter.policy]]
+              .filter(Boolean)
+              .join(' ・ ') || '条件を適用中'}
             <button onClick={clear}>条件を解除</button>
           </div>
         )}
@@ -518,7 +558,7 @@ export function Explore({ favorites = false }) {
                       <td>
                         <div className="inline">
                           <Favorite code={s.code} />
-                          <Identity s={s} badge={policyBadge(s.returnPolicy)} />
+                          <Identity s={s} highlight={highlight} badge={policyBadge(s.returnPolicy)} />
                         </div>
                       </td>
                       <td>
@@ -557,7 +597,7 @@ export function Explore({ favorites = false }) {
                   <div className="mobileitem" key={s.code} onClick={() => open('detail', s.code)}>
                     <div className="inline">
                       <Favorite code={s.code} />
-                      <Identity s={s} badge={policyBadge(s.returnPolicy)} />
+                      <Identity s={s} highlight={highlight} badge={policyBadge(s.returnPolicy)} />
                     </div>
                     <div className="num">
                       <Yield s={s} />
@@ -607,7 +647,7 @@ export function Explore({ favorites = false }) {
         )}
       </section>
       <div className="footnote">
-        利回りは税引前。期末参考は当時の単体配当性向とPERから計算した概算です。「実」は決算実績、≈
+        ※は有報「事業の内容」から自動抽出したテーマです。タグなしは未確認を含みます。利回りは税引前。期末参考は当時の単体配当性向とPERから計算した概算です。「実」は決算実績、≈
         は前期EPSを逆算した概算値。
         <button className="link" onClick={() => open('settings')}>
           データの出典・更新
@@ -668,6 +708,7 @@ export function Detail({ s, close }) {
         <ScoreBadge s={s} />
       </div>
       {sectors.includes(s.sector) && <DividendPolicy s={s} />}
+      <ThemePanel code={s.code} />
       {sectors.includes(s.sector) && <CompanyProfile key={s.code} code={s.code} />}
       {s.score == null ? (
         <div className="hint">

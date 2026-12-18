@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react'
 import { X, Star, ChevronRight, ArrowRight, Radar, Sparkles } from 'lucide-react'
+import { themes } from './themes.js'
 import { valid } from './finance.js'
 export const AppContext = createContext(null)
 export const useApp = () => useContext(AppContext)
@@ -81,8 +82,12 @@ export function DonutScore({ value }) {
     </span>
   )
 }
-export function Identity({ s, hideSector = false, badge }) {
-  const { open, ranking } = useApp()
+export function Identity({ s, hideSector = false, badge, highlight = [] }) {
+  const { open, ranking, themeIndex } = useApp()
+  const entry = themeIndex.byCode.get(s.code)
+  const tags = entry
+    ? [...entry.tags].sort((x, y) => Number(highlight.includes(y)) - Number(highlight.includes(x)))
+    : []
   return (
     <button className="ident" onClick={() => open(ranking.byCode.has(s.code) ? 'detail' : 'holding', s.code)}>
       <strong>{s.name}</strong>
@@ -95,6 +100,17 @@ export function Identity({ s, hideSector = false, badge }) {
           </>
         )}
       </span>
+      {tags.length > 0 && (
+        <span className="theme-badges">
+          {tags.slice(0, 2).map((k) => (
+            <b key={k} className={entry.direct.has(k) ? '' : 'mention'}>
+              {themes[k]}
+              {!entry.direct.has(k) && '※'}
+            </b>
+          ))}
+          {tags.length > 2 && <em>+{tags.length - 2}</em>}
+        </span>
+      )}
       {badge && <span className="policy-badge">{badge}</span>}
     </button>
   )

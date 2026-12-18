@@ -43,3 +43,18 @@ export function issuerLinks(code) {
         : null,
   }
 }
+
+let index
+export function getReports() {
+  return (index ??= fetch('/policy-reports.json', { signal: AbortSignal.timeout(12000) })
+    .then(async (r) => {
+      if (!r.ok) throw Error()
+      const data = await r.json()
+      if (!data?.rows || data.directory !== listingDate) throw Error()
+      return data
+    })
+    .catch(() => {
+      index = null
+      return null
+    }))
+}

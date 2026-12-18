@@ -1,0 +1,2309 @@
+{
+  "asOf": "2026-12-18",
+  "rows": {
+    "1605": {
+      "issuer": "INPEX",
+      "evidence": [
+        {
+          "tags": [
+            "fusion"
+          ],
+          "role": "invest",
+          "note": "核融合エネルギーの実用化を目指す京都フュージョニアリングに出資。",
+          "url": "https://www.inpex.com/news/2023/20230517.html"
+        }
+      ]
+    },
+    "1801": {
+      "issuer": "大成建設",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "research",
+          "note": "大学と連携し、鉄筋工事を支援するロボットを開発。",
+          "url": "https://www.taisei.co.jp/giken/report/2017_50/intro/C050_006.pdf#page=1"
+        }
+      ]
+    },
+    "1802": {
+      "issuer": "大林組",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "工事現場で土砂を運ぶ車両の自動・自律運転を開発。",
+          "url": "https://www.obayashi.co.jp/news/detail/news20241212_1.html"
+        }
+      ]
+    },
+    "1803": {
+      "issuer": "清水建設",
+      "evidence": [
+        {
+          "tags": [
+            "robot",
+            "ai"
+          ],
+          "role": "research",
+          "note": "建設現場を四足歩行で自律巡回するロボットの導入に向けてフィジカルAI企業と連携。",
+          "url": "https://www.shimz.co.jp/company/about/news-release/2026/2026050.html"
+        }
+      ]
+    },
+    "1812": {
+      "issuer": "鹿島建設",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "ダム工事で複数の建設機械を連動させる自動施工技術を活用。",
+          "url": "https://www.kajima.co.jp/news/press/202412/24c1-j.htm"
+        }
+      ]
+    },
+    "1925": {
+      "issuer": "大和ハウス工業",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "自動搬送ロボットが利用できる物流拠点を整備。",
+          "url": "https://www.daiwahouse.co.jp/business/multitenant/fujioka/"
+        }
+      ]
+    },
+    "1942": {
+      "issuer": "関電工",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンター向けの設備工事を手がける。",
+          "url": "https://www.kandenko.co.jp/news/assets/pdf/KANDENKO%20INTEGRATED%20REPORT%202024.pdf#page=17"
+        }
+      ]
+    },
+    "1944": {
+      "issuer": "きんでん",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターの通信ネットワーク整備を手がける。",
+          "url": "https://www.kinden.co.jp/pdf/ec_035.pdf#page=4"
+        }
+      ]
+    },
+    "1951": {
+      "issuer": "エクシオグループ",
+      "evidence": [
+        {
+          "tags": [
+            "optic",
+            "dc",
+            "power"
+          ],
+          "role": "supply",
+          "note": "データセンターなどを結ぶ光ファイバー網や施設の電力設備を構築。",
+          "url": "https://www.exeo.co.jp/jigyou/service/tsushin.html"
+        }
+      ]
+    },
+    "1963": {
+      "issuer": "日揮ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "fusion"
+          ],
+          "role": "invest",
+          "note": "核融合発電を目指す米CFSへの出資に参画。",
+          "url": "https://www.jgc.com/jp/news/2025/20250902_11.html"
+        }
+      ]
+    },
+    "1969": {
+      "issuer": "高砂熱学工業",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "サーバー室の壁から冷気を送るデータセンター向け空調技術を提供。",
+          "url": "https://www.tte-net.com/service/detail/idc-sflow.html"
+        }
+      ]
+    },
+    "1980": {
+      "issuer": "ダイダン",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターのサーバー室向け空調設備を施工。",
+          "url": "https://www.daidan.co.jp/sustainability/pdf/2021/DDR2021_P30-34.pdf#page=2"
+        }
+      ]
+    },
+    "2327": {
+      "issuer": "日鉄ソリューションズ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "業務に生成AIを導入する企業を支援し、研修も提供。",
+          "url": "https://www.marketing.nssol.nipponsteel.com/solution/generative-ai/"
+        },
+        {
+          "tags": [
+            "security"
+          ],
+          "role": "product",
+          "note": "クラウド環境をサイバー攻撃から守る監視サービスを提供。",
+          "url": "https://www.itis.nssol.nipponsteel.com/dwp/solution/m3daas/avd/soc/"
+        }
+      ]
+    },
+    "2802": {
+      "issuer": "味の素",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "chip"
+          ],
+          "role": "supply",
+          "note": "AIサーバーなどの半導体パッケージ基板に使う絶縁フィルム「ABF」を供給。",
+          "url": "https://www.ajinomoto.co.jp/company/jp/ir/event/investor/main/01111/teaserItems1/02/tableContents/02/multiFileUpload2_0/link/241217_presentation.pdf#page=17"
+        }
+      ]
+    },
+    "3040": {
+      "issuer": "ソリトンシステムズ",
+      "evidence": [
+        {
+          "tags": [
+            "security"
+          ],
+          "role": "product",
+          "note": "組織の利用者認証やアクセス管理を支えるクラウドを提供。",
+          "url": "https://jichitai-sec.soliton.co.jp/products/cyber/"
+        }
+      ]
+    },
+    "3105": {
+      "issuer": "日清紡ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "product",
+          "note": "グループの日清紡マイクロデバイスが半導体製品を製造・販売。",
+          "url": "https://www.nisshinbo.co.jp/profile/outline/group.html"
+        },
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "supply",
+          "note": "グループの日本無線が、船から通信衛星につなぐためのアンテナ端末を提供。",
+          "url": "https://www.nisshinbo.co.jp/nish/ir/library/pdf/presentation/2011_0518_full.pdf#page=25"
+        }
+      ]
+    },
+    "3197": {
+      "issuer": "すかいらーくホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "グループのレストランで配膳ロボットを運用。",
+          "url": "https://corp.skylark.co.jp/sustainability/environment/dx/"
+        }
+      ]
+    },
+    "3402": {
+      "issuer": "東レ",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体向けに感光性材料などの電子材料を開発。",
+          "url": "https://www.toray.co.jp/technology/organization/laboratories/lab_005.html"
+        }
+      ]
+    },
+    "3436": {
+      "issuer": "SUMCO",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の基板材料となるシリコンウエハーを製造。",
+          "url": "https://www.sumcosi.com/products/"
+        }
+      ]
+    },
+    "3692": {
+      "issuer": "FFRIセキュリティ",
+      "evidence": [
+        {
+          "tags": [
+            "security"
+          ],
+          "role": "product",
+          "note": "サイバー攻撃の仕組みを研究し、被害を防ぐための技術を開発。",
+          "url": "https://www.ffri.jp/"
+        }
+      ]
+    },
+    "3741": {
+      "issuer": "セック",
+      "evidence": [
+        {
+          "tags": [
+            "robot",
+            "space"
+          ],
+          "role": "product",
+          "note": "科学衛星やロボット向けに、センサーの入力を即時処理するソフトウェアを開発。",
+          "url": "https://www.sec.co.jp/ja/sec/about.html"
+        }
+      ]
+    },
+    "3774": {
+      "issuer": "インターネットイニシアティブ",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "国内の複数の拠点でデータセンター事業を展開。",
+          "url": "https://www.iij.ad.jp/ir/library/financial/pdf/IIJ2Q26J_presentation.pdf#page=44"
+        }
+      ]
+    },
+    "3778": {
+      "issuer": "さくらインターネット",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "生成AIの学習や推論に向けて、GPUを時間単位で利用できるクラウドを提供。",
+          "url": "https://cloud.sakura.ad.jp/products/server/gpu/"
+        }
+      ]
+    },
+    "3984": {
+      "issuer": "ユーザーローカル",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "法人向けに生成AIを使う対話型の業務支援サービスを提供。",
+          "url": "https://www.userlocal.jp/press/20261214ds/"
+        }
+      ]
+    },
+    "3993": {
+      "issuer": "PKSHA Technology",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "顧客企業の業務に合わせてAIを使うシステムを共同開発。",
+          "url": "https://www.pkshatech.com/ai-solution/"
+        }
+      ]
+    },
+    "4004": {
+      "issuer": "レゾナック・ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "複数の半導体チップを高密度に実装するパッケージ技術を開発。",
+          "url": "https://eu.resonac.com/1118_24/"
+        }
+      ]
+    },
+    "4063": {
+      "issuer": "信越化学工業",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の基板となるシリコンウエハーを供給。",
+          "url": "https://www.shinetsu.co.jp/jp/products/semiconductor-silicon-business/silicon-wafer/"
+        }
+      ]
+    },
+    "4204": {
+      "issuer": "積水化学工業",
+      "evidence": [
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "product",
+          "note": "グループで薄く曲げられるフィルム型ペロブスカイト太陽電池を設計・製造・販売。",
+          "url": "https://www.sekisui.co.jp/solafil/products/"
+        }
+      ]
+    },
+    "4259": {
+      "issuer": "エクサウィザーズ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "グループで法人向けの生成AIサービス「エクサベース」を提供。",
+          "url": "https://exawizards.com/archives/33449/"
+        }
+      ]
+    },
+    "4488": {
+      "issuer": "AI inside",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "帳票の文字を読み取ってデータ化し、検算も行うAI読み取りサービスを提供。",
+          "url": "https://help-dxsuite.inside.ai/hc/ja/articles/63944845353881-2026%E5%B9%B412%E6%9C%882%E6%97%A5%E3%81%AE%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%88-v1-237-0"
+        }
+      ]
+    },
+    "4493": {
+      "issuer": "サイバーセキュリティクラウド",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "security"
+          ],
+          "role": "product",
+          "note": "AIを利用してウェブサイトに対する攻撃を検知。",
+          "url": "https://www.cscloud.co.jp/service/"
+        }
+      ]
+    },
+    "4502": {
+      "issuer": "武田薬品工業",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "提携先のAI創薬基盤を使い医薬品の研究開発を推進。",
+          "url": "https://www.takeda.com/jp/our-impact/local-stories/labs-of-tomorrow-ai-drug-discovery/"
+        }
+      ]
+    },
+    "4503": {
+      "issuer": "アステラス製薬",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "use",
+          "note": "AIとロボットを組み合わせて創薬研究の実験を自動化。",
+          "url": "https://www.astellas.com/jp/science/research-and-development/drug-discovery-capabilities"
+        }
+      ]
+    },
+    "4507": {
+      "issuer": "塩野義製薬",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "創薬プログラムの意思決定にAIとデータ分析を活用。",
+          "url": "https://www.shionogi.com/jp/ja/recruit/jobs/research.html"
+        }
+      ]
+    },
+    "4523": {
+      "issuer": "エーザイ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "research",
+          "note": "薬の作用対象となる候補を絞るためにAIでデータを解析。",
+          "url": "https://www.eisai.co.jp/news/pdf/news201691pdf.pdf#page=1"
+        }
+      ]
+    },
+    "4568": {
+      "issuer": "第一三共",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "創薬研究などの工程にAIを導入。",
+          "url": "https://www.daiichisankyo.co.jp/about_us/dx/"
+        }
+      ]
+    },
+    "4689": {
+      "issuer": "LINEヤフー",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "LINEのトーク画面で質問や相談ができるAIサービスを提供。",
+          "url": "https://www.lycorp.co.jp/ja/news/release/021041/"
+        }
+      ]
+    },
+    "4704": {
+      "issuer": "トレンドマイクロ",
+      "evidence": [
+        {
+          "tags": [
+            "security"
+          ],
+          "role": "product",
+          "note": "複数のデータを組み合わせ、組織の情報システムを守る基盤を提供。",
+          "url": "https://www.trendmicro.com/ja_jp/what-is.html"
+        }
+      ]
+    },
+    "4733": {
+      "issuer": "オービックビジネスコンサルタント",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "会計業務を支援する「奉行AIアシスタント」を提供。",
+          "url": "https://www.obc.co.jp/bugyo-cloud/kanjo/adlp"
+        }
+      ]
+    },
+    "4751": {
+      "issuer": "サイバーエージェント",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "広告配信の運用を自動化するAIエージェントを開発。",
+          "url": "https://www.cyberagent.co.jp/news/detail/id%3D34062"
+        }
+      ]
+    },
+    "4776": {
+      "issuer": "サイボウズ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "業務アプリを作成する「kintone」にAI機能を提供。",
+          "url": "https://kintone-faq.cybozu.co.jp/hc/ja/articles/62367377471385-kintone-AI%E3%81%A7%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%93%E3%81%A8%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84"
+        }
+      ]
+    },
+    "5016": {
+      "issuer": "JX金属",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の薄膜形成に使う高純度スパッタリングターゲットを供給。",
+          "url": "https://www.jx-nmm.com/products/sputtering/semiconductor_st/"
+        }
+      ]
+    },
+    "5020": {
+      "issuer": "ENEOSホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "product",
+          "note": "系統用蓄電池を使った蓄電所の開発・運営を推進。",
+          "url": "https://www.hd.eneos.co.jp/innovation/group_innovation/vpp/"
+        }
+      ]
+    },
+    "5108": {
+      "issuer": "ブリヂストン",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "形状の異なる物を柔軟につかめるロボットハンド「TETOTE」を開発。",
+          "url": "https://www.bridgestone.co.jp/products/softrobotics/column/2024/06/5500.html"
+        }
+      ]
+    },
+    "5201": {
+      "issuer": "AGC",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "先端半導体の回路転写に使うEUVマスクの基板材料を供給。",
+          "url": "https://www.agc.com/ir/library/invbriefing/pdf/2025_0924mitsubishi.pdf#page=23"
+        }
+      ]
+    },
+    "5333": {
+      "issuer": "NGK",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体製造装置に組み込まれるセラミックス部品を製造。",
+          "url": "https://www.ngk.co.jp/product/search-business/semiconductor/"
+        }
+      ]
+    },
+    "5401": {
+      "issuer": "日本製鉄",
+      "evidence": [
+        {
+          "tags": [
+            "power"
+          ],
+          "role": "supply",
+          "note": "変圧器のエネルギー損失を抑える電磁鋼板を開発。",
+          "url": "https://www.nipponsteel.com/product/use/electrical_appliances/tech/01.html"
+        }
+      ]
+    },
+    "5411": {
+      "issuer": "JFEホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "power"
+          ],
+          "role": "supply",
+          "note": "変圧器の鉄心に使う電磁鋼板を供給。",
+          "url": "https://www.jfe-steel.co.jp/products/denji/product/g_core.php"
+        }
+      ]
+    },
+    "5586": {
+      "issuer": "Laboro.AI",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "企業の課題に合わせて機械学習を使う独自のAIを設計・開発。",
+          "url": "https://laboro.ai/company/"
+        }
+      ]
+    },
+    "5631": {
+      "issuer": "日本製鋼所",
+      "evidence": [
+        {
+          "tags": [
+            "defense"
+          ],
+          "role": "product",
+          "note": "防衛機器を製造し、グループ会社が納入後の整備も担当。",
+          "url": "https://www.jsw.co.jp/ja/product/business/ordnance_business/"
+        }
+      ]
+    },
+    "5801": {
+      "issuer": "古河電気工業",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "optic",
+            "dc",
+            "chip"
+          ],
+          "role": "supply",
+          "note": "次世代データセンターの消費電力を抑える光通信用の半導体レーザーを開発。",
+          "url": "https://www.furukawaelectric.com/rd/review/fj145/fj145_all.pdf#page=14"
+        }
+      ]
+    },
+    "5802": {
+      "issuer": "住友電気工業",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "optic",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "大規模データセンターの配線を高密度化する多心光ケーブルを開発。",
+          "url": "https://sumitomoelectric.com/jp/rd/technical-reviews/j208"
+        },
+        {
+          "tags": [
+            "battery"
+          ],
+          "role": "product",
+          "note": "電解液を循環させ、長時間の充放電に対応する蓄電池を開発。",
+          "url": "https://sumitomoelectric.com/jp/products/redox"
+        }
+      ]
+    },
+    "5803": {
+      "issuer": "フジクラ",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "optic",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "生成AIの普及で通信量が増すデータセンター向けに、多数の光ファイバーを細いケーブルに収める技術を提供。",
+          "url": "https://www.fujikura.co.jp/news/pressrelease/2026030913824swr_wtc.html"
+        }
+      ]
+    },
+    "5805": {
+      "issuer": "SWCC",
+      "evidence": [
+        {
+          "tags": [
+            "power"
+          ],
+          "role": "supply",
+          "note": "送電網に使う架空送電線や電力ケーブルを供給。",
+          "url": "https://www.swcc.co.jp/jpn/products/catalog/pdf/lineup.pdf#page=2"
+        }
+      ]
+    },
+    "6098": {
+      "issuer": "リクルートホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "Indeedで求職者のキャリア相談や企業の採用業務にAIを活用するサービスを提供。",
+          "url": "https://recruit-holdings.com/files/sustainability/data/Recruit_insideout2025_ja.pdf#page=12"
+        }
+      ]
+    },
+    "6103": {
+      "issuer": "オークマ",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "工作機械と連携するロボットの動作経路を自動で作るシステムを提供。",
+          "url": "https://www.okuma.co.jp/product/standroid/"
+        }
+      ]
+    },
+    "6141": {
+      "issuer": "DMG森精機",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "工作機械の加工工程を自動化するロボットシステムを提供。",
+          "url": "https://www.dmgmori.co.jp/products/machine/id%3D5236"
+        }
+      ]
+    },
+    "6146": {
+      "issuer": "ディスコ",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体ウエハーを薄く削る工程や、チップに切り分ける工程の装置を製造。",
+          "url": "https://www.disco.co.jp/jp/ir/mginfo/bg_business.html"
+        }
+      ]
+    },
+    "6232": {
+      "issuer": "ACSL",
+      "evidence": [
+        {
+          "tags": [
+            "drone"
+          ],
+          "role": "product",
+          "note": "産業用ドローンを国内で設計・製造。",
+          "url": "https://www.acsl.co.jp/news-release/press-release/4990/"
+        }
+      ]
+    },
+    "6268": {
+      "issuer": "ナブテスコ",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "産業用ロボットの関節の動きを制御する精密減速機を製造。",
+          "url": "https://www.nabtesco.com/products/robot/"
+        }
+      ]
+    },
+    "6273": {
+      "issuer": "SMC",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "協働ロボットが物をつかむ先端部品を提供。",
+          "url": "https://www.smcworld.com/webcatalog/ja-jp/categoryID/1613?ca_id=1613&se_id=5974&show_page=true"
+        }
+      ]
+    },
+    "6301": {
+      "issuer": "小松製作所",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "product",
+          "note": "鉱山で運転手を乗せずにダンプトラックを運行するシステムを実用化。",
+          "url": "https://www.komatsu.jp/ja/aboutus/innovation/technology"
+        }
+      ]
+    },
+    "6305": {
+      "issuer": "日立建機",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "鉱山用ダンプトラックを無人で走らせる自律走行システムを開発。",
+          "url": "https://www.hitachicm.com/content/dam/hitachicm/global/ja/corporate/profile/docs/Corporate-Profile-JA.pdf#page=6"
+        }
+      ]
+    },
+    "6324": {
+      "issuer": "ハーモニック・ドライブ・システムズ",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "ロボットの軽量化や可搬重量の向上に使う精密減速機を供給。",
+          "url": "https://www.hds.co.jp/products/list/reducer/"
+        }
+      ]
+    },
+    "6326": {
+      "issuer": "クボタ",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "product",
+          "note": "農作業時の走行を自動化するトラクターを提供。",
+          "url": "https://agriculture.kubota.co.jp/product/tractor/MR-1000-AH/04.html"
+        }
+      ]
+    },
+    "6367": {
+      "issuer": "ダイキン工業",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "米国子会社がAIデータセンター向けの大規模な冷却システムを設計。",
+          "url": "https://www.daikin.co.jp/press/2026/20261111"
+        }
+      ]
+    },
+    "6383": {
+      "issuer": "ダイフク",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "倉庫で商品を取り出し、注文に応じて積み直すロボットシステムを提供。",
+          "url": "https://www.daifuku.com/jp/solution/intralogistics/products/picking/case-picking-robot/"
+        }
+      ]
+    },
+    "6471": {
+      "issuer": "日本精工",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "産業用ロボットの腰部や関節に使われる軸受を供給。",
+          "url": "https://www.nsk.com/content/dam/nsk/jp/ja/catalogs/pdf/bearings/1226.pdf#page=2"
+        }
+      ]
+    },
+    "6481": {
+      "issuer": "THK",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "電動アクチュエーターを組み合わせた直交ロボットを提供。",
+          "url": "https://www.thk.com/jp/ja/products/actuator/"
+        }
+      ]
+    },
+    "6501": {
+      "issuer": "日立製作所",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "research",
+          "note": "産業向けAIとファナックのロボットを組み合わせ、複雑な作業の自動化を共同で実証。",
+          "url": "https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260930.html"
+        },
+        {
+          "tags": [
+            "quantum"
+          ],
+          "role": "research",
+          "note": "シリコン半導体を利用する方式など複数の量子コンピューターを研究。",
+          "url": "https://rd.hitachi.co.jp/_ct/17686149"
+        },
+        {
+          "tags": [
+            "power"
+          ],
+          "role": "supply",
+          "note": "電力供給時の損失を抑える変圧器を開発。",
+          "url": "https://rd.hitachi.co.jp/_tags/%E5%A4%89%E5%9C%A7%E5%99%A8"
+        }
+      ]
+    },
+    "6503": {
+      "issuer": "三菱電機",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "product",
+          "note": "AI機能を備えた産業用・協働ロボット「MELFA」を提供。",
+          "url": "https://www.mitsubishielectric.co.jp/fa/products/rbt/robot/pmerit/msp/index.html"
+        },
+        {
+          "tags": [
+            "space",
+            "defense"
+          ],
+          "role": "product",
+          "note": "他社と共同で防衛省の衛星網の整備・運営事業を受注。",
+          "url": "https://www.mitsubishielectric.co.jp/ja/pr/2025/pdf/1225.pdf#page=1"
+        }
+      ]
+    },
+    "6504": {
+      "issuer": "富士電機",
+      "evidence": [
+        {
+          "tags": [
+            "power",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターの停電対策に無停電電源装置（UPS）を供給。",
+          "url": "https://www.fujielectric.co.jp/about/ir/pdf/ar2010/07.pdf#page=8"
+        }
+      ]
+    },
+    "6506": {
+      "issuer": "安川電機",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "product",
+          "note": "周囲の状況を認識して作業するAIロボット「MOTOMAN",
+          "url": "https://www.yaskawa.co.jp/motoman-next/"
+        }
+      ]
+    },
+    "6508": {
+      "issuer": "明電舎",
+      "evidence": [
+        {
+          "tags": [
+            "power"
+          ],
+          "role": "supply",
+          "note": "変電設備の更新や緊急時にも使う変圧器を供給。",
+          "url": "https://www.meidensha.co.jp/products/energy/prod_01/prod_01_05/"
+        }
+      ]
+    },
+    "6525": {
+      "issuer": "KOKUSAI ELECTRIC",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体ウエハー上に薄膜を作る製造装置を供給。",
+          "url": "https://www.kokusai-electric.com/recruit/about/business/"
+        }
+      ]
+    },
+    "6594": {
+      "issuer": "ニデック",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "生成AIの計算負荷で発熱量が増えるデータセンター向けに冷却装置を開発。",
+          "url": "https://pre.nidec.com/jp/products/liquid-cooling-line-up/news/260609/"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "協働ロボットなどの動きを制御する精密減速機を供給。",
+          "url": "https://www.nidec.com/jp/products/drive-equipment/reducers/flexwave/NSCJ-Smart-FLEXWAVE/"
+        }
+      ]
+    },
+    "6645": {
+      "issuer": "オムロン",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "工場などで部材を運ぶ自律走行搬送ロボットを展開。",
+          "url": "https://www.fa.omron.co.jp/product/special/library/robotics/pickandplace/"
+        }
+      ]
+    },
+    "6674": {
+      "issuer": "ジーエス・ユアサ コーポレーション",
+      "evidence": [
+        {
+          "tags": [
+            "battery"
+          ],
+          "role": "product",
+          "note": "リチウムイオン電池を使う蓄電システムと劣化予測技術を展開。",
+          "url": "https://newsroom.gs-yuasa.com/news-release/376"
+        }
+      ]
+    },
+    "6701": {
+      "issuer": "日本電気",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "自社開発の生成AI「cotomi」を使い、自治体の業務を支援。",
+          "url": "https://jpn.nec.com/kokyo/digitalgov/solution/cotomi/index.html"
+        },
+        {
+          "tags": [
+            "quantum"
+          ],
+          "role": "research",
+          "note": "超伝導素子を使う量子アニーリングマシンの実現に向けた研究を実施。",
+          "url": "https://jpn.nec.com/press/202203/20220317_01.html"
+        },
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "supply",
+          "note": "人工衛星に搭載して地球を観測する光学センサーを開発。",
+          "url": "https://jpn.nec.com/ad/cosmos/technology/column/10.html"
+        }
+      ]
+    },
+    "6702": {
+      "issuer": "富士通",
+      "evidence": [
+        {
+          "tags": [
+            "quantum"
+          ],
+          "role": "research",
+          "note": "理化学研究所と超伝導方式の量子コンピューターを共同開発。",
+          "url": "https://portal.research.global.fujitsu.com/202407/computing/"
+        },
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "企業の専門業務に日本語の大規模言語モデル「Takane」を提供。",
+          "url": "https://documents.research.global.fujitsu.com/domain-specific-ai/"
+        }
+      ]
+    },
+    "6703": {
+      "issuer": "沖電気工業",
+      "evidence": [
+        {
+          "tags": [
+            "defense"
+          ],
+          "role": "product",
+          "note": "防衛省向けに水中の物体を検出するソナーなどの音響機器を供給。",
+          "url": "https://www.oki.com/jp/yume_pro/cino/archives/20231003/index.html"
+        }
+      ]
+    },
+    "6723": {
+      "issuer": "ルネサスエレクトロニクス",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "chip"
+          ],
+          "role": "product",
+          "note": "機器の内部でAI処理を行うエッジAI向けの半導体と開発環境を提供。",
+          "url": "https://www.renesas.com/ja/key-technologies/edge-ai"
+        }
+      ]
+    },
+    "6752": {
+      "issuer": "パナソニック ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "battery"
+          ],
+          "role": "supply",
+          "note": "データセンターなどに使う蓄電システムを開発・製造。",
+          "url": "https://www.panasonic.com/jp/energy/company/business-details.html"
+        }
+      ]
+    },
+    "6758": {
+      "issuer": "ソニーグループ",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "product",
+          "note": "スマートフォンやカメラで光を電気信号に変える画像センサーを製造。",
+          "url": "https://www.sony.com/ja/SonyInfo/DiscoverSony/articles/202212/Sonypeople/"
+        }
+      ]
+    },
+    "6762": {
+      "issuer": "TDK",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "AIサーバーやデータセンターの電力損失を抑える電子部品を供給。",
+          "url": "https://www.tdk.com/ja/featured_stories/entry_082-AI-Ecosystem.html"
+        }
+      ]
+    },
+    "6806": {
+      "issuer": "ヒロセ電機",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターで機器を接続するコネクターを供給。",
+          "url": "https://www.hirose.com/ja/product/industry/Data-Centers"
+        }
+      ]
+    },
+    "6841": {
+      "issuer": "横河電機",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "プラントの運転をAIで自律制御する仕組みを提供。",
+          "url": "https://www.yokogawa.co.jp/news/press-releases/2026/2026-11-17-ja/"
+        }
+      ]
+    },
+    "6856": {
+      "issuer": "堀場製作所",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の製造工程でガスなどの流量を調整する機器を供給。",
+          "url": "https://www.horiba.com/jpn/company/about-horiba/horiba-talk/20261030fp/"
+        }
+      ]
+    },
+    "6857": {
+      "issuer": "アドバンテスト",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "高性能プロセッサーと広帯域メモリー（HBM）を組み合わせた半導体の検査装置を提供。",
+          "url": "https://www.advantest.com/ja/news/2026/20261207.html"
+        },
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "GPUを使ったAI処理を半導体のテスト工程に組み込む技術を提供。",
+          "url": "https://www.advantest.com/ja/products/software-solutions/acs/edge/"
+        }
+      ]
+    },
+    "6861": {
+      "issuer": "キーエンス",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "画像処理で対象物を認識し、ロボットに動作を指示する視覚システムを提供。",
+          "url": "https://www.keyence.co.jp/ss/products/vision/fa-robot/robot_vision/what.jsp"
+        },
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "AIを搭載し、画像で製品の状態を判別するセンサーを提供。",
+          "url": "https://www.keyence.co.jp/products/sensor/vision-sensor/iv2/index_pr.jsp"
+        }
+      ]
+    },
+    "6871": {
+      "issuer": "日本マイクロニクス",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の検査時に測定装置とチップをつなぐプローブカードを製造。",
+          "url": "https://ns3.mjc.co.jp/products_service/probecard/"
+        }
+      ]
+    },
+    "6902": {
+      "issuer": "デンソー",
+      "evidence": [
+        {
+          "tags": [
+            "chip",
+            "auto"
+          ],
+          "role": "supply",
+          "note": "自動運転などに必要な計算処理を担う次世代の車載半導体を開発。",
+          "url": "https://www.denso.com/jp/ja/newsroom/news/2025/20251226-01/"
+        }
+      ]
+    },
+    "6920": {
+      "issuer": "レーザーテック",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "先端半導体の製造に必要なEUVマスク用基板を検査する装置を供給。",
+          "url": "https://www.lasertec.co.jp/products/glossary/3157.html"
+        }
+      ]
+    },
+    "6954": {
+      "issuer": "ファナック",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "product",
+          "note": "自社の産業用ロボットを外部のAIと連携できるようにし、フィジカルAIの導入を支援。",
+          "url": "https://www.fanuc.co.jp/ja/product/new_product/2026/202610_robot_aimasterlessvision.html"
+        }
+      ]
+    },
+    "6965": {
+      "issuer": "浜松ホトニクス",
+      "evidence": [
+        {
+          "tags": [
+            "quantum"
+          ],
+          "role": "research",
+          "note": "量子コンピューターの産業化に必要な光学システムの共同開発を推進。",
+          "url": "https://www.hamamatsu.com/jp/ja/news/announcements/2026/20260604000000.html"
+        }
+      ]
+    },
+    "6971": {
+      "issuer": "京セラ",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc",
+            "optic"
+          ],
+          "role": "supply",
+          "note": "AIデータセンターでラック間などの通信を光に置き換える技術を開発。",
+          "url": "https://www.kyocera.co.jp/ir/library/pdf/ir-day/FY27_BusinessStrategy.pdf#page=13"
+        }
+      ]
+    },
+    "6981": {
+      "issuer": "村田製作所",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "AIサーバーなど高性能機器に使える積層セラミックコンデンサーを開発。",
+          "url": "https://www.murata.com/ja-jp/news/capacitor/ceramiccapacitor/2025/0710"
+        }
+      ]
+    },
+    "7011": {
+      "issuer": "三菱重工業",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "JAXAと共同で日本の基幹ロケット「H3」を開発。",
+          "url": "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/launch-vehicles"
+        },
+        {
+          "tags": [
+            "fusion"
+          ],
+          "role": "supply",
+          "note": "国際熱核融合実験炉ITER向けに、磁場コイルなどの主要機器を製作。",
+          "url": "https://www.mhi.com/jp/business/products-services/energy-environment/nuclear-power-generation/nuclear-fusion-reactor"
+        },
+        {
+          "tags": [
+            "defense"
+          ],
+          "role": "research",
+          "note": "日本・英国・イタリアの次期戦闘機の共同開発に参画。",
+          "url": "https://www.mhi.com/jp/news/260723.html"
+        }
+      ]
+    },
+    "7012": {
+      "issuer": "川崎重工業",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "工場でアーク溶接を自動化する産業用ロボットを製造。",
+          "url": "https://robotics.kawasaki.com/userAssets1/productPDF/japan/Kawasaki_ArcWelding-Series.pdf#page=2"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "research",
+          "note": "人型ロボット「Kaleido」を開発。",
+          "url": "https://robotics.kawasaki.com/ja1/news-events/news/detail/index.html?f=20200601_4352"
+        }
+      ]
+    },
+    "7013": {
+      "issuer": "IHI",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "supply",
+          "note": "ロケットエンジンの燃料供給に使うターボポンプなどを開発・生産。",
+          "url": "https://www.ihi.co.jp/products/aeroengine_space_defense/rocket_system/"
+        },
+        {
+          "tags": [
+            "defense"
+          ],
+          "role": "product",
+          "note": "防衛省が運用する航空機向けエンジンの開発と生産を担当。",
+          "url": "https://www.ihi.co.jp/company/business/aeroengine_space_defense/"
+        }
+      ]
+    },
+    "7201": {
+      "issuer": "日産自動車",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "横浜市で自動運転車を使った移動サービスの実証を実施。",
+          "url": "https://www.nissan-global.com/JP/SUSTAINABILITY/LIBRARY/SR/2026/ASSETS/PDF/DB26_J_All.pdf#page=82"
+        }
+      ]
+    },
+    "7203": {
+      "issuer": "トヨタ自動車",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "移動サービス用の車両「e-Palette」で自動運転の実証を推進。",
+          "url": "https://global.toyota/pages/global_toyota/ir/library/annual/2025_001_integrated_jp.pdf#page=87"
+        },
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "research",
+          "note": "強化学習を取り入れたバスケットボールロボット「CUE」を開発。",
+          "url": "https://global.toyota/pages/global_toyota/mobility/frontier-research/frontier-research_01_jp.pdf#page=1"
+        },
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "research",
+          "note": "月面の有人探査を支援する車両をJAXAと共同開発。",
+          "url": "https://global.toyota/jp/mobility/technology/lunarcruiser/20261204.html"
+        }
+      ]
+    },
+    "7259": {
+      "issuer": "アイシン",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "駐車場での車両移動などを自動化する運転技術を開発。",
+          "url": "https://www.aisin.com/jp/pdf/catalog_company_media2024.pdf#page=7"
+        }
+      ]
+    },
+    "7267": {
+      "issuer": "本田技研工業",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "product",
+          "note": "自動運転レベル3に対応した「Honda",
+          "url": "https://global.honda/jp/tech/Honda_0_Tech_MTG_2024/key_technology/"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "research",
+          "note": "遠隔操作で物を扱える多指ハンドを備えたアバターロボットを研究。",
+          "url": "https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/avatar-robot.html"
+        },
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "research",
+          "note": "再使用型ロケットの姿勢制御や着陸に必要な技術を実験。",
+          "url": "https://global.honda/jp/topics/2025/c_2025-06-17c.html"
+        }
+      ]
+    },
+    "7270": {
+      "issuer": "SUBARU",
+      "evidence": [
+        {
+          "tags": [
+            "defense",
+            "drone"
+          ],
+          "role": "product",
+          "note": "防衛省向けのヘリコプターや無人機システムを開発・生産。",
+          "url": "https://www.subaru.co.jp/outline/office2.html"
+        }
+      ]
+    },
+    "7272": {
+      "issuer": "ヤマハ発動機",
+      "evidence": [
+        {
+          "tags": [
+            "robot",
+            "chip"
+          ],
+          "role": "product",
+          "note": "産業用の小型ロボットと半導体の後工程に使う装置を展開。",
+          "url": "https://global.yamaha-motor.com/jp/ir/library/report/pdf/2025/robot_presentation_Jp_02.pdf#page=2"
+        }
+      ]
+    },
+    "7711": {
+      "issuer": "助川電気工業",
+      "evidence": [
+        {
+          "tags": [
+            "fusion"
+          ],
+          "role": "supply",
+          "note": "核融合の研究で使うリチウム純化の実証試験装置を受注。",
+          "url": "https://sukegawadenki.co.jp/press-release/post-203/"
+        }
+      ]
+    },
+    "7713": {
+      "issuer": "シグマ光機",
+      "evidence": [
+        {
+          "tags": [
+            "quantum"
+          ],
+          "role": "supply",
+          "note": "量子計算や量子通信の研究に必要な光学部品とモジュールを供給。",
+          "url": "https://www.sigma-koki.com/asset/data/houkoku-48_m.pdf#page=5"
+        }
+      ]
+    },
+    "7721": {
+      "issuer": "東京計器",
+      "evidence": [
+        {
+          "tags": [
+            "defense"
+          ],
+          "role": "product",
+          "note": "航空機などで危険な電波を検知する防衛用の電子機器を提供。",
+          "url": "https://www.tokyokeiki.jp/products/defense/"
+        }
+      ]
+    },
+    "7731": {
+      "issuer": "ニコン",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の回路パターンを転写する露光装置を製造。",
+          "url": "https://www.jp.nikon.com/company/corporate/businesses/precision/"
+        }
+      ]
+    },
+    "7735": {
+      "issuer": "SCREENホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体ウエハーの汚れを取り除く洗浄装置を製造。",
+          "url": "https://www.screen.co.jp/sewk/business"
+        }
+      ]
+    },
+    "7751": {
+      "issuer": "キヤノン",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の微細な電子回路を作る露光装置を製造。",
+          "url": "https://global.canon/ja/technology/s_labo/light/003/09.html"
+        }
+      ]
+    },
+    "7779": {
+      "issuer": "CYBERDYNE",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "装着者の身体機能を補助する装着型ロボット「HAL」を展開。",
+          "url": "https://www.cyberdyne.jp/products/about-hal"
+        }
+      ]
+    },
+    "7911": {
+      "issuer": "TOPPANホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の実装に必要な高密度のパッケージ基板を製造。",
+          "url": "https://www.holdings.toppan.com/ja/news/2025/12/newsrelease251217_1.html"
+        }
+      ]
+    },
+    "7912": {
+      "issuer": "大日本印刷",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体製造の露光工程で使うフォトマスクを供給。",
+          "url": "https://www.dnp.co.jp/our-business/innovation/case-studies/photo-mask.html"
+        }
+      ]
+    },
+    "8001": {
+      "issuer": "伊藤忠商事",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "invest",
+          "note": "自動運転トラックを使う物流サービスの米Gatikに出資。",
+          "url": "https://www.itochu.co.jp/ja/news/press/2024/240611.html"
+        }
+      ]
+    },
+    "8002": {
+      "issuer": "丸紅",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "情報ソリューション部門がデータセンターやクラウドのサービスを展開。",
+          "url": "https://www.marubeni.com/jp/business/itsolutions/"
+        }
+      ]
+    },
+    "8031": {
+      "issuer": "三井物産",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "supply",
+          "note": "グループで創薬研究向けにGPUスーパーコンピューターとAIを使える環境を提供。",
+          "url": "https://www.mitsui.com/jp/ja/company/outline/dx_comprehensive/pdf/Xeureka_J.pdf#page=1"
+        }
+      ]
+    },
+    "8035": {
+      "issuer": "東京エレクトロン",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の製造工程で使われる装置を供給。",
+          "url": "https://www.tel.co.jp/corporatesummary/"
+        }
+      ]
+    },
+    "8053": {
+      "issuer": "住友商事",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "supply",
+          "note": "グループ会社がAI向けのGPUクラウドサービスを提供。",
+          "url": "https://www.sumitomocorp.com/ja/jp/about/company/scgroup/business/business10"
+        }
+      ]
+    },
+    "8058": {
+      "issuer": "三菱商事",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc",
+            "power"
+          ],
+          "role": "invest",
+          "note": "データセンターと電力供給を柱に、AI向けインフラへの投資を推進。",
+          "url": "https://www.mitsubishicorp.com/jp/ja/ir/event/pdf/250604_ir-day_01-02j_scr.pdf#page=3"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "invest",
+          "note": "ロボットを月額制で使える倉庫運営サービスの共同事業に参画。",
+          "url": "https://www.mitsubishicorp.com/jp/ja/news/release/2022/0000049564.html"
+        }
+      ]
+    },
+    "8267": {
+      "issuer": "イオン",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "use",
+          "note": "イオンネクストがネットスーパーの物流拠点にAIと倉庫ロボットを導入。",
+          "url": "https://recruit.aeon.info/recruit_info/4418/"
+        }
+      ]
+    },
+    "8306": {
+      "issuer": "三菱UFJフィナンシャル・グループ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "グループで生成AIを業務に導入する取り組みを推進。",
+          "url": "https://www.mufg.jp/profile/strategy/dx/articles/0145/"
+        }
+      ]
+    },
+    "8316": {
+      "issuer": "三井住友フィナンシャルグループ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "経営者の考え方を社内で共有するためのAIを開発。",
+          "url": "https://www.smfg.co.jp/dx_link/article/0228.html"
+        }
+      ]
+    },
+    "8411": {
+      "issuer": "みずほフィナンシャルグループ",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIを使って社内の説明資料の作成を支援。",
+          "url": "https://www.mizuho-fg.co.jp/dx/articles/slidegenerator-2606/index.html"
+        }
+      ]
+    },
+    "8591": {
+      "issuer": "オリックス",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "product",
+          "note": "大型蓄電池を送電網に接続する蓄電所事業を展開。",
+          "url": "https://www.orix.co.jp/grp/business/energystorage.html"
+        }
+      ]
+    },
+    "8593": {
+      "issuer": "三菱HCキャピタル",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "product",
+          "note": "系統用蓄電池の事業を通じて電力の安定供給に参加。",
+          "url": "https://www.mitsubishi-hc-capital.com/column/grid-storage.html"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "invest",
+          "note": "倉庫ロボットの利用サービスを手がける共同事業に参画。",
+          "url": "https://www.mitsubishicorp.com/jp/ja/news/release/2022/0000049564.html"
+        }
+      ]
+    },
+    "8604": {
+      "issuer": "野村ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIを業務に活用できるよう全社員向けに人材育成を実施。",
+          "url": "https://www.nomuraholdings.com/jp/news/nr/nhi20250930/main/0/link/20250930_nhi.pdf#page=1"
+        }
+      ]
+    },
+    "8630": {
+      "issuer": "SOMPOホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "保険金支払いや営業などの業務でAI活用を推進。",
+          "url": "https://stories.sompo-hd.com/ja/people-culture/sj-people-and-artificial-intelligence/"
+        }
+      ]
+    },
+    "8725": {
+      "issuer": "MS&ADインシュアランスグループホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "事故の削減や保険金の不正請求対策にAIを活用。",
+          "url": "https://www.ms-ad-hd.com/ja/index/report-material/report-material5132343357219421879/main/0/link/MSAD2025_J2.pdf#page=44"
+        }
+      ]
+    },
+    "8766": {
+      "issuer": "東京海上ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "保険業務の基盤に生成AIを取り入れるためOpenAIと連携。",
+          "url": "https://www.tokiomarinehd.com/newsroom/release/cd156f00000003yh-att/20250925_OpenAI_j.pdf#page=1"
+        }
+      ]
+    },
+    "8801": {
+      "issuer": "三井不動産",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンター向け不動産を開発。",
+          "url": "https://www.mitsuifudosan.co.jp/corporate/ir/presentation/pdf/FR_BH2611j.pdf#page=34"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "invest",
+          "note": "倉庫ロボットの共同利用サービスを手がける事業に参画。",
+          "url": "https://www.mitsubishicorp.com/jp/ja/news/release/2022/0000049564.html"
+        }
+      ]
+    },
+    "8802": {
+      "issuer": "三菱地所",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "クラウドや生成AI向けの需要を見込み、データセンターを開発。",
+          "url": "https://www.mec.co.jp/service/creation/"
+        },
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "invest",
+          "note": "倉庫ロボットの共同利用サービスを手がける事業に参画。",
+          "url": "https://www.mitsubishicorp.com/jp/ja/news/release/2022/0000049564.html"
+        }
+      ]
+    },
+    "8804": {
+      "issuer": "東京建物",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "大規模なクラウド事業者向けデータセンターを開発。",
+          "url": "https://recruit.tatemono.com/news/20261210.html"
+        }
+      ]
+    },
+    "9020": {
+      "issuer": "東日本旅客鉄道",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "新幹線の自動運転に向けて列車制御システムの整備を推進。",
+          "url": "https://www.jreast.co.jp/company/business_strategy/business/transportation/construction/base/"
+        }
+      ]
+    },
+    "9101": {
+      "issuer": "日本郵船",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "グループ企業が無人運航船の実証プロジェクトに参加。",
+          "url": "https://www.nyk.com/news/2026/20260415_02.html"
+        }
+      ]
+    },
+    "9104": {
+      "issuer": "商船三井",
+      "evidence": [
+        {
+          "tags": [
+            "auto"
+          ],
+          "role": "research",
+          "note": "航行環境の異なる船で自動運航技術の実用化に向けた実証に参加。",
+          "url": "https://www.mol.co.jp/pr/2026/26023.html"
+        }
+      ]
+    },
+    "9348": {
+      "issuer": "ispace",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "research",
+          "note": "月の南極付近への高精度着陸を目指し、月着陸船の技術を開発。",
+          "url": "https://2022.ispace-inc.com/jpn/news/?p=8440"
+        }
+      ]
+    },
+    "9412": {
+      "issuer": "スカパーJSAT",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "通信衛星を運用し、放送の中継や航空機向けの通信回線を提供。",
+          "url": "https://www.skyperfectjsat.space/ir/faq"
+        }
+      ]
+    },
+    "9432": {
+      "issuer": "NTT",
+      "evidence": [
+        {
+          "tags": [
+            "optic"
+          ],
+          "role": "supply",
+          "note": "IOWN構想で、コンピューター内の通信にも光を使う光電融合デバイスを開発。",
+          "url": "https://group.ntt/jp/group/iown/function/"
+        },
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "独自の生成AI「tsuzumi」を開発。",
+          "url": "https://group.ntt/jp/group/ai/"
+        }
+      ]
+    },
+    "9433": {
+      "issuer": "KDDI",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "大阪堺データセンターをAIの計算基盤として稼働。",
+          "url": "https://newsroom.kddi.com/news/detail/kddi_nr-891_4287.html"
+        },
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "一般のスマートフォンと通信衛星を直接つなぐサービスを提供。",
+          "url": "https://media2.kddi.com/msg/blog/article/article_73.html"
+        }
+      ]
+    },
+    "9434": {
+      "issuer": "ソフトバンク",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "大規模言語モデルの学習などに使うGPUサーバーをAIデータセンターで提供。",
+          "url": "https://www.softbank.jp/business/service/ai/ai-data-center/"
+        }
+      ]
+    },
+    "9501": {
+      "issuer": "東京電力ホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "power"
+          ],
+          "role": "product",
+          "note": "グループで送電網や変電設備を運用し、電力を供給。",
+          "url": "https://www.tepco.co.jp/pg/electricity-supply/operation/flow.html"
+        }
+      ]
+    },
+    "9502": {
+      "issuer": "中部電力",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "product",
+          "note": "系統用蓄電所の運転を開始し、地域の電力需給を調整。",
+          "url": "https://miraiz.chuden.co.jp/info/press/1217439_1938.html"
+        }
+      ]
+    },
+    "9503": {
+      "issuer": "関西電力",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "invest",
+          "note": "電力需給の安定に向けて、蓄電所の開発を支援するファンドに参画。",
+          "url": "https://www.kepco.co.jp/corporate/pr/2026/pdf/20260616_1j.pdf#page=1"
+        }
+      ]
+    },
+    "9983": {
+      "issuer": "ファーストリテイリング",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "物流倉庫でロボットアームを活用し出荷作業を自動化。",
+          "url": "https://www.fastretailing.com/jp/ir/library/pdf/ar2018.pdf#page=11"
+        }
+      ]
+    },
+    "9984": {
+      "issuer": "ソフトバンクグループ",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "invest",
+          "note": "ABBのロボティクス事業の買収計画を発表。",
+          "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2025/earnings-conference-call_q3fy2025_01_ja.pdf#page=4"
+        },
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "invest",
+          "note": "生成AIを開発するOpenAIに出資。",
+          "url": "https://group.softbank/news/press/20261001"
+        }
+      ]
+    },
+    "285A": {
+      "issuer": "キオクシアホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc",
+            "chip"
+          ],
+          "role": "supply",
+          "note": "AIの処理効率を高めるデータセンター向けSSDを開発。",
+          "url": "https://www.kioxia-holdings.com/content/dam/kioxia-hd/shared/ir/library/integrated-report/2026/asset/Integrated-Report-2026-all-ja.pdf#page=21"
+        }
+      ]
+    },
+    "186A": {
+      "issuer": "アストロスケールホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "使用済み衛星などの宇宙ごみを捕獲・除去する技術を開発。",
+          "url": "https://www.astroscale.com/ja/solutions/remove"
+        }
+      ]
+    },
+    "290A": {
+      "issuer": "Synspective",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "小型レーダー衛星を開発・運用し、観測データと解析サービスを提供。",
+          "url": "https://www.synspective.com/jp/news/14th_launch/"
+        }
+      ]
+    },
+    "278A": {
+      "issuer": "Terra Drone",
+      "evidence": [
+        {
+          "tags": [
+            "drone"
+          ],
+          "role": "product",
+          "note": "ドローンを使って建設現場を測量し、インフラ設備を点検。",
+          "url": "https://www.terra-drone.net/service/survey/"
+        }
+      ]
+    },
+    "464A": {
+      "issuer": "QPSホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "グループのQPS研究所が小型レーダー衛星を開発し、多数の衛星による観測網を構築。",
+          "url": "https://i-qps.net/"
+        }
+      ]
+    },
+    "402A": {
+      "issuer": "アクセルスペースホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "グループのアクセルスペースが超小型地球観測衛星「GRUS」を開発。",
+          "url": "https://www.axelspace.com/assets/pdf/missions/grus1_ja.pdf#page=1"
+        }
+      ]
+    },
+    "429A": {
+      "issuer": "テクセンドフォトマスク",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の回路パターンを転写する原版となるフォトマスクを製造。",
+          "url": "https://www.holdings.toppan.com/assets/ja/pdf/ir/jp/sokai-web2026.pdf#page=24"
+        }
+      ]
+    },
+    "485A": {
+      "issuer": "パワーエックス",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "supply",
+          "note": "電力系統に接続する蓄電所向けに大型蓄電池を供給。",
+          "url": "https://power-x.jp/ja/intl/newsroom/2026-10-02?gl=US"
+        }
+      ]
+    },
+    "642A": {
+      "issuer": "キューデンホールディングス",
+      "evidence": [
+        {
+          "tags": [
+            "battery",
+            "power"
+          ],
+          "role": "product",
+          "note": "グループの九州電力が福岡県大牟田市で電力系統に接続する蓄電所を運用。",
+          "url": "https://www.kyuden.co.jp/var/rev0/0351/4504/q63mivxj.pdf#page=1"
+        }
+      ]
+    },
+    "135A": {
+      "issuer": "VRAIN Solution",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "工場で製品の外観やX線画像を調べるAI検査装置を提供。",
+          "url": "https://vrain.co.jp/news/2026-1026/"
+        }
+      ]
+    }
+  }
+}

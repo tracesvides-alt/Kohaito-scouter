@@ -35,6 +35,16 @@ function mount(server) {
     })
 }
 export default defineConfig({
-  build: { rollupOptions: { output: { manualChunks: { react: ['react', 'react-dom/client'] } } } },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom/client'],
+          themes: ['./src/themeCatalog.json', './src/themeMentions.json', './src/themeMatcher.js'],
+          disclosures: ['./src/issuerSources.json', './src/dividendPolicies.json'],
+        },
+      },
+    },
+  },
   plugins: [{ name: 'local-api', configureServer: mount, configurePreviewServer: mount }],
 })
