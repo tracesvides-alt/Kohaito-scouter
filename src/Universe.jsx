@@ -94,7 +94,12 @@ export function UniverseBar() {
         )}
       </div>
       <div className="market-actions">
-        <button className="secondary" onClick={() => open(u.busy && u.quickMode ? 'yields' : 'universe')}>
+        <button
+          className="secondary"
+          onClick={() =>
+            open(u.busy && u.policyMode ? 'policies' : u.busy && u.quickMode ? 'yields' : 'universe')
+          }
+        >
           <RefreshCw />
           {u.busy ? '進捗を見る' : u.pending ? '更新を再開' : '全銘柄を更新'}
         </button>
@@ -286,17 +291,19 @@ export function UniverseDialog({ close, quick = false }) {
             前回の残量目安 {fmt(u.quota.remaining)} トークン ・ 確保分 {fmt(u.quota.floor)}
           </small>
         )}
-        {(validation || (u.quickMode === quick && u.error)) && (
+        {(validation || (!u.policyMode && u.quickMode === quick && u.error)) && (
           <div className="warning" role="alert">
             {validation || u.error}
           </div>
         )}
-        {(u.busy || u.quickMode === quick) && u.progress && (
+        {!u.policyMode && (u.busy || u.quickMode === quick) && u.progress && (
           <div className="sync-state" role="status">
             {u.progress}
           </div>
         )}
-        {u.busy ? (
+        {u.policyMode && u.busy ? (
+          <small>配当方針を取得中です。</small>
+        ) : u.busy ? (
           <>
             <small>画面を閉じてもアプリ内で処理を続けます。中断後は保存した分から再開できます。</small>
             <button className="secondary full" onClick={u.stop}>

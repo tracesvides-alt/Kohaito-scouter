@@ -3,7 +3,7 @@ import { directory } from './directory.js'
 import { dateOk } from './dates.js'
 
 export const policyFilters = {
-  verified: '方針を確認済み',
+  verified: '要約あり（未定の記載を含む）',
   doe: 'DOEを採用',
   progressive: '累進配当を明記',
   both: 'DOEと累進配当の両方',
@@ -39,6 +39,6 @@ export function policyBadge(p) {
   return (
     [p.doe && 'DOE', p.progressive ? '累進配当' : p.maintain && '維持・増配', p.floor && '下限あり']
       .filter(Boolean)
-      .join(' · ') || (p.payout ? '配当性向の基準あり' : p.total ? '総還元の基準あり' : '配当方針あり')
+      .join(' · ') || (p.payout ? '配当性向の基準あり' : p.total ? '総還元の基準あり' : '方針要約あり')
   )
 }

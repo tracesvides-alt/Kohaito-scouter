@@ -44,7 +44,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/listings.json src/other-markets.json public/fundamentals.json public/annual-dividends.json public/annual-history.json
+          git add public/policy-reports.json src/listings.json src/other-markets.json public/fundamentals.json public/annual-dividends.json public/annual-history.json
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'JPX銘柄一覧とEDINETの決算・配当実績を更新'
           gh auth setup-git

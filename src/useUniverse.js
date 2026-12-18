@@ -3,6 +3,7 @@ import { tokyoDay } from './dividends.js'
 import { prepareMarket } from './marketValidation.js'
 import { validCache, validJob, readBundle } from './validation.js'
 import { stagedEvictions } from './cacheLimits.js'
+import { validFeed, collectPolicies, maxPages } from './policyFeed.js'
 import { reserve } from './schedule.js'
 import { access } from './localAccess.js'
 import { domestic, japanMarket, zenithMarket, zenithYields } from './universe.js'
@@ -42,12 +43,13 @@ export function openCache() {
           tx.onabort = () => no(reason ?? Error('端末に保存できません。前回の結果を維持しました。'))
           prior.onsuccess = () => {
             try {
-              const valid = (v) => validCache(v, id === 'yields')
+              const valid = (v) => (id === 'policies' ? validFeed(v) : validCache(v, id === 'yields'))
               const base = valid(current.result) ? current.result : valid(prior.result) ? prior.result : null
               result = build(base)
               if (!result) return
               if (backup && base === current.result && base) store.put(base, key)
               store.put(result, id)
+              if (id === 'policies') return
               const slot = id === 'yields' ? 'yield-resume' : 'resume'
               const marker = store.get(slot)
               marker.onsuccess = () => {
@@ -154,11 +156,14 @@ async function download(provider, key, params, signal) {
   return {
     remaining: header !== null && /^\d+$/.test(header) ? Number(header) : null,
     rows: data,
+    complete: response.headers.get('X-Truncated') === 'false',
     more: response.headers.get('X-Truncated') === 'true' || next > 0,
     next,
   }
 }
 export function useUniverse() {
+  const [policyFeed, setPolicyFeed] = useState(null)
+  const [policyMode, setPolicyMode] = useState(false)
   const [metrics, setMetrics] = useState(null)
   const [yieldJob, setYieldJob] = useState(null)
   const [saved, setSaved] = useState(null)
@@ -177,17 +182,19 @@ export function useUniverse() {
     async function load() {
       const c = await openCache()
       try {
-        const [last, job, yields, queued] = await Promise.all([
+        const [last, job, yields, queued, policies] = await Promise.all([
           c.entry('active'),
           c.entry('resume'),
           c.entry('yields'),
           c.entry('yield-resume'),
+          c.entry('policies'),
         ])
         if (!alive) return
         const recover = async (value, id, quick) => {
-          if (value == null || validCache(value, quick)) return value
+          const valid = (v) => (id === 'policies' ? validFeed(v) : validCache(v, quick))
+          if (value == null || valid(value)) return value
           const previous = await c.entry(id + '-previous')
-          const ok = validCache(previous, quick)
+          const ok = valid(previous)
           warn(
             '端末の市場データに不整合があります。' +
               (ok ? '前回の正常なデータを使用しています。' : '不正なデータを除外しました。') +
@@ -197,7 +204,9 @@ export function useUniverse() {
         }
         const active = await recover(last, 'active', false)
         const restored = await recover(yields, 'yields', true)
+        const feed = await recover(policies, 'policies')
         if (!alive) return
+        if (feed) setPolicyFeed(feed)
         if (restored) setMetrics(restored)
         if (validJob(queued) && queued.provider === 'zenith' && queued.id !== restored?.id)
           setYieldJob(queued)
@@ -265,8 +274,13 @@ export function useUniverse() {
       c?.close()
     }
   }
-  async function run({ provider, key, free = true, resume = false, quick = false }) {
-    if (quick && provider !== 'zenith') return
+  function run(args) {
+    if (args.policy && navigator.locks?.request)
+      return navigator.locks.request('kohaito-policy-refresh', () => execute(args))
+    return execute(args)
+  }
+  async function execute({ provider, key, free = true, resume = false, quick = false, policy = false }) {
+    if (((policy || quick) && provider !== 'zenith') || (policy && (quick || resume))) return
     if (ctrl.current || !started || !['zenith', 'jquants'].includes(provider)) return
     const job = resume
       ? quick
@@ -276,6 +290,7 @@ export function useUniverse() {
     if (!job || job.provider !== provider || job.free !== free) return
     const { signal } = (ctrl.current = new AbortController())
     setQuickMode(quick)
+    setPolicyMode(policy)
     setBusy(true)
     fail('')
     status('接続中…')
@@ -289,7 +304,14 @@ export function useUniverse() {
         }
       }
       cache = await openCache()
-      await cache.prunePages(tokyoDay())
+      if (policy) {
+        const current = await cache.entry('policies')
+        if (validFeed(current) && current.asOf === job.day) {
+          setPolicyFeed(current)
+          status('本日取得済みの方針を反映しました。')
+          return
+        }
+      } else await cache.prunePages(tokyoDay())
       const rate = free ? (provider === 'zenith' ? 10 : 5) : 60
       const times = limits.current[provider]
       let connected = false
@@ -304,13 +326,15 @@ export function useUniverse() {
         times.push(Date.now())
         remaining = await download(provider, key, 'usage', signal)
         setQuota({ remaining, floor })
+        if (policy && remaining - floor < maxPages * 10)
+          throw Error('月内の確保分を除くと利用枠が不足しています。配当方針の取得は開始していません。')
         if (quick && !resume && remaining - floor < Math.ceil(domestic.length / 50) * 10)
           throw Error('月内の確保分を除くと利用枠が不足しています。利回りの取得は開始していません。')
       }
       async function request(id, params, label, reuse = false) {
         signal.throwIfAborted()
         const slot = provider + ':' + id
-        const old = await cache.entry(slot)
+        const old = policy ? null : await cache.entry(slot)
         if (old && (old.job === job.id || (reuse && old.saved <= job.day))) return old.data
         const cost = provider === 'zenith' && params.startsWith('earnings-forecast?') ? 1 : 10
         if (provider === 'zenith' && remaining < floor + cost)
@@ -331,6 +355,7 @@ export function useUniverse() {
           remaining = Math.min(remaining - cost, data.remaining ?? Infinity)
           setQuota({ remaining, floor })
         }
+        if (policy) return data
         if (!connected) {
           await cache.entry(quick ? 'yield-resume' : 'resume', job)
           if (quick) setYieldJob(job)
@@ -340,6 +365,22 @@ export function useUniverse() {
         await cache.entry(slot, { job: job.id, saved: job.day, data })
         signal.throwIfAborted()
         return data
+      }
+      if (policy) {
+        const incoming = await collectPolicies((path, label) => request('', path, label), domestic, job.day)
+        signal.throwIfAborted()
+        const result = await cache.change('policies', (last) => {
+          signal.throwIfAborted()
+          if (
+            !validFeed(incoming) ||
+            (last && (last.asOf > incoming.asOf || incoming.count < last.count * 0.9))
+          )
+            throw Error('取得結果を確認できません。前回の方針を維持しました。')
+          return incoming
+        })
+        setPolicyFeed(result)
+        status('配当方針を' + result.count.toLocaleString('ja-JP') + '銘柄分取得しました。')
+        return
       }
       if (quick) {
         // A resumed request can cross a trading day. Each metric keeps its own quote date.
@@ -381,7 +422,9 @@ export function useUniverse() {
     } catch (e) {
       fail(
         signal.aborted
-          ? '中断しました。保存済みの取得結果から再開できます。'
+          ? policy
+            ? '取得を中断しました。前回の方針を維持しました。'
+            : '中断しました。保存済みの取得結果から再開できます。'
           : e instanceof TypeError || e.name === 'TimeoutError'
             ? '通信できませんでした。時間をおいて再度お試しください。'
             : e.message,
@@ -403,6 +446,8 @@ export function useUniverse() {
     started,
     pending,
     yieldJob,
+    policyMode,
+    policyFeed,
     quickMode,
     metrics,
     quota,

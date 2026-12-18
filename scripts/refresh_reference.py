@@ -41,6 +41,7 @@ def refresh():
         run('listings.py', str(sheet))
         if json.loads(master.read_text())['asOf'] < old:
             raise ValueError('JPX master older than the last successful refresh')
+        run('policy_reports.py')
         for file, cache in [('fundamentals.py', 'results'), ('dividends.py', 'actuals'), ('history.py', 'actuals')]:
             run(file, '--cache', str(Path(work) / cache))
 

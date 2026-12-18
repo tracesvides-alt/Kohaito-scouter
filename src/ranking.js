@@ -4,6 +4,8 @@ import disclosures from './disclosures.json' with { type: 'json' }
 import otherMarkets from './other-markets.json' with { type: 'json' }
 import { dividendYield } from './rankViews.js'
 import { validAnnual, validInputs, validHistory } from './validation.js'
+import { directory } from './directory.js'
+import { activeFeed } from './policyFeed.js'
 import { currentPolicy } from './dividendPolicy.js'
 import { domestic } from './universe.js'
 
@@ -98,10 +100,15 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
       stock.history.every((v, i) => v === a.history.at(i - stock.history.length)) &&
       (a.streak ?? -1) > (stock.streak ?? -1)
     const fromHistory = (!stock.history.length && a?.history.length > 0 && stock.streak == null) || extend
+    const reviewed = currentPolicy(stock.code, today)
+    const imported = activeFeed(bundle.policyFeed, directory.get(stock.code), today)
     const item = {
       ...stock,
       annual: a,
-      returnPolicy: currentPolicy(stock.code, today),
+      returnPolicy:
+        reviewed && (!imported || !imported.published || reviewed.checked >= imported.published)
+          ? reviewed
+          : imported,
       displayYield: dividendYield(stock, a, bundle.metrics?.[stock.code], today),
       evaluation,
       score: total,

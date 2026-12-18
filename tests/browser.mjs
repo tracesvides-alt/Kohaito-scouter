@@ -1,5 +1,6 @@
 // Exercise the production bundle with offline APIs and a disposable browser profile.
 import financials from '../public/fundamentals.json' with { type: 'json' }
+import { domestic } from '../src/universe.js'
 import { preview } from 'vite'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -15,7 +16,7 @@ try {
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.setDefaultTimeout(12000)
-  await page.clock.setFixedTime(new Date('2026-12-17T02:00:00Z'))
+  await page.clock.setFixedTime(new Date('2026-12-18T02:00:00Z'))
   const expected = {
     '505A': ['2026-05-31', 32],
     '559A': ['2026-06-30', 21.44],
@@ -30,12 +31,44 @@ try {
       favs: [],
     })
   }, codes)
+  let mode = 'limit',
+    policyPages = 0
   let limitCalls = 0,
     reads = 0
   await page.route('**/*', async (r) => {
     const request = r.request(),
       target = new URL(request.url())
     if (target.hostname === 'api.zenithcode.net') {
+      const headers = {
+        'access-control-allow-origin': '*',
+        'access-control-allow-headers': 'x-api-key',
+        'access-control-expose-headers': 'X-Truncated, X-Next-Offset',
+      }
+      if (mode !== 'limit') {
+        if (request.method() === 'OPTIONS') return r.fulfill({ status: 200, headers, json: {} })
+        if (target.pathname === '/stable/usage')
+          return r.fulfill({ headers, json: { tokens: { remaining: mode === 'low' ? 110 : 10000 } } })
+        assert.equal(target.pathname, '/stable/dividend-policies')
+        assert.equal(target.searchParams.get('status'), 'current')
+        assert.equal(request.headers()['x-api-key'], 'zenith_mock_no_external_calls')
+        const offset = Number(target.searchParams.get('offset'))
+        assert.equal(offset, policyPages++ * 1000)
+        const more = offset + 1000 < domestic.length
+        return r.fulfill({
+          headers: {
+            ...headers,
+            'X-Truncated': String(more),
+            ...(more && { 'X-Next-Offset': String(offset + 1000) }),
+          },
+          json: domestic.slice(offset, offset + 1000).map((s) => ({
+            symbol: s.code,
+            policyStatus: 'current',
+            doe: { value: 0.045 },
+            progressivePolicy: 'explicit',
+            summaryJa: 'ブラウザテスト専用',
+          })),
+        })
+      }
       assert.equal(target.pathname, '/stable/usage')
       if (request.method() === 'GET') limitCalls++
       return r.fulfill({
@@ -101,7 +134,10 @@ try {
   const policy = page.locator('dialog .policy')
   await policy.getByText('3.5%以上', { exact: true }).waitFor()
   assert.match(await policy.textContent(), /累進配当/)
-  assert.match(await policy.locator('a').getAttribute('href'), /^https:\/\/www\.sekisui\.co\.jp\//)
+  assert.match(
+    await policy.locator('.policy-heading a').getAttribute('href'),
+    /^https:\/\/www\.sekisui\.co\.jp\//,
+  )
   await fit()
   await page.setViewportSize({ width: 360, height: 780 })
   await page.locator('.mobilelist').waitFor()
@@ -116,7 +152,18 @@ try {
   const search = page.locator('input[aria-label="銘柄を検索"]').filter({ visible: true }).first()
   await search.fill('6036')
   await page.locator('.mobileitem .ident').first().click()
-  await policy.getByText(/未確認/).waitFor()
+  await policy.getByText('中期目標45%').waitFor()
+  await policy.getByText(/有報の「配当政策」/).waitFor()
+  await click('閉じる')
+  await search.fill('6758')
+  await page.locator('.mobileitem .ident').first().click()
+  await policy.getByText(/要約は未収録/).waitFor()
+  await policy.getByText(/有報の「配当政策」/).waitFor()
+  assert.match(
+    await policy.getByText('有報PDF').getAttribute('href'),
+    /^https:\/\/disclosure2dl\.edinet-fsa\.go\.jp\//,
+  )
+  await fit()
   await click('閉じる')
   await search.fill('')
   await click('利回りだけ更新')
@@ -133,6 +180,39 @@ try {
   assert.equal(limitCalls, 1)
   assert.doesNotMatch(await page.locator('dialog').innerText(), /キーを確認してください/)
   await click('閉じる')
+  mode = 'low'
+  await click('方針を一括取得')
+  await fit()
+  const field = page.locator('dialog input[type=password]')
+  await field.fill('zenith_mock_no_external_calls')
+  await click('方針の取得を開始')
+  await page
+    .locator('dialog')
+    .getByText(/利用枠が不足/)
+    .waitFor()
+  assert.equal(policyPages, 0)
+  mode = 'full'
+  await field.fill('zenith_mock_no_external_calls')
+  await page.getByRole('button', { name: '方針の取得を開始' }).evaluate((button) => {
+    button.click()
+    button.click()
+  })
+  await page
+    .locator('dialog')
+    .getByText(/銘柄分取得しました/)
+    .waitFor()
+  assert.equal(policyPages, Math.ceil(domestic.length / 1000))
+  await click('ランキングに戻る')
+  await page.reload({ waitUntil: 'networkidle' })
+  await search.fill('6758')
+  await page.locator('.mobileitem .ident').first().click()
+  await policy.getByText(/ブラウザテスト専用/).waitFor()
+  await policy.getByText('4.5%', { exact: true }).waitFor()
+  await click('閉じる')
+  await search.fill('')
+  await click('方針を一括取得')
+  assert.equal(await page.locator('dialog input[type=password]').count(), 0)
+  await click('ランキングに戻る')
   await page.locator('a[href="#portfolio"]').filter({ visible: true }).first().click()
   await page.locator('.holdingrow').first().waitFor()
   assert.equal(await page.locator('.holdingrow').count(), 4)

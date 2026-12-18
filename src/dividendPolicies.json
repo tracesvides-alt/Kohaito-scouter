@@ -482,5 +482,228 @@
     "period": "2026年8月期決算説明資料",
     "progressive": "原則として維持または増配",
     "payout": "連結33%が目安"
+  },
+  "4923": {
+    "issuer": "コタ",
+    "source": "https://www.cota.co.jp/company-ir/dividend-shareholder",
+    "checked": "2026-12-18",
+    "period": "株主還元方針",
+    "note": "財務基盤と成長のための資金を確保しながら、安定した配当の継続を目指す。"
+  },
+  "1828": {
+    "issuer": "田辺工業",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHGU.pdf",
+    "checked": "2026-12-18",
+    "period": "2026年03月期 有価証券報告書",
+    "payout": "連結35〜40%が目安",
+    "note": "業績や投資計画を踏まえ、配当の安定と継続的な増額に努める。"
+  },
+  "6036": {
+    "issuer": "KeePer技研",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z483.pdf",
+    "checked": "2026-12-18",
+    "period": "2026年06月期 有価証券報告書",
+    "payout": "中期目標45%",
+    "note": "2026年6月期から従来の30%を引き上げ。"
+  },
+  "6750": {
+    "issuer": "エレコム",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YK25.pdf",
+    "checked": "2026-12-18",
+    "period": "2026年03月期 有価証券報告書",
+    "payout": "連結30%の維持・向上を目指す",
+    "progressive": "維持または増配を基本とする"
+  },
+  "7867": {
+    "issuer": "タカラトミー",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHL0.pdf",
+    "checked": "2026-12-18",
+    "period": "2026年03月期 有価証券報告書",
+    "total": "配当と自己株式取得の合計で原則50%"
+  },
+  "8737": {
+    "issuer": "あかつき本社",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBUN.pdf",
+    "checked": "2026-12-18",
+    "period": "2026年03月期 有価証券報告書",
+    "doe": "連結純資産ベースで年4%を維持",
+    "note": "財務の健全性と事業資金の確保が前提。ROEが4%を上回れば、超過分から追加配当や自己株式取得で還元。"
+  },
+  "667A": {
+    "issuer": "ジャパンホームシールド",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002hidl-att/11JapanHomeShield-1s.pdf#page=58",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "payout": "連結30%以上が目安"
+  },
+  "664A": {
+    "issuer": "TOKIUM",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002gx40-att/11TOKIUM-1s.pdf#page=55",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "内部留保を重視し、申請時点では創業から配当実績なし。"
+  },
+  "657A": {
+    "issuer": "HiJoJo Partners",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002hi8x-att/11HiJoJoPartners-1s.pdf#page=47",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "安定配当の継続を目指しつつ、成長段階の事業拡大に備えた内部留保も重視。"
+  },
+  "660A": {
+    "issuer": "RECEPTIONIST",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000272wd-att/11RECEPTIONIST-1s.pdf#page=51",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "成長投資と財務基盤の整備を優先し、安定的に配当できる体制が整ってから継続還元を目指す。"
+  },
+  "658A": {
+    "issuer": "estie",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt0000026egf-att/11estie-1s.pdf#page=64",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "財務基盤の強化を優先し、申請時点では配当を実施せず。"
+  },
+  "656A": {
+    "issuer": "Allganize Holdings",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000269d4-att/11AllganizeHoldings-1s.pdf#page=86",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "申請時点では配当の実施および開始時期は未定。"
+  },
+  "653A": {
+    "issuer": "MabGenesis",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt00000261n8-att/11MabGenesis-1s.pdf#page=56",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "研究開発などに必要な資金を優先し、申請時点では無配の方針。"
+  },
+  "652A": {
+    "issuer": "トグルホールディングス",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002621i-att/10toggleholdings-1s.pdf#page=93",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "内部留保を優先し、配当の開始時期は申請時点で未定。"
+  },
+  "648A": {
+    "issuer": "ルクレ",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001xw9e-att/10LECRE-1s.pdf#page=52",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "経営の安定に必要な資金を確保しつつ、業績を踏まえて利益を還元。"
+  },
+  "640A": {
+    "issuer": "ASNOVA Companies",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001v8bw-att/10ASNOVACompanies-1s.pdf#page=36",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "新設会社のため、申請時点の具体的な配当政策は未定。"
+  },
+  "641A": {
+    "issuer": "NOK Group",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001v7rs-att/10NOKGroup-1s.pdf#page=64",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "申請時点で具体的な方針は未定。事業投資を優先し、累進配当での段階的な増配を目指す予定。"
+  },
+  "642A": {
+    "issuer": "キューデンホールディングス",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001v7y2-att/10KYUDENHoldings-1s.pdf#page=56",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "安定配当の維持を軸に、業績や中長期の見通しを考慮。"
+  },
+  "646A": {
+    "issuer": "クラサスケミカル",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001xstd-att/09CrasusChemical-1s.pdf#page=38",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "doe": "5%が目標",
+    "note": "生産設備への投資と安定的な株主還元を重視。"
+  },
+  "622A": {
+    "issuer": "テクノクラフト",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6eo-att/09TechnoCraft-1s.pdf#page=61",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "申請時点では配当の有無・開始時期は未定。"
+  },
+  "623A": {
+    "issuer": "ベルテックス",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6j2-att/09Vertex-1s.pdf#page=57",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "成長への投資と財務体質の強化を考慮し、業績や経営環境を踏まえて決定。"
+  },
+  "627A": {
+    "issuer": "akippa",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001udd2-att/09akippa-1s.pdf#page=57",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "申請時点では配当の開始時期は未定。"
+  },
+  "619A": {
+    "issuer": "オリバー",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u3px-att/09OLIVER-1s.pdf#page=48",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "payout": "2026年12月期は70%、2027年12月期以降は50%以上が目安",
+    "note": "成長投資と財務健全性の両立を重視。"
+  },
+  "621A": {
+    "issuer": "オーディオストック",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6ah-att/09Audiostock-1s.pdf#page=52",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "財務体質の強化を優先し、申請時点では配当時期は未定。"
+  },
+  "590A": {
+    "issuer": "ギフティグループ",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001enne-att/07gifteeGroup-1s.pdf#page=102",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "新設会社のため申請時点では未定。安定還元と内部留保の両立を図る予定。"
+  },
+  "575A": {
+    "issuer": "前澤ホールディングス",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000001435r-att/06MAEZAWAHoldings-1s.pdf#page=42",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "新設会社のため、申請時点の配当方針・回数は未定。"
+  },
+  "558A": {
+    "issuer": "SQUEEZE",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000000pxz5-att/04SQUEEZE-1s.pdf#page=58",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "申請時点では無配。今後は業績・財務状況と投資計画を踏まえて判断。"
+  },
+  "544A": {
+    "issuer": "GMSグループ",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000000og5p-att/04GMSGroup-1s.pdf#page=86",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "業績、財務状況、配当性向などを勘案して配当を決める予定。"
+  },
+  "545A": {
+    "issuer": "トランヴィア",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000000oge8-att/04Toranvia-1s.pdf#page=65",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "新設会社のため、申請時点の具体的な配当方針は未定。"
+  },
+  "546A": {
+    "issuer": "MIRAINIホールディングス",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000000ogiv-att/04MIRAINIHOLDINGS-1s.pdf#page=59",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "新設会社のため、申請時点の具体的な配当方針は未定。"
+  },
+  "547A": {
+    "issuer": "ムニノバホールディングス",
+    "source": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000000ogm0-att/04MuninovaHoldings-1s.pdf#page=42",
+    "checked": "2026-12-18",
+    "period": "上場申請資料の記載（申請時点）",
+    "note": "新設会社のため、申請時点の具体的な配当方針は未定。"
   }
 }

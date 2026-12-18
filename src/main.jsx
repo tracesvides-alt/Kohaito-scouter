@@ -12,6 +12,7 @@ import { useCloses } from './useCloses.js'
 import { useUniverse } from './useUniverse.js'
 import { useSchedule } from './useSchedule.js'
 import { ScheduleDialog } from './Schedule.jsx'
+import { PolicyDialog } from './DividendPolicy.jsx'
 import { UniverseDialog } from './Universe.jsx'
 import { catalog } from './directory.js'
 import { usePreferences } from './usePreferences.js'
@@ -115,7 +116,7 @@ function App() {
     for (const s of original) if (prefs.hold[s.code] && !result.has(s.code)) result.set(s.code, s)
     return result
   }, [stocks, original, prefs.hold])
-  const ranking = useRanking(stocks, universe.metrics?.rows, day)
+  const ranking = useRanking(stocks, universe.metrics?.rows, day, universe.policyFeed)
   const dividends = useDividends(all, prefs.hold, ready && !prefState.blocked, day, sync, ranking.financials)
   const p = portfolio(dividends.positions, prefs.hold)
   const marker = alerts(stocks, prefs.targets, day)
@@ -257,6 +258,7 @@ function App() {
         <Detail close={close} s={ranking.byCode.get(modal.code)} />
       )}
       {modal?.type === 'schedule' && <ScheduleDialog close={close} />}
+      {modal?.type === 'policies' && <PolicyDialog close={close} />}
       {modal?.type === 'yields' && <UniverseDialog close={close} quick />}
       {modal?.type === 'universe' && <UniverseDialog close={close} />}
       {modal?.type === 'holding' && <Holding close={close} code={modal.code} initialQuery={modal.query} />}

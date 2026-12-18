@@ -6,7 +6,7 @@ import examples from '../src/snapshot.json' with { type: 'json' }
 import { dateOk } from '../src/dates.js'
 import { rankingRows } from '../src/ranking.js'
 
-const day = '2026-12-17'
+const day = '2026-12-18'
 
 test('each reviewed policy maps to a listed issuer and a dated, secure disclosure', () => {
   for (const [code, p] of Object.entries(policies)) {

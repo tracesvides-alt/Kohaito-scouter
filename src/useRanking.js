@@ -7,7 +7,7 @@ async function readFile(path, financial) {
   if (!response.ok) throw Error()
   return readBundle(await response.json(), financial)
 }
-export function useRanking(stocks, metrics, day) {
+export function useRanking(stocks, metrics, day, policyFeed) {
   const [goal, choose] = useState(1)
   const [bundle, set] = useState({})
   const [attempt, retry] = useState(0)
@@ -29,11 +29,12 @@ export function useRanking(stocks, metrics, day) {
     }
   }, [attempt])
   const result = useMemo(
-    () => rankingRows(stocks, { ...bundle, metrics, day }, goal),
-    [stocks, bundle, metrics, goal, day],
+    () => rankingRows(stocks, { ...bundle, metrics, day, policyFeed }, goal),
+    [stocks, bundle, metrics, goal, day, policyFeed],
   )
   return {
     ...result,
+    policyCount: result.rows.filter((s) => s.returnPolicy).length,
     goal,
     choose,
     financials: bundle.financials,

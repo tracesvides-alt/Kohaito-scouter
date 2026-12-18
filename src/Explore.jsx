@@ -398,6 +398,14 @@ export function Explore({ favorites = false }) {
                   : '利回りだけ更新'}
             </button>
           </div>
+          <div className="yield-tools policy-tools">
+            <small>
+              株主還元方針　要約 {fmt(ranking.policyCount)} / {fmt(ranking.rows.length)}銘柄
+            </small>
+            <button className="link" onClick={() => open('policies')}>
+              {universe.busy && universe.policyMode ? '方針の進捗' : '方針を一括取得'}
+            </button>
+          </div>
         </div>
         <div className="tabbar">
           {tabs.map((t, i) => (
