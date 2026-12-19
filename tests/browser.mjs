@@ -346,7 +346,7 @@ try {
       ['1301', '極洋', '水産・農林業', 1000, 20],
     ])
       hold[code] = { qty: 100, entry: { name, sector, price, dps } }
-    localStorage.kohaito_v1 = JSON.stringify({ hold, favs: [] })
+    localStorage.kohaito_v1 = JSON.stringify({ hold, favs: ['4204'] })
   })
   await holdingsPage.goto(url + '#portfolio', { waitUntil: 'networkidle', timeout: 40000 })
   const jump = async (name, id) => {
@@ -395,10 +395,101 @@ try {
   assert.equal(await share(), '90.0%')
   await fits()
   await jump('業種別の構成', 'sector-allocation')
+  await verifyComparison(holdingsPage)
   await holdingsPage.close()
   assert.deepEqual(errors, [])
-  console.log('Browser recovery, pagination, policy, update and portfolio theme checks passed')
+  console.log('Browser recovery, pagination, policy, update, portfolio themes and comparison checks passed')
 } finally {
   await browser?.close()
   await server.close()
+}
+
+// The comparison is a temporary view. No favourites or holding edits should be written.
+async function verifyComparison(page) {
+  const dialog = page.getByRole('dialog')
+  const click = (name, root = dialog) => root.getByRole('button', { name, exact: true }).click()
+  const dock = page.locator('.compare-dock button').first()
+  const sheet = dialog.locator('.comparison-sheet')
+  const search = dialog.getByLabel('比較する銘柄を検索')
+  const codes = () => sheet.locator('.compare-code span').allTextContents()
+  const state = () => page.evaluate(() => localStorage.kohaito_v1)
+  const before = await state()
+  const go = async (hash) =>
+    page
+      .locator('a[href="#' + hash + '"]')
+      .filter({ visible: true })
+      .first()
+      .click()
+  const choose = async (q) => {
+    await search.fill(q)
+    await dialog.locator('.compare-match').first().click()
+  }
+  await page.setViewportSize({ width: 340, height: 840 })
+  await click('5803 を比較に追加', page)
+  await click('比較バーを隠す', page)
+  await click('銘柄比較を開く', page)
+  assert.ok(await dialog.getByRole('button', { name: '2銘柄から比較' }).isDisabled())
+  await click('保有中')
+  assert.equal(await dialog.locator('.compare-match').count(), 4)
+  await click('お気に入り')
+  assert.equal(await dialog.locator('.compare-match').count(), 1)
+  await dialog.locator('.compare-match').first().click()
+  await click('2銘柄を比較')
+  assert.deepEqual(await codes(), ['5803', '4204'])
+  assert.ok(await sheet.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+  assert.match(await sheet.locator('tbody tr').first().innerText(), /予想/)
+  await click('配当・還元')
+  assert.ok((await sheet.innerText()).includes('累進配当'))
+  assert.ok((await sheet.innerText()).includes('DOE'))
+  await sheet.locator('.compare-name').first().click()
+  await dialog.locator('.compare-detail').waitFor()
+  await click('閉じる')
+  await dialog.getByRole('table', { name: '配当・還元の比較' }).waitFor()
+  await click('銘柄を追加')
+  await search.fill('該当しない架空銘柄')
+  assert.equal(await dialog.locator('.compare-match').count(), 0)
+  await choose('住友電工')
+  await choose('９４３２')
+  await click('4銘柄を比較')
+  await click('成長・財務')
+  assert.deepEqual(await codes(), ['5803', '4204', '5802', '9432'])
+  assert.ok(await sheet.evaluate((el) => el.scrollWidth > el.clientWidth))
+  await sheet.evaluate((el) => {
+    el.scrollTop = 310
+    el.scrollLeft = 180
+  })
+  assert.ok(
+    await sheet.evaluate((el) => {
+      const rect = el.getBoundingClientRect()
+      return (
+        Math.abs(el.querySelector('thead th').getBoundingClientRect().top - rect.top) < 2 &&
+        Math.abs(el.querySelector('tbody th').getBoundingClientRect().left - rect.left) < 2
+      )
+    }),
+  )
+  await click('閉じる')
+  await click('1301 比較銘柄を入れ替える', page)
+  assert.equal(await search.inputValue(), '1301')
+  assert.ok(await dialog.locator('.compare-match').first().isDisabled())
+  await click('9432 の選択を解除')
+  await dialog.locator('.compare-match').first().click()
+  await click('4銘柄を比較')
+  assert.deepEqual(await codes(), ['5803', '4204', '5802', '1301'])
+  await click('銘柄を入れ替え')
+  assert.equal(await search.inputValue(), '')
+  await click('4銘柄を比較')
+  await click('1301 を比較から外す')
+  await click('閉じる')
+  await go('home')
+  await page.getByLabel('銘柄を検索', { exact: true }).fill('9432')
+  await page.locator('.mobileitem .compare-toggle').first().click()
+  assert.equal(await dialog.count(), 0)
+  await page.setViewportSize({ width: 1280, height: 860 })
+  await dock.click()
+  assert.deepEqual(await codes(), ['5803', '4204', '5802', '9432'])
+  assert.ok(await sheet.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+  await click('全解除')
+  await click('閉じる')
+  assert.equal(await page.locator('.compare-dock').count(), 0)
+  assert.equal(await state(), before)
 }

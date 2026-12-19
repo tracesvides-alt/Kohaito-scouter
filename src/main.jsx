@@ -20,12 +20,14 @@ import { usePreferences } from './usePreferences.js'
 import { validStock } from './validation.js'
 import { storage, download, namespace } from './store.js'
 import { enrich, alerts, portfolio } from './finance.js'
+import { ComparisonProvider, ComparisonButton, CompareDialog } from './Compare.jsx'
 import { Explore, Detail } from './Explore.jsx'
 import { Holding, Portfolio, Suggest } from './Portfolio.jsx'
 import { ForecastDialog } from './ForecastDialog.jsx'
 import { Settings as DataPanel, Alerts, Method } from './Settings.jsx'
 import { AppContext } from './ui.jsx'
 import './style.css'
+import './compare.css'
 
 const nav = [
   ['home', '銘柄を探す', Search],
@@ -34,6 +36,14 @@ const nav = [
   ['favorites', 'お気に入り', Star],
 ]
 const current = () => nav.find(([id]) => id === location.hash.slice(1))?.[0] || 'home'
+function Providers({ value, modal, children }) {
+  return (
+    <AppContext.Provider value={value}>
+      <ComparisonProvider modal={modal}>{children}</ComparisonProvider>
+    </AppContext.Provider>
+  )
+}
+
 function App() {
   const [page, setPage] = useState(current),
     [modal, setModal] = useState(null)
@@ -155,7 +165,7 @@ function App() {
     put,
   }
   return (
-    <AppContext.Provider value={ctx}>
+    <Providers value={ctx} modal={modal}>
       <header className="top">
         <div className="shell headwrap">
           <a className="brand" href="#home">
@@ -171,6 +181,7 @@ function App() {
             ))}
           </nav>
           <div className="righttools">
+            <ComparisonButton />
             <button
               className="icon"
               aria-label="利回りアラート"
@@ -264,8 +275,14 @@ function App() {
           </button>
         </footer>
       </main>
+      {modal?.type === 'compare' && (
+        <CompareDialog close={close} initialCode={modal.code} initialTab={modal.query?.compareTab} />
+      )}
       {modal?.type === 'detail' && ranking.byCode.has(modal.code) && (
-        <Detail close={close} s={ranking.byCode.get(modal.code)} />
+        <Detail
+          close={modal.query?.compareTab != null ? () => open('compare', null, modal.query) : close}
+          s={ranking.byCode.get(modal.code)}
+        />
       )}
       {modal?.type === 'schedule' && <ScheduleDialog close={close} />}
       {modal?.type === 'policies' && <PolicyDialog close={close} />}
@@ -281,7 +298,7 @@ function App() {
           {toast}
         </div>
       )}
-    </AppContext.Provider>
+    </Providers>
   )
 }
 class Recovery extends React.Component {

@@ -1,3 +1,4 @@
+import { CompareToggle } from './Compare.jsx'
 import { ThemeFilter, ThemePanel } from './ThemePanel.jsx'
 import { themes, matchesThemes, toggleTag, describeThemeFilter, themeQuery } from './themes.js'
 import { DividendPolicy } from './DividendPolicy.jsx'
@@ -557,7 +558,10 @@ export function Explore({ favorites = false }) {
                     <tr key={s.code} onClick={() => open('detail', s.code)}>
                       <td>
                         <div className="inline">
-                          <Favorite code={s.code} />
+                          <div className="stock-actions">
+                            <Favorite code={s.code} />
+                            <CompareToggle code={s.code} />
+                          </div>
                           <Identity s={s} highlight={highlight} badge={policyBadge(s.returnPolicy)} />
                         </div>
                       </td>
@@ -596,7 +600,10 @@ export function Explore({ favorites = false }) {
                 {visible.map((s) => (
                   <div className="mobileitem" key={s.code} onClick={() => open('detail', s.code)}>
                     <div className="inline">
-                      <Favorite code={s.code} />
+                      <div className="stock-actions">
+                        <Favorite code={s.code} />
+                        <CompareToggle code={s.code} />
+                      </div>
                       <Identity s={s} highlight={highlight} badge={policyBadge(s.returnPolicy)} />
                     </div>
                     <div className="num">
@@ -706,6 +713,9 @@ export function Detail({ s, close }) {
           </small>
         </div>
         <ScoreBadge s={s} />
+      </div>
+      <div className="compare-detail">
+        <CompareToggle code={s.code} detail />
       </div>
       {sectors.includes(s.sector) && <DividendPolicy s={s} />}
       <ThemePanel code={s.code} />

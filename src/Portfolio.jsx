@@ -1,3 +1,4 @@
+import { CompareToggle } from './Compare.jsx'
 import { ThemeAllocation } from './ThemeAllocation.jsx'
 import { notes } from './companyNotes.js'
 import React, { useState, useMemo } from 'react'
@@ -594,13 +595,16 @@ export function Portfolio() {
                     </a>
                   )}
                 </div>
-                <button
-                  className="icon"
-                  aria-label={s.code + ' を編集'}
-                  onClick={() => open('holding', s.code)}
-                >
-                  <Pencil size={17} />
-                </button>
+                <div className="stock-actions">
+                  <button
+                    className="icon"
+                    aria-label={s.code + ' を編集'}
+                    onClick={() => open('holding', s.code)}
+                  >
+                    <Pencil size={17} />
+                  </button>
+                  <CompareToggle code={s.code} />
+                </div>
               </div>
             ))}
             {dividends.canCheck && (
@@ -900,7 +904,10 @@ export function Suggest() {
                   <div className="split">
                     <div className="inline">
                       <Identity s={s} />
-                      <Favorite code={s.code} />
+                      <div className="stock-actions">
+                        <Favorite code={s.code} />
+                        <CompareToggle code={s.code} />
+                      </div>
                     </div>
                     <DonutScore value={s.detail.total} />
                   </div>
