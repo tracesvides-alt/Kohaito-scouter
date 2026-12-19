@@ -36,6 +36,7 @@ function mount(server) {
 }
 export default defineConfig({
   build: {
+    manifest: 'app-build.json',
     rollupOptions: {
       output: {
         manualChunks: {

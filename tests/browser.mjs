@@ -168,7 +168,18 @@ try {
   await fit()
   await search.fill('')
   await click('AI')
+  const currentBuild = page.waitForResponse('**/app-build.json')
   await click('全テーマ')
+  assert.equal((await currentBuild).status(), 200)
+  assert.equal(
+    await page
+      .locator('dialog .theme-options')
+      .getByRole('button', { name: 'AI', exact: true })
+      .locator('span')
+      .textContent(),
+    summary.counts.ai.toLocaleString('ja-JP'),
+  )
+  assert.equal(await page.getByRole('button', { name: '最新版を読み込む' }).count(), 0)
   await page
     .locator('dialog .theme-filter')
     .getByText(/一括調査/)
@@ -279,6 +290,40 @@ try {
       code + text,
     )
   }
+  await fit()
+  // A page kept open across a deployment should offer a user-initiated reload, even after an offline check.
+  await page.locator('a[href="#home"]').filter({ visible: true }).first().click()
+  await page.locator('.mobileitem button.fav[aria-pressed="false"]').first().click()
+  await page.waitForFunction(() => JSON.parse(localStorage.kohaito_v1).favs.length > 0)
+  await page.route('**/app-build.json', (r) => r.fulfill({ status: 503, json: {} }), { times: 1 })
+  const offline = page.waitForResponse('**/app-build.json')
+  await click('全テーマ')
+  assert.equal((await offline).status(), 503)
+  const robot = page.getByRole('dialog').getByRole('button', { name: 'ロボット', exact: true })
+  await robot.click()
+  const refresh = page.getByRole('button', { name: '最新版を読み込む' })
+  assert.equal(await refresh.count(), 0)
+  await page.route(
+    '**/app-build.json',
+    (r) => r.fulfill({ json: { 'index.html': { isEntry: true, file: 'assets/index-newRelease.js' } } }),
+    { times: 1 },
+  )
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await refresh.waitFor()
+  assert.equal(await robot.getAttribute('aria-pressed'), 'true')
+  await fit()
+  const positions = () =>
+    page.evaluate(() => {
+      const { hold, favs } = JSON.parse(localStorage.kohaito_v1)
+      return { hold, favs }
+    })
+  const saved = await positions()
+  assert.equal(Object.keys(saved.hold).length, codes.length)
+  await Promise.all([page.waitForEvent('load'), refresh.click()])
+  assert.deepEqual(await positions(), saved)
+  await click('全テーマ')
+  await page.waitForLoadState('networkidle')
+  assert.equal(await refresh.count(), 0)
   await fit()
   assert.deepEqual(errors, [])
   console.log('Browser recovery, pagination, policy and update checks passed')
