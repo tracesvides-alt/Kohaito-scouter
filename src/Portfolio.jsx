@@ -1,3 +1,4 @@
+import { PortfolioRisk } from './DividendRisk.jsx'
 import { CompareToggle } from './Compare.jsx'
 import { ThemeAllocation } from './ThemeAllocation.jsx'
 import { notes } from './companyNotes.js'
@@ -624,6 +625,7 @@ export function Portfolio() {
               </div>
             )}
           </div>
+          <PortfolioRisk />
           <ThemeAllocation />
           <div className="panel padded" id="sector-allocation" tabIndex={-1}>
             <div className="split alloc-head">

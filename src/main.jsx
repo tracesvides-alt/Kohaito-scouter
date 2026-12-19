@@ -28,6 +28,7 @@ import { Settings as DataPanel, Alerts, Method } from './Settings.jsx'
 import { AppContext } from './ui.jsx'
 import './style.css'
 import './compare.css'
+import './risk.css'
 
 const nav = [
   ['home', '銘柄を探す', Search],

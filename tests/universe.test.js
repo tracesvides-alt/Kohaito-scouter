@@ -199,8 +199,11 @@ test('daily API has a fixed route allowlist and strips unrelated records and fie
       },
     )
   let calls = 0
+  const report = { Code: '34020', DiscDate: day, CFO: '2000', CFI: '-1000', DivTotalAnn: '500' }
   t.mock.method(globalThis, 'fetch', async (url, opts) => {
     calls++
+    if (String(url) === 'https://api.jquants.com/v2/fins/summary?date=' + day)
+      return Response.json({ data: [{ ...report, Other: 7 }, { ...report, Code: '34021' }] })
     assert.equal(String(url), 'https://api.jquants.com/v2/equities/bars/daily?date=' + day)
     assert.equal(opts.cache, 'no-store')
     return Response.json({
@@ -216,5 +219,6 @@ test('daily API has a fixed route allowlist and strips unrelated records and fie
   }
   assert.equal((await call({ series: 'prices', day: '2026-02-30' })).status, 400)
   assert.deepEqual((await call({ series: 'prices', day })).data, [prices[0]])
-  assert.equal(calls, 1)
+  assert.deepEqual((await call({ series: 'reports', day })).data, [report])
+  assert.equal(calls, 2)
 })

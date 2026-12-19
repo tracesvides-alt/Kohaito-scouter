@@ -1,3 +1,4 @@
+import { RiskBadge } from './DividendRisk.jsx'
 import React, { createContext, useContext, useMemo, useState } from 'react'
 import { ArrowRight, Check, Columns2, Plus, Search, X } from 'lucide-react'
 import { Dialog, useApp, fmt, pct, money, signed, tone } from './ui.jsx'
@@ -284,6 +285,15 @@ const draw = [
   (s) => figure(signed(s.draw), valid(s.draw) && (s.source === 'snapshot' ? '年初来' : '52週'), tone(s.draw)),
 ]
 const policy = ['還元方針', (s) => policyBadge(s.returnPolicy) || '未確認']
+const risk = [
+  '減配危険度',
+  (s) => (
+    <>
+      <RiskBadge risk={s.risk} />
+      {s.risk?.actualCut && <small className="cut-text">直近実績で減配</small>}
+    </>
+  ),
+]
 const fields = [
   [
     yieldRow,
@@ -297,6 +307,7 @@ const fields = [
               s.label + ' ・ ' + s.evaluation.available + '/' + s.evaluation.maximum + '点分',
             ),
     ],
+    risk,
     price,
     streak,
     growth,
@@ -311,6 +322,13 @@ const fields = [
   ],
   [
     yieldRow,
+    risk,
+    ['判定材料', (s) => (s.risk ? s.risk.coverage + ' / 100点分' : null)],
+    [
+      '減配予想',
+      (s) =>
+        s.risk?.forecastCut ? money(s.risk.forecastCut.from) + ' → ' + money(s.risk.forecastCut.to) : null,
+    ],
     ['年間配当', (s) => dated(s, 'dps', money)],
     ['実績配当', (s) => dated(s, 'last', money)],
     ['予想増配率', (s) => signed(s.hike)],
@@ -469,6 +487,7 @@ function CompareTable({ tab, setTab, edit }) {
         </table>
         <div className="compare-notes">
           <p>{notes[tab]}</p>
+          {tab !== 2 && <p>減配危険度は高いほど要注意。株価上昇や減配の確率を表すものではありません。</p>}
           <p>
             「—」はデータ不足などで比較できない項目です。利回りは基準日・区分が異なる場合があります。「最新期」は予想を含む場合があり、「期末参考」は決算期末の概算です。
           </p>

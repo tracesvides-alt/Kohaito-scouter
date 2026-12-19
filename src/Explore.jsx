@@ -1,3 +1,5 @@
+import { RiskBadge, RiskDetail, RiskFilter } from './DividendRisk.jsx'
+import { matchesRisk, riskFilters } from './dividendRisk.js'
 import { CompareToggle } from './Compare.jsx'
 import { ThemeFilter, ThemePanel } from './ThemePanel.jsx'
 import { themes, matchesThemes, toggleTag, describeThemeFilter, themeQuery } from './themes.js'
@@ -44,6 +46,7 @@ import { sectors, objectives, categories, weights, cagr, yieldOnCost } from './f
 const tabs = ['総合', '高配当', '連続増配', '成長株の押し目']
 const cols = {
   score: 'スコア',
+  risk: '減配危険度',
   price: '株価',
   yld: '配当利回り',
   last: '実績配当',
@@ -114,6 +117,7 @@ const blank = {
   allTags: false,
   themeRole: '',
   policy: '',
+  risk: '',
   score: '',
   complete: false,
   domestic: false,
@@ -176,6 +180,7 @@ function Filter({ filter, set, close }) {
           </select>
           <small>件数はランキング全体のうち、企業開示を確認した銘柄です。</small>
         </label>
+        <RiskFilter value={f.risk} onChange={(risk) => edit({ ...f, risk })} />
         <div className="fields">
           {[
             ['score', '最低スコア（点）'],
@@ -259,6 +264,7 @@ export function Explore({ favorites = false }) {
           : match(s, q)) &&
         matchesThemes(themeIndex.byCode.get(s.code), filter) &&
         matchesPolicy(s.returnPolicy, filter.policy) &&
+        matchesRisk(s.risk, filter.risk) &&
         (!filter.sector || s.sector === filter.sector) &&
         (!filter.min ||
           (s.displayYield && s.displayYield.basis !== '期末参考' && s.displayYield.value >= +filter.min)) &&
@@ -508,10 +514,25 @@ export function Explore({ favorites = false }) {
         )}
         {!!count && (
           <div className="desc">
-            {[describeThemeFilter(filter), filter.sector, policyFilters[filter.policy]]
+            {[
+              describeThemeFilter(filter),
+              filter.sector,
+              policyFilters[filter.policy],
+              filter.risk && '減配危険度　' + riskFilters[filter.risk],
+            ]
               .filter(Boolean)
               .join(' ・ ') || '条件を適用中'}
             <button onClick={clear}>条件を解除</button>
+          </div>
+        )}
+        {(sort === 'risk' || filter.risk) && (
+          <div className="risk-caption">
+            {!ranking.loading && (
+              <strong>
+                全体で{fmt(ranking.riskCount)} / {fmt(ranking.rows.length)}銘柄を採点　
+              </strong>
+            )}
+            減配危険度は高いほど要注意。減配予想は別枠です。判定保留には点数を付けません。
           </div>
         )}
         <div className="sortmobile">
@@ -568,6 +589,10 @@ export function Explore({ favorites = false }) {
                       <td>
                         <ScoreBadge s={s} />
                       </td>
+                      <td className="risk-column">
+                        <RiskBadge risk={s.risk} />
+                        {s.risk.actualCut && <small className="cut-text">直近減配</small>}
+                      </td>
                       <td>{money(s.price)}</td>
                       <td className="yield">
                         <Yield s={s} />
@@ -608,7 +633,9 @@ export function Explore({ favorites = false }) {
                     </div>
                     <div className="num">
                       <Yield s={s} />
-                      <small>{subtitle(s, sort)}</small>
+                      {sort !== 'risk' && <small>{subtitle(s, sort)}</small>}
+                      <RiskBadge risk={s.risk} compact={sort !== 'risk'} />
+                      {s.risk.actualCut && <small className="cut-text">直近減配</small>}
                     </div>
                     <ScoreBadge s={s} />
                   </div>
@@ -717,6 +744,7 @@ export function Detail({ s, close }) {
       <div className="compare-detail">
         <CompareToggle code={s.code} detail />
       </div>
+      <RiskDetail s={s} />
       {sectors.includes(s.sector) && <DividendPolicy s={s} />}
       <ThemePanel code={s.code} />
       {sectors.includes(s.sector) && <CompanyProfile key={s.code} code={s.code} />}
@@ -831,7 +859,9 @@ export function Detail({ s, close }) {
       {!actualOnly &&
         s.warnings.map((x) => (
           <p key={x} className="warning">
-            {x}
+            {x === '減配予想' && !s.risk?.forecastCut
+              ? '前期比で配当額が低下。決算期・分割などの比較条件を要確認'
+              : x}
           </p>
         ))}
       {a &&

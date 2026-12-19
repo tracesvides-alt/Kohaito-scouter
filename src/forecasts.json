@@ -18,6 +18,8 @@
     "url": "https://www2.jpx.co.jp/disc/25030/140120261109569874.pdf"
   },
   "2914": {
+    "priorActual": 234,
+    "priorPeriod": "2025-12",
     "period": "2026-12",
     "dps": 204,
     "published": "2026-11-19",
@@ -146,6 +148,8 @@
     "url": "https://www2.jpx.co.jp/disc/78670/140120261109568783.pdf"
   },
   "7974": {
+    "priorActual": 219,
+    "priorPeriod": "2026-03",
     "period": "2027-03",
     "dps": 162,
     "published": "2026-11-05",

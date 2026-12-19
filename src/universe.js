@@ -55,6 +55,7 @@ export function japanRows(list, prices, values, reports, asOf) {
       profit: current ? raw.profit : null,
       revision: current ? raw.revision : null,
       equity: raw.equity,
+      ...(raw.riskCash && { riskCash: raw.riskCash }),
       roe: finite(value?.ROE) ? value.ROE * 100 : null,
       review: !!(raw.review || mismatch || (Number(bar.AdjFactor) > 0 && Number(bar.AdjFactor) !== 1)),
       history: comparable ? raw.history : [],

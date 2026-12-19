@@ -161,6 +161,12 @@ export function prepare(record, prices, reports) {
     revision: change(curr.eps, prev?.eps),
     equity: format(recentReport?.EqAR, 100),
     roe: fi?.np != null && fi.eq > 0 && earlier?.eq > 0 ? (200 * fi.np) / (fi.eq + earlier.eq) : null,
+    ...(fi?.divtotal > 0 &&
+      Number.isFinite(fcf) &&
+      fi.len >= 350 &&
+      fi.len <= 380 && {
+        riskCash: { end: fi.end, payout: fcf > 0 ? (100 * fi.divtotal) / fcf : null, deficit: fcf <= 0 },
+      }),
     fcfPayout:
       fcf > 0 && fi.divtotal > 0 && !/金融|銀行|保険|証券/.test(record.sector)
         ? (100 * fi.divtotal) / fcf

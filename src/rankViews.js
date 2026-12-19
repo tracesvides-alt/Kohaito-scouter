@@ -50,6 +50,7 @@ export function dividendYield(s, annual, metric, day = tokyoDay()) {
 }
 
 export function rankValue(s, key) {
+  if (key === 'risk') return s.risk?.score ?? null
   if (key === 'last') return s.displayYield?.adjusted ?? s.last ?? s.annual?.last
   if (key === 'yld') return s.displayYield?.value ?? null
   if (['payout', 'epsYoY', 'profitYoY', 'pe'].includes(key)) return s[key] ?? s.annual?.[key]
@@ -78,6 +79,11 @@ function compareNumber(x, y, reverse) {
   return reverse ? x - y : y - x
 }
 export function compareRows(a, b, key, reverse = false) {
+  if (key === 'risk') {
+    const bucket = (s) => (s.risk?.forecastCut ? (reverse ? 1 : -1) : s.risk?.score != null ? 0 : 2)
+    const order = bucket(a) - bucket(b)
+    if (order) return order
+  }
   if (key === 'yld') {
     const bucket = (s) => (!valid(rankValue(s, 'yld')) ? 2 : s.displayYield?.basis === '期末参考' ? 1 : 0)
     const order = bucket(a) - bucket(b)

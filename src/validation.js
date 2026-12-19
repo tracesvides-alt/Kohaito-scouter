@@ -18,6 +18,13 @@ export function validStock(s) {
     (s.price > 0 || (s.source === 'manual' && s.price == null)) &&
     (s.dps == null || s.dps >= 0) &&
     numeric.every((k) => numberOrNull(s[k])) &&
+    (s.riskCash == null ||
+      (record(s.riskCash) &&
+        dateOk(s.riskCash.end) &&
+        s.riskCash.end <= s.date &&
+        (s.riskCash.deficit === true
+          ? s.riskCash.payout === null
+          : s.riskCash.deficit === false && Number.isFinite(s.riskCash.payout) && s.riskCash.payout > 0))) &&
     (s.policy == null || typeof s.policy === 'string') &&
     (s.history == null ||
       (Array.isArray(s.history) &&

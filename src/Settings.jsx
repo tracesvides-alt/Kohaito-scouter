@@ -1,3 +1,4 @@
+import { RiskMethod } from './DividendRisk.jsx'
 import { encodeBackup, decodeBackup } from './privateBackup.js'
 import { previousSettings, clearPositions } from './preferences.js'
 import { backupPreview, previewCsv } from './importReview.js'
@@ -42,6 +43,7 @@ export function Method({ close }) {
       <p>
         買い候補の点数は別計算です。保有株がある場合は業種分散の相性も含め、取得できた項目のみを100点に換算します。
       </p>
+      <RiskMethod />
       <h3>候補を選ぶ条件</h3>
       <p>
         現在の評価額か配当収入の30%を超える業種は順位を下げます。上限を指定すると、購入後の両方の比率が上限内に収まる最大株数を計算します。1単位も買えないときは候補から外します。

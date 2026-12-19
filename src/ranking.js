@@ -1,3 +1,4 @@
+import { dividendRisk } from './dividendRisk.js'
 import { forecastIssue, tokyoDay } from './dates.js'
 import { enrich, rankingScore, valid, consecutive, cagr } from './finance.js'
 import disclosures from './disclosures.json' with { type: 'json' }
@@ -136,6 +137,7 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
         reportedHistory: true,
       }),
     }
+    item.risk = dividendRisk(item, today)
     byCode.set(item.code, item)
     if (total == null) continue
     scored++
@@ -169,6 +171,7 @@ export function rankingRows(stocks, bundle, goal, listings = domestic) {
     rows,
     scored,
     provisional,
+    riskCount: rows.filter((s) => s.risk.score != null).length,
     primary: primary.length,
     ratedPrimary: primary.filter((s) => s.score != null).length,
     provisionalPrimary: primary.filter((s) => s.label === '暫定').length,

@@ -17,7 +17,7 @@ async function handler(req, res) {
     values: ['equities/valuation', 'Code Date FwdEPS ROE'],
     reports: [
       'fins/summary',
-      'Code DiscDate DiscTime DiscNo DocType CurPerType CurFYSt CurFYEn NxtFYEn DivAnn EPS NP FDivAnn NxFDivAnn FEPS NxFEPS FNP NxFNp NxFNP EqAR PayoutRatioAnn',
+      'Code DiscDate DiscTime DiscNo DocType CurPerType CurFYSt CurFYEn NxtFYEn DivAnn EPS NP FDivAnn NxFDivAnn FEPS NxFEPS FNP NxFNp NxFNP EqAR PayoutRatioAnn CFO CFI DivTotalAnn',
     ],
   }
   if (
