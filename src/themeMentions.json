@@ -1,1048 +1,1486 @@
 {
-  "186A": {
-    "doc": "S100YSZC",
-    "filed": "2026-07-29",
-    "issuer": "アストロスケールホールディングス",
-    "terms": {
-      "space": "宇宙空間"
-    }
-  },
-  "1944": {
-    "doc": "S100YFY8",
-    "filed": "2026-06-22",
-    "issuer": "きんでん",
-    "terms": {
-      "battery": "蓄電所",
-      "power": "送電線"
-    }
-  },
-  "1979": {
-    "doc": "S100YCPQ",
-    "filed": "2026-06-17",
-    "issuer": "大氣社",
-    "terms": {
-      "chip": "半導体",
-      "dc": "データセンター"
-    }
-  },
-  "212A": {
-    "doc": "S100XHWN",
-    "filed": "2026-01-29",
-    "issuer": "フィットイージー",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "218A": {
-    "doc": "S100ZAH4",
-    "filed": "2026-10-28",
-    "issuer": "Liberaware",
-    "terms": {
-      "ai": "AI",
-      "drone": "ドローン",
-      "robot": "ドローン・ロボット"
-    }
-  },
-  "2354": {
-    "doc": "S100Y56T",
-    "filed": "2026-05-21",
-    "issuer": "YE DIGITAL",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "269A": {
-    "doc": "S100XBWT",
-    "filed": "2025-12-19",
-    "issuer": "Sapeet",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "2760": {
-    "doc": "S100YBV4",
-    "filed": "2026-06-16",
-    "issuer": "東京エレクトロン デバイス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "278A": {
-    "doc": "S100XY8O",
-    "filed": "2026-04-30",
-    "issuer": "Terra Drone",
-    "terms": {
-      "drone": "ドローン"
-    }
-  },
-  "285A": {
-    "doc": "S100YJ18",
-    "filed": "2026-06-24",
-    "issuer": "キオクシアホールディングス",
-    "terms": {
-      "ai": "AI",
-      "chip": "NAND型フラッシュメモリ",
-      "dc": "データセンター"
-    }
-  },
-  "290A": {
-    "doc": "S100XUO9",
-    "filed": "2026-03-26",
-    "issuer": "Synspective",
-    "terms": {
-      "space": "衛星コンステレーション"
-    }
-  },
-  "3036": {
-    "doc": "S100YCV6",
-    "filed": "2026-06-17",
-    "issuer": "アルコニックス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "3105": {
-    "doc": "S100XT05",
-    "filed": "2026-03-26",
-    "issuer": "日清紡ホールディングス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "3132": {
-    "doc": "S100YGVR",
-    "filed": "2026-06-23",
-    "issuer": "マクニカホールディングス",
-    "terms": {
-      "security": "サイバーセキュリティ"
-    }
-  },
-  "3436": {
-    "doc": "S100XRR5",
-    "filed": "2026-03-26",
-    "issuer": "SUMCO",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "3627": {
-    "doc": "S100Y74O",
-    "filed": "2026-05-28",
-    "issuer": "テクミラホールディングス",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "3687": {
-    "doc": "S100XAQJ",
-    "filed": "2025-12-16",
-    "issuer": "フィックスターズ",
-    "terms": {
-      "ai": "AI",
-      "chip": "半導体"
-    }
-  },
-  "3692": {
-    "doc": "S100YKWG",
-    "filed": "2026-06-25",
-    "issuer": "FFRIセキュリティ",
-    "terms": {
-      "security": "標的型攻撃対策"
-    }
-  },
-  "3697": {
-    "doc": "S100ZJBU",
-    "filed": "2026-11-24",
-    "issuer": "SHIFT",
-    "terms": {
-      "ai": "生成AI"
-    }
-  },
-  "3778": {
-    "doc": "S100YBG6",
-    "filed": "2026-06-15",
-    "issuer": "さくらインターネット",
-    "terms": {
-      "dc": "データセンター"
-    }
-  },
-  "3844": {
-    "doc": "S100YL64",
-    "filed": "2026-06-25",
-    "issuer": "コムチュア",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "3916": {
-    "doc": "S100Z4HZ",
-    "filed": "2026-09-28",
-    "issuer": "デジタル・インフォメーション・テクノロジー",
-    "terms": {
-      "ai": "生成AI",
-      "security": "サイバーセキュリティ"
-    }
-  },
-  "3927": {
-    "doc": "S100YI0F",
-    "filed": "2026-06-23",
-    "issuer": "フーバーブレイン",
-    "terms": {
-      "ai": "生成AI"
-    }
-  },
-  "3962": {
-    "doc": "S100YJC3",
-    "filed": "2026-06-24",
-    "issuer": "チェンジホールディングス",
-    "terms": {
-      "ai": "AI",
-      "robot": "サービスロボット",
-      "security": "サイバーセキュリティ"
-    }
-  },
-  "3967": {
-    "doc": "S100Y6AI",
-    "filed": "2026-05-27",
-    "issuer": "エルテス",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "3984": {
-    "doc": "S100Z2OT",
-    "filed": "2026-09-16",
-    "issuer": "ユーザーローカル",
-    "terms": {
-      "ai": "人工知能"
-    }
-  },
-  "3993": {
-    "doc": "S100XC4P",
-    "filed": "2025-12-22",
-    "issuer": "PKSHA Technology",
-    "terms": {
-      "ai": "機械学習"
-    }
-  },
-  "4011": {
-    "doc": "S100XUSL",
-    "filed": "2026-03-27",
-    "issuer": "ヘッドウォータース",
-    "terms": {
-      "ai": "AI",
-      "robot": "人型ロボット"
-    }
-  },
-  "4056": {
-    "doc": "S100XV3Y",
-    "filed": "2026-03-30",
-    "issuer": "ニューラルグループ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4063": {
-    "doc": "S100YE9I",
-    "filed": "2026-06-19",
-    "issuer": "信越化学工業",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "4259": {
-    "doc": "S100YFZ6",
-    "filed": "2026-06-22",
-    "issuer": "エクサウィザーズ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4382": {
-    "doc": "S100YS1Z",
-    "filed": "2026-07-23",
-    "issuer": "HEROZ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4385": {
-    "doc": "S100Z2BE",
-    "filed": "2026-09-17",
-    "issuer": "メルカリ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4388": {
-    "doc": "S100YGJY",
-    "filed": "2026-06-22",
-    "issuer": "エーアイ",
-    "terms": {
-      "ai": "深層学習"
-    }
-  },
-  "4413": {
-    "doc": "S100Y6J0",
-    "filed": "2026-05-27",
-    "issuer": "ボードルア",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4414": {
-    "doc": "S100YG80",
-    "filed": "2026-06-22",
-    "issuer": "フレクト",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4418": {
-    "doc": "S100Z461",
-    "filed": "2026-09-25",
-    "issuer": "JDSC",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4425": {
-    "doc": "S100YIKS",
-    "filed": "2026-06-26",
-    "issuer": "Kudan",
-    "terms": {
-      "ai": "AI",
-      "chip": "半導体",
-      "robot": "ロボティクス"
-    }
-  },
-  "4475": {
-    "doc": "S100XCC9",
-    "filed": "2025-12-24",
-    "issuer": "HENNGE",
-    "terms": {
-      "security": "標的型攻撃対策"
-    }
-  },
-  "4476": {
-    "doc": "S100XUJV",
-    "filed": "2026-03-27",
-    "issuer": "AI CROSS",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4488": {
-    "doc": "S100YJYU",
-    "filed": "2026-06-25",
-    "issuer": "AI inside",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4493": {
-    "doc": "S100XTY6",
-    "filed": "2026-03-25",
-    "issuer": "サイバーセキュリティクラウド",
-    "terms": {
-      "ai": "AI",
-      "security": "サイバーセキュリティ"
-    }
-  },
-  "4499": {
-    "doc": "S100XC4C",
-    "filed": "2025-12-22",
-    "issuer": "Speee",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4502": {
-    "doc": "S100YB5L",
-    "filed": "2026-06-17",
-    "issuer": "武田薬品工業",
-    "terms": {
-      "ai": "人工知能"
-    }
-  },
-  "4674": {
-    "doc": "S100YDHC",
-    "filed": "2026-06-18",
-    "issuer": "クレスコ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "4889": {
-    "doc": "S100YGXR",
-    "filed": "2026-06-23",
-    "issuer": "レナサイエンス",
-    "terms": {
-      "ai": "人工知能"
-    }
-  },
-  "4973": {
-    "doc": "S100YD8M",
-    "filed": "2026-06-17",
-    "issuer": "日本高純度化学",
-    "terms": {
-      "ai": "AI",
-      "chip": "半導体パッケージ"
-    }
-  },
-  "5016": {
-    "doc": "S100YINW",
-    "filed": "2026-06-24",
-    "issuer": "JX金属",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "5026": {
-    "doc": "S100ZJM5",
-    "filed": "2026-11-25",
-    "issuer": "トリプルアイズ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "5255": {
-    "doc": "S100XVZN",
-    "filed": "2026-03-31",
-    "issuer": "モンスターラボ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "5333": {
-    "doc": "S100YF7M",
-    "filed": "2026-06-22",
-    "issuer": "NGK",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "5334": {
-    "doc": "S100YJTF",
-    "filed": "2026-06-25",
-    "issuer": "日本特殊陶業",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "5344": {
-    "doc": "S100YB11",
-    "filed": "2026-06-12",
-    "issuer": "MARUWA",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "5401": {
-    "doc": "S100YF8E",
-    "filed": "2026-06-23",
-    "issuer": "日本製鉄",
-    "terms": {
-      "chip": "半導体用"
-    }
-  },
-  "5572": {
-    "doc": "S100Z9MR",
-    "filed": "2026-10-23",
-    "issuer": "Ridge-i",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "5574": {
-    "doc": "S100ZJK2",
-    "filed": "2026-11-24",
-    "issuer": "ABEJA",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "5586": {
-    "doc": "S100XBVM",
-    "filed": "2025-12-19",
-    "issuer": "Laboro.AI",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "5591": {
-    "doc": "S100XULB",
-    "filed": "2026-03-26",
-    "issuer": "AVILEN",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "5706": {
-    "doc": "S100YBQV",
-    "filed": "2026-06-24",
-    "issuer": "三井金属",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "5805": {
-    "doc": "S100YE42",
-    "filed": "2026-06-18",
-    "issuer": "SWCC",
-    "terms": {
-      "power": "電力ケーブル"
-    }
-  },
-  "6027": {
-    "doc": "S100YFWI",
-    "filed": "2026-06-22",
-    "issuer": "弁護士ドットコム",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "6031": {
-    "doc": "S100XVUK",
-    "filed": "2026-03-31",
-    "issuer": "ZETA",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "6104": {
-    "doc": "S100YLEZ",
-    "filed": "2026-06-29",
-    "issuer": "芝浦機械",
-    "terms": {
-      "robot": "産業用ロボット"
-    }
-  },
-  "6125": {
-    "doc": "S100YKCW",
-    "filed": "2026-06-25",
-    "issuer": "岡本工作機械製作所",
-    "terms": {
-      "chip": "半導体関連"
-    }
-  },
-  "6146": {
-    "doc": "S100YC6I",
-    "filed": "2026-06-16",
-    "issuer": "ディスコ",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "6182": {
-    "doc": "S100Y6W8",
-    "filed": "2026-05-27",
-    "issuer": "メタリアル",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "6227": {
-    "doc": "S100Z3FB",
-    "filed": "2026-09-24",
-    "issuer": "AIメカテック",
-    "terms": {
-      "chip": "半導体パッケージ"
-    }
-  },
-  "6228": {
-    "doc": "S100Y7JM",
-    "filed": "2026-05-29",
-    "issuer": "ジェイ・イー・ティ",
-    "terms": {
-      "chip": "半導体製造"
-    }
-  },
-  "6232": {
-    "doc": "S100XVUY",
-    "filed": "2026-03-31",
-    "issuer": "ACSL",
-    "terms": {
-      "drone": "ドローン",
-      "robot": "ロボティクス"
-    }
-  },
-  "6254": {
-    "doc": "S100YG4U",
-    "filed": "2026-06-23",
-    "issuer": "野村マイクロ・サイエンス",
-    "terms": {
-      "chip": "半導体の製造"
-    }
-  },
-  "6258": {
-    "doc": "S100YH6Y",
-    "filed": "2026-06-23",
-    "issuer": "平田機工",
-    "terms": {
-      "chip": "半導体関連"
-    }
-  },
-  "6266": {
-    "doc": "S100XS15",
-    "filed": "2026-03-23",
-    "issuer": "タツモ",
-    "terms": {
-      "chip": "半導体関連",
-      "robot": "産業用ロボット"
-    }
-  },
-  "6298": {
-    "doc": "S100YMTQ",
-    "filed": "2026-06-29",
-    "issuer": "ワイエイシイホールディングス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6315": {
-    "doc": "S100YERT",
-    "filed": "2026-06-19",
-    "issuer": "TOWA",
-    "terms": {
-      "chip": "半導体製造"
-    }
-  },
-  "6323": {
-    "doc": "S100Y5GM",
-    "filed": "2026-05-22",
-    "issuer": "ローツェ",
-    "terms": {
-      "chip": "半導体関連"
-    }
-  },
-  "6383": {
-    "doc": "S100XT4W",
-    "filed": "2026-03-24",
-    "issuer": "ダイフク",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6481": {
-    "doc": "S100XRWN",
-    "filed": "2026-03-18",
-    "issuer": "THK",
-    "terms": {
-      "chip": "半導体製造装置",
-      "robot": "産業用ロボット"
-    }
-  },
-  "6501": {
-    "doc": "S100YGBO",
-    "filed": "2026-06-22",
-    "issuer": "日立製作所",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "6504": {
-    "doc": "S100YEEB",
-    "filed": "2026-06-19",
-    "issuer": "富士電機",
-    "terms": {
-      "battery": "蓄電システム",
-      "chip": "半導体",
-      "power": "受変電設備"
-    }
-  },
-  "6507": {
-    "doc": "S100YI4V",
-    "filed": "2026-06-25",
-    "issuer": "シンフォニアテクノロジー",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "6525": {
-    "doc": "S100YJUA",
-    "filed": "2026-06-25",
-    "issuer": "KOKUSAI ELECTRIC",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "6526": {
-    "doc": "S100YHHK",
-    "filed": "2026-06-23",
-    "issuer": "ソシオネクスト",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6597": {
-    "doc": "S100Z4KT",
-    "filed": "2026-09-28",
-    "issuer": "HPCシステムズ",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "6613": {
-    "doc": "S100YF90",
-    "filed": "2026-06-19",
-    "issuer": "QDレーザ",
-    "terms": {
-      "chip": "半導体",
-      "optic": "光通信"
-    }
-  },
-  "6616": {
-    "doc": "S100YFAJ",
-    "filed": "2026-06-23",
-    "issuer": "トレックス・セミコンダクター",
-    "terms": {
-      "chip": "半導体デバイス"
-    }
-  },
-  "6622": {
-    "doc": "S100YEET",
-    "filed": "2026-06-19",
-    "issuer": "ダイヘン",
-    "terms": {
-      "power": "変圧器",
-      "robot": "産業用ロボット"
-    }
-  },
-  "6645": {
-    "doc": "S100YG81",
-    "filed": "2026-06-22",
-    "issuer": "オムロン",
-    "terms": {
-      "battery": "蓄電システム",
-      "power": "無停電電源装置"
-    }
-  },
-  "6702": {
-    "doc": "S100YM3K",
-    "filed": "2026-06-26",
-    "issuer": "富士通",
-    "terms": {
-      "dc": "データセンター"
-    }
-  },
-  "6707": {
-    "doc": "S100YI8X",
-    "filed": "2026-06-24",
-    "issuer": "サンケン電気",
-    "terms": {
-      "chip": "半導体デバイス"
-    }
-  },
-  "6723": {
-    "doc": "S100XR06",
-    "filed": "2026-03-19",
-    "issuer": "ルネサスエレクトロニクス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6724": {
-    "doc": "S100YJ6A",
-    "filed": "2026-06-24",
-    "issuer": "セイコーエプソン",
-    "terms": {
-      "robot": "産業用ロボット"
-    }
-  },
-  "6806": {
-    "doc": "S100YJDW",
-    "filed": "2026-06-24",
-    "issuer": "ヒロセ電機",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6834": {
-    "doc": "S100YB9C",
-    "filed": "2026-06-18",
-    "issuer": "精工技研",
-    "terms": {
-      "optic": "光通信用"
-    }
-  },
-  "6841": {
-    "doc": "S100YE3H",
-    "filed": "2026-06-18",
-    "issuer": "横河電機",
-    "terms": {
-      "optic": "光通信"
-    }
-  },
-  "6855": {
-    "doc": "S100YHWG",
-    "filed": "2026-06-24",
-    "issuer": "日本電子材料",
-    "terms": {
-      "chip": "半導体検査"
-    }
-  },
-  "6856": {
-    "doc": "S100XSIJ",
-    "filed": "2026-03-23",
-    "issuer": "堀場製作所",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6857": {
-    "doc": "S100YKTA",
-    "filed": "2026-06-26",
-    "issuer": "アドバンテスト",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6871": {
-    "doc": "S100XTD8",
-    "filed": "2026-03-25",
-    "issuer": "日本マイクロニクス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6890": {
-    "doc": "S100YJVG",
-    "filed": "2026-06-25",
-    "issuer": "フェローテック",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6920": {
-    "doc": "S100Z32V",
-    "filed": "2026-09-24",
-    "issuer": "レーザーテック",
-    "terms": {
-      "chip": "半導体関連"
-    }
-  },
-  "6941": {
-    "doc": "S100YHIH",
-    "filed": "2026-06-24",
-    "issuer": "山一電機",
-    "terms": {
-      "chip": "半導体検査"
-    }
-  },
-  "6954": {
-    "doc": "S100YG3Q",
-    "filed": "2026-06-22",
-    "issuer": "ファナック",
-    "terms": {
-      "robot": "ロボットシステム"
-    }
-  },
-  "6965": {
-    "doc": "S100ZOOR",
-    "filed": "2026-12-17",
-    "issuer": "浜松ホトニクス",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6971": {
-    "doc": "S100YF47",
-    "filed": "2026-06-19",
-    "issuer": "京セラ",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "6981": {
-    "doc": "S100YHPY",
-    "filed": "2026-06-24",
-    "issuer": "村田製作所",
-    "terms": {
-      "battery": "リチウムイオン二次電池"
-    }
-  },
-  "6996": {
-    "doc": "S100YLMG",
-    "filed": "2026-06-26",
-    "issuer": "ニチコン",
-    "terms": {
-      "battery": "リチウムイオン二次電池",
-      "power": "変圧器"
-    }
-  },
-  "7011": {
-    "doc": "S100YHZG",
-    "filed": "2026-06-24",
-    "issuer": "三菱重工業",
-    "terms": {
-      "dc": "データセンター",
-      "space": "宇宙機器"
-    }
-  },
-  "7012": {
-    "doc": "S100Y99Z",
-    "filed": "2026-06-19",
-    "issuer": "川崎重工業",
-    "terms": {
-      "robot": "ロボット事業"
-    }
-  },
-  "7013": {
-    "doc": "S100YENT",
-    "filed": "2026-06-22",
-    "issuer": "IHI",
-    "terms": {
-      "defense": "防衛機器"
-    }
-  },
-  "7272": {
-    "doc": "S100XRTH",
-    "filed": "2026-03-23",
-    "issuer": "ヤマハ発動機",
-    "terms": {
-      "robot": "ロボティクス"
-    }
-  },
-  "7717": {
-    "doc": "S100YITH",
-    "filed": "2026-06-24",
-    "issuer": "ブイ・テクノロジー",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "7725": {
-    "doc": "S100YYJX",
-    "filed": "2026-08-27",
-    "issuer": "インターアクション",
-    "terms": {
-      "ai": "AI",
-      "chip": "半導体"
-    }
-  },
-  "7729": {
-    "doc": "S100YEOP",
-    "filed": "2026-06-19",
-    "issuer": "東京精密",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "7735": {
-    "doc": "S100YK9N",
-    "filed": "2026-06-25",
-    "issuer": "SCREENホールディングス",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "7745": {
-    "doc": "S100YHHI",
-    "filed": "2026-06-23",
-    "issuer": "A&Dホロンホールディングス",
-    "terms": {
-      "chip": "半導体関連"
-    }
-  },
-  "7779": {
-    "doc": "S100YIAC",
-    "filed": "2026-06-23",
-    "issuer": "CYBERDYNE",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "7912": {
-    "doc": "S100YF74",
-    "filed": "2026-06-23",
-    "issuer": "大日本印刷",
-    "terms": {
-      "ai": "生成AI",
-      "battery": "リチウムイオン電池",
-      "chip": "フォトマスク"
-    }
-  },
-  "8035": {
-    "doc": "S100YEOO",
-    "filed": "2026-06-22",
-    "issuer": "東京エレクトロン",
-    "terms": {
-      "chip": "半導体製造装置"
-    }
-  },
-  "8053": {
-    "doc": "S100YARD",
-    "filed": "2026-06-12",
-    "issuer": "住友商事",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "8060": {
-    "doc": "S100XS8C",
-    "filed": "2026-03-24",
-    "issuer": "キヤノンマーケティングジャパン",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "8154": {
-    "doc": "S100YNQJ",
-    "filed": "2026-06-30",
-    "issuer": "加賀電子",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "9348": {
-    "doc": "S100YL5W",
-    "filed": "2026-06-25",
-    "issuer": "ispace",
-    "terms": {
-      "space": "ロケットの打上"
-    }
-  },
-  "9412": {
-    "doc": "S100YBNS",
-    "filed": "2026-06-16",
-    "issuer": "スカパーJSAT",
-    "terms": {
-      "optic": "光ファイバー",
-      "space": "衛星通信"
-    }
-  },
-  "9432": {
-    "doc": "S100YCP3",
-    "filed": "2026-06-16",
-    "issuer": "NTT",
-    "terms": {
-      "dc": "データセンター"
-    }
-  },
-  "9558": {
-    "doc": "S100XN61",
-    "filed": "2026-02-25",
-    "issuer": "ジャパニアス",
-    "terms": {
-      "ai": "AI"
-    }
-  },
-  "9880": {
-    "doc": "S100YJ5D",
-    "filed": "2026-06-24",
-    "issuer": "イノテック",
-    "terms": {
-      "chip": "半導体"
-    }
-  },
-  "9984": {
-    "doc": "S100YGH5",
-    "filed": "2026-06-22",
-    "issuer": "ソフトバンクグループ",
-    "terms": {
-      "ai": "AI",
-      "robot": "ロボティクス"
-    }
-  }
+  "1333":{"issuer":"Umios","doc":"S100YCK1","filed":"2026-06-17","research":{"ai":"AI"},"terms":{}},
+  "1407":{"issuer":"ウエストホールディングス","doc":"S100ZJ3R","filed":"2026-11-24","terms":{"battery":"蓄電所"}},
+  "1414":{"issuer":"ショーボンドホールディングス","doc":"S100Z3O3","filed":"2026-09-24","research":{"ai":"AI"},"terms":{}},
+  "1417":{"issuer":"ミライト・ワン","doc":"S100YG40","filed":"2026-06-22","research":{"ai":"生成AI","optic":"光ケーブル","quantum":"量子コンピュータ","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "1420":{"issuer":"サンヨーホームズ","doc":"S100YGLY","filed":"2026-06-23","research":{"ai":"AI","robot":"ロボティクス","battery":"蓄電池"},"terms":{}},
+  "1429":{"issuer":"日本アクア","doc":"S100XUQB","filed":"2026-03-27","terms":{"dc":"データセンター"}},
+  "1431":{"issuer":"Lib Work","doc":"S100Z3WK","filed":"2026-09-25","terms":{"ai":"生成AI"}},
+  "1433":{"issuer":"ベステラ","doc":"S100XZ7G","filed":"2026-04-16","terms":{"power":"変圧器"}},
+  "1435":{"issuer":"robot home","doc":"S100XSYD","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "1436":{"issuer":"グリーンエナジー&カンパニー","doc":"S100YRWH","filed":"2026-07-23","terms":{"battery":"蓄電所"}},
+  "1447":{"issuer":"SAAFホールディングス","doc":"S100YNQL","filed":"2026-06-30","terms":{"drone":"ドローン"}},
+  "1515":{"issuer":"日鉄鉱業","doc":"S100YI8I","filed":"2026-06-24","research":{"ai":"機械学習"},"terms":{}},
+  "1605":{"issuer":"INPEX","doc":"S100XU9L","filed":"2026-03-26","research":{"ai":"機械学習"},"terms":{}},
+  "1662":{"issuer":"石油資源開発","doc":"S100YERU","filed":"2026-06-19","research":{"ai":"AI"},"terms":{"battery":"蓄電池"}},
+  "1717":{"issuer":"明豊ファシリティワークス","doc":"S100YGMU","filed":"2026-06-22","terms":{"dc":"データセンター"}},
+  "1719":{"issuer":"安藤・間","doc":"S100YHJP","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体","space":"宇宙関連事業"},"terms":{}},
+  "1720":{"issuer":"東急建設","doc":"S100YFDZ","filed":"2026-06-19","research":{"ai":"AI","robot":"搬送ロボット"},"terms":{}},
+  "1721":{"issuer":"コムシスホールディングス","doc":"S100YFLP","filed":"2026-06-22","research":{"ai":"生成AI","drone":"ドローン"},"terms":{}},
+  "1723":{"issuer":"日本電技","doc":"S100YH9O","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "1724":{"issuer":"シンクレイヤ","doc":"S100XT97","filed":"2026-03-25","terms":{"optic":"光ファイバー"}},
+  "1762":{"issuer":"高松コンストラクショングループ","doc":"S100YDDS","filed":"2026-06-18","research":{"ai":"AI","drone":"ドローン"},"terms":{}},
+  "1783":{"issuer":"fantasista","doc":"S100XC79","filed":"2025-12-22","terms":{"battery":"蓄電所"}},
+  "1786":{"issuer":"オリエンタル白石","doc":"S100YDUO","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "1793":{"issuer":"大本組","doc":"S100YI8J","filed":"2026-06-24","research":{"robot":"清掃ロボット","drone":"ドローン"},"terms":{}},
+  "1801":{"issuer":"大成建設","doc":"S100YBGF","filed":"2026-06-16","research":{"ai":"AI","chip":"半導体製造装置","auto":"自動運転レベル"},"terms":{}},
+  "1802":{"issuer":"大林組","doc":"S100YITC","filed":"2026-06-24","research":{"solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "1803":{"issuer":"清水建設","doc":"S100YDXD","filed":"2026-06-22","research":{"ai":"AI","robot":"ロボティクス","space":"衛星通信","drone":"ドローン"},"terms":{}},
+  "1808":{"issuer":"長谷工コーポレーション","doc":"S100YJVQ","filed":"2026-06-25","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "1811":{"issuer":"錢高組","doc":"S100YJ24","filed":"2026-06-24","research":{"ai":"AI","robot":"ロボティクス","drone":"ドローン"},"terms":{}},
+  "1812":{"issuer":"鹿島建設","doc":"S100YGGI","filed":"2026-06-24","research":{"ai":"AI","optic":"光ファイバ"},"terms":{}},
+  "1813":{"issuer":"不動テトラ","doc":"S100YDLY","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "1814":{"issuer":"大末建設","doc":"S100YK21","filed":"2026-06-25","research":{"robot":"建設ロボット"},"terms":{}},
+  "1820":{"issuer":"西松建設","doc":"S100YEDU","filed":"2026-06-19","research":{"ai":"AI","auto":"自動運転システム"},"terms":{}},
+  "1822":{"issuer":"大豊建設","doc":"S100YI2K","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "1828":{"issuer":"田辺工業","doc":"S100YHGU","filed":"2026-06-23","research":{"ai":"AI"},"terms":{"power":"送配電"}},
+  "1848":{"issuer":"富士ピー・エス","doc":"S100YG4M","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "1852":{"issuer":"淺沼組","doc":"S100YD5O","filed":"2026-06-18","research":{"robot":"ロボティクス"},"terms":{}},
+  "1860":{"issuer":"戸田建設","doc":"S100YG3E","filed":"2026-06-22","research":{"ai":"AI","robot":"サービスロボット","drone":"ドローン"},"terms":{}},
+  "1861":{"issuer":"熊谷組","doc":"S100YK9Q","filed":"2026-06-25","research":{"ai":"AI","robot":"ロボットシステム"},"terms":{}},
+  "1866":{"issuer":"北野建設","doc":"S100YM22","filed":"2026-06-26","research":{"ai":"AI"},"terms":{}},
+  "1870":{"issuer":"矢作建設工業","doc":"S100YEMP","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "1878":{"issuer":"大東建託","doc":"S100YFJK","filed":"2026-06-25","research":{"battery":"蓄電池"},"terms":{}},
+  "1882":{"issuer":"東亜道路工業","doc":"S100YFHW","filed":"2026-06-25","research":{"ai":"人工知能","drone":"無人航空機"},"terms":{}},
+  "1887":{"issuer":"日本国土開発","doc":"S100YXXI","filed":"2026-08-21","research":{"ai":"AI"},"terms":{"drone":"無人航空機"}},
+  "1888":{"issuer":"若築建設","doc":"S100YHAB","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "1893":{"issuer":"五洋建設","doc":"S100YF3Y","filed":"2026-06-19","research":{"ai":"AI","battery":"蓄電池"},"terms":{}},
+  "1899":{"issuer":"福田組","doc":"S100XT0V","filed":"2026-03-25","research":{"ai":"生成AI","drone":"ドローン"},"terms":{}},
+  "1905":{"issuer":"テノックス","doc":"S100YJFD","filed":"2026-06-25","research":{"dc":"データセンター"},"terms":{}},
+  "1911":{"issuer":"住友林業","doc":"S100XTVO","filed":"2026-03-25","research":{"space":"人工衛星"},"terms":{}},
+  "1921":{"issuer":"巴コーポレーション","doc":"S100YLBY","filed":"2026-06-26","research":{"power":"送電線"},"terms":{}},
+  "1925":{"issuer":"大和ハウス工業","doc":"S100YAZ5","filed":"2026-06-17","research":{"ai":"AI","robot":"ロボティクス","dc":"データセンター","power":"電力系統","battery":"蓄電所","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "1929":{"issuer":"日特建設","doc":"S100YIDU","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "1930":{"issuer":"北陸電気工事","doc":"S100YI00","filed":"2026-06-24","research":{"ai":"AI","power":"送電線"},"terms":{}},
+  "1938":{"issuer":"日本リーテック","doc":"S100YI6M","filed":"2026-06-24","terms":{"power":"送電線"}},
+  "1941":{"issuer":"中電工","doc":"S100YD98","filed":"2026-06-22","terms":{"power":"配電線"}},
+  "1942":{"issuer":"関電工","doc":"S100YDOZ","filed":"2026-06-22","research":{"space":"衛星通信","battery":"蓄電池"},"terms":{}},
+  "1944":{"issuer":"きんでん","doc":"S100YFY8","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"power":"送電線","battery":"蓄電所"}},
+  "1945":{"issuer":"東京エネシス","doc":"S100YJBK","filed":"2026-06-24","research":{"robot":"遠隔操作ロボット"},"terms":{}},
+  "1946":{"issuer":"トーエネック","doc":"S100YIKH","filed":"2026-06-24","research":{"ai":"AI"},"terms":{"power":"配電線"}},
+  "1950":{"issuer":"日本電設工業","doc":"S100YGLL","filed":"2026-06-23","research":{"ai":"AI","robot":"ロボットの開発"},"terms":{"power":"送電線"}},
+  "1951":{"issuer":"エクシオグループ","doc":"S100YI51","filed":"2026-06-24","research":{"ai":"生成AI"},"terms":{"dc":"データセンター"}},
+  "1952":{"issuer":"新日本空調","doc":"S100YDMT","filed":"2026-06-18","research":{"ai":"AI","space":"宇宙分野"},"terms":{}},
+  "1959":{"issuer":"クラフティア","doc":"S100YI0L","filed":"2026-06-23","research":{"ai":"AI","robot":"ロボットの開発","dc":"データセンター","drone":"ドローン"},"terms":{"power":"配電線","battery":"蓄電所"}},
+  "1960":{"issuer":"サンテック","doc":"S100YFBB","filed":"2026-06-22","terms":{"power":"送配電"}},
+  "1963":{"issuer":"日揮ホールディングス","doc":"S100YEFQ","filed":"2026-06-19","research":{"ai":"AI","robot":"ロボティクス","dc":"データセンター","optic":"光通信","fusion":"フュージョンエネルギー"},"terms":{"chip":"半導体"}},
+  "1964":{"issuer":"中外炉工業","doc":"S100YBFQ","filed":"2026-06-15","research":{"ai":"人工知能","dc":"データセンター","auto":"自動運転支援","battery":"二次電池","solar":"ペロブスカイト型太陽電池"},"terms":{"chip":"半導体"}},
+  "1965":{"issuer":"テクノ菱和","doc":"S100YF2U","filed":"2026-06-19","research":{"ai":"AI","robot":"ロボットシステム"},"terms":{}},
+  "1966":{"issuer":"高田工業所","doc":"S100YGU2","filed":"2026-06-22","research":{"chip":"半導体"},"terms":{}},
+  "1969":{"issuer":"高砂熱学工業","doc":"S100YDOU","filed":"2026-06-18","research":{"battery":"二次電池"},"terms":{}},
+  "1975":{"issuer":"朝日工業社","doc":"S100YIGB","filed":"2026-06-24","research":{"ai":"生成AI","drone":"ドローン"},"terms":{"chip":"半導体"}},
+  "1979":{"issuer":"大氣社","doc":"S100YCPQ","filed":"2026-06-17","research":{"ai":"AI","battery":"蓄電池"},"terms":{"chip":"半導体","dc":"データセンター"}},
+  "1980":{"issuer":"ダイダン","doc":"S100YGXY","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体","dc":"データセンター"},"terms":{}},
+  "1982":{"issuer":"日比谷総合設備","doc":"S100YJU0","filed":"2026-06-24","research":{"ai":"生成AI","dc":"データセンター"},"terms":{}},
+  "2120":{"issuer":"LIFULL","doc":"S100X8TY","filed":"2025-12-22","research":{"ai":"AI"},"terms":{}},
+  "2134":{"issuer":"北浜キャピタルパートナーズ","doc":"S100YNIS","filed":"2026-06-30","terms":{"dc":"データセンター","battery":"蓄電所"}},
+  "2136":{"issuer":"ヒップ","doc":"S100YEJ2","filed":"2026-06-19","terms":{"ai":"AI","chip":"半導体製造装置","auto":"自動運転システム","drone":"ドローン"}},
+  "2146":{"issuer":"UTグループ","doc":"S100YKK1","filed":"2026-06-29","terms":{"chip":"半導体製造"}},
+  "2148":{"issuer":"アイティメディア","doc":"S100YHX3","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "2153":{"issuer":"E・Jホールディングス","doc":"S100YYLT","filed":"2026-08-26","research":{"ai":"ディープラーニング","robot":"ロボットの開発","optic":"光ファイバー","space":"人工衛星","drone":"ドローン"},"terms":{}},
+  "2158":{"issuer":"FRONTEO","doc":"S100YGJA","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "2164":{"issuer":"地域新聞社","doc":"S100ZK8A","filed":"2026-11-26","terms":{"ai":"生成AI"}},
+  "2169":{"issuer":"CDS","doc":"S100XULK","filed":"2026-03-30","terms":{"robot":"ロボットシステム"}},
+  "2181":{"issuer":"パーソルホールディングス","doc":"S100YGCS","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "2185":{"issuer":"シイエム・シイ","doc":"S100ZMSD","filed":"2026-12-14","research":{"ai":"AI"},"terms":{}},
+  "2186":{"issuer":"ソーバル","doc":"S100Y5RH","filed":"2026-05-22","terms":{"ai":"AI"}},
+  "2193":{"issuer":"クックパッド","doc":"S100XTNM","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "2201":{"issuer":"森永製菓","doc":"S100YHJS","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "2208":{"issuer":"ブルボン","doc":"S100YEFS","filed":"2026-06-19","research":{"ai":"AI"},"terms":{}},
+  "2211":{"issuer":"不二家","doc":"S100XS9W","filed":"2026-03-23","research":{"ai":"AI","robot":"産業用ロボット"},"terms":{}},
+  "2264":{"issuer":"森永乳業","doc":"S100YIHY","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "2269":{"issuer":"明治ホールディングス","doc":"S100YILP","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "2270":{"issuer":"雪印メグミルク","doc":"S100YC5I","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "2282":{"issuer":"日本ハム","doc":"S100YEEQ","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "2303":{"issuer":"ドーン","doc":"S100YXLE","filed":"2026-08-21","research":{"ai":"AI"},"terms":{}},
+  "2311":{"issuer":"エプコ","doc":"S100XSPG","filed":"2026-03-24","terms":{"battery":"蓄電池"}},
+  "2317":{"issuer":"システナ","doc":"S100YFPF","filed":"2026-06-23","terms":{"ai":"人工知能"}},
+  "2321":{"issuer":"ソフトフロントホールディングス","doc":"S100YNI3","filed":"2026-06-30","terms":{"ai":"AI","dc":"データセンター"}},
+  "2325":{"issuer":"NJS","doc":"S100XV5A","filed":"2026-03-30","research":{"ai":"AI","robot":"ロボティクス","space":"衛星データ","drone":"ドローン"},"terms":{}},
+  "2326":{"issuer":"デジタルアーツ","doc":"S100YKKS","filed":"2026-06-25","terms":{"ai":"生成AI","security":"ネットワークセキュリティ"}},
+  "2327":{"issuer":"日鉄ソリューションズ","doc":"S100YAEV","filed":"2026-06-15","research":{"ai":"生成AI","drone":"ドローン"},"terms":{}},
+  "2331":{"issuer":"ALSOK","doc":"S100Y7EC","filed":"2026-06-19","research":{"security":"サイバーセキュリティ"},"terms":{"ai":"AI","robot":"警備ロボット","drone":"ドローン"}},
+  "2332":{"issuer":"クエスト","doc":"S100YAQJ","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "2334":{"issuer":"イオレ","doc":"S100YMZU","filed":"2026-06-30","terms":{"ai":"AI","dc":"データセンター"}},
+  "2335":{"issuer":"キューブシステム","doc":"S100YCVG","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "2337":{"issuer":"いちご","doc":"S100Y50H","filed":"2026-05-20","terms":{"ai":"AI"}},
+  "2338":{"issuer":"クオンタムソリューションズ","doc":"S100Y6YJ","filed":"2026-05-28","terms":{"ai":"AI","dc":"データセンター"}},
+  "2349":{"issuer":"エヌアイデイ","doc":"S100YK0N","filed":"2026-06-25","research":{"ai":"人工知能"},"terms":{}},
+  "2351":{"issuer":"ASJ","doc":"S100YHBT","filed":"2026-06-23","terms":{"dc":"データセンター"}},
+  "2354":{"issuer":"YE DIGITAL","doc":"S100Y56T","filed":"2026-05-21","terms":{"ai":"AI"}},
+  "2359":{"issuer":"コア","doc":"S100YE3S","filed":"2026-06-18","research":{"robot":"ロボティクス"},"terms":{"ai":"AI"}},
+  "2370":{"issuer":"メディネット","doc":"S100XB0H","filed":"2025-12-17","research":{"ai":"機械学習"},"terms":{}},
+  "2375":{"issuer":"ギグワークス","doc":"S100XHRP","filed":"2026-01-28","terms":{"ai":"AI"}},
+  "2376":{"issuer":"サイネックス","doc":"S100YICX","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "2379":{"issuer":"ディップ","doc":"S100Y510","filed":"2026-05-20","research":{"ai":"AI"},"terms":{}},
+  "2385":{"issuer":"総医研ホールディングス","doc":"S100Z3JY","filed":"2026-09-24","research":{"ai":"AI"},"terms":{}},
+  "2391":{"issuer":"プラネット","doc":"S100Z91A","filed":"2026-10-21","research":{"ai":"生成AI"},"terms":{}},
+  "2428":{"issuer":"ウェルネット","doc":"S100Z3QG","filed":"2026-09-24","research":{"ai":"AI"},"terms":{}},
+  "2429":{"issuer":"ワールドホールディングス","doc":"S100XRUO","filed":"2026-03-18","terms":{"chip":"半導体"}},
+  "2436":{"issuer":"共同ピーアール","doc":"S100XUFT","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "2438":{"issuer":"アスカネット","doc":"S100YRYL","filed":"2026-07-24","terms":{"ai":"生成AI"}},
+  "2449":{"issuer":"プラップジャパン","doc":"S100ZJSV","filed":"2026-11-25","research":{"ai":"AI"},"terms":{}},
+  "2464":{"issuer":"Aoba‐BBT","doc":"S100YE51","filed":"2026-06-19","terms":{"ai":"生成AI","robot":"ロボティクス"}},
+  "2479":{"issuer":"ジェイテック","doc":"S100YN23","filed":"2026-06-29","terms":{"chip":"半導体"}},
+  "2483":{"issuer":"翻訳センター","doc":"S100YILW","filed":"2026-06-24","terms":{"chip":"半導体"}},
+  "2488":{"issuer":"JTP","doc":"S100YD1Z","filed":"2026-06-17","terms":{"ai":"AI"}},
+  "2489":{"issuer":"アドウェイズ","doc":"S100XSXU","filed":"2026-03-24","research":{"ai":"機械学習"},"terms":{}},
+  "2493":{"issuer":"イーサポートリンク","doc":"S100XNBS","filed":"2026-02-26","research":{"ai":"AI","drone":"ドローン"},"terms":{}},
+  "2502":{"issuer":"アサヒグループホールディングス","doc":"S100YSGA","filed":"2026-07-27","research":{"ai":"AI"},"terms":{}},
+  "2503":{"issuer":"キリンホールディングス","doc":"S100XTVS","filed":"2026-03-27","research":{"ai":"AI"},"terms":{}},
+  "2656":{"issuer":"ベクターホールディングス","doc":"S100YLWG","filed":"2026-06-29","terms":{"ai":"AI"}},
+  "2676":{"issuer":"高千穂交易","doc":"S100YFGR","filed":"2026-06-22","terms":{"ai":"AI","chip":"半導体","dc":"データセンター"}},
+  "2721":{"issuer":"ジェイホールディングス","doc":"S100XUOH","filed":"2026-03-30","terms":{"battery":"系統用蓄電池"}},
+  "2737":{"issuer":"トーメンデバイス","doc":"S100YJQ2","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "2760":{"issuer":"東京エレクトロン デバイス","doc":"S100YBV4","filed":"2026-06-16","research":{"dc":"データセンター"},"terms":{"chip":"半導体","security":"エンドポイントセキュリティ"}},
+  "2768":{"issuer":"双日","doc":"S100Y9EI","filed":"2026-06-09","terms":{"dc":"データセンター","defense":"防衛関連"}},
+  "2776":{"issuer":"新都ホールディングス","doc":"S100Y0MX","filed":"2026-04-24","terms":{"ai":"AI","dc":"データセンター"}},
+  "2802":{"issuer":"味の素","doc":"S100Y992","filed":"2026-06-12","research":{"ai":"生成AI","chip":"半導体パッケージ","dc":"データセンター","optic":"光配線"},"terms":{}},
+  "2871":{"issuer":"ニチレイ","doc":"S100YCCS","filed":"2026-06-16","research":{"ai":"人工知能","robot":"ロボティクス"},"terms":{}},
+  "2924":{"issuer":"イフジ産業","doc":"S100Y9CI","filed":"2026-06-26","terms":{"chip":"半導体"}},
+  "2930":{"issuer":"北の達人コーポレーション","doc":"S100Y5VV","filed":"2026-05-25","terms":{"ai":"生成AI"}},
+  "2962":{"issuer":"テクニスコ","doc":"S100Z3YV","filed":"2026-09-25","research":{"ai":"AI","dc":"データセンター","fusion":"核融合関連"},"terms":{"chip":"半導体","optic":"光通信","space":"衛星通信","auto":"自動運転技術"}},
+  "2980":{"issuer":"SREホールディングス","doc":"S100YJPC","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "3002":{"issuer":"グンゼ","doc":"S100YGEM","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "3003":{"issuer":"ヒューリック","doc":"S100XR5L","filed":"2026-03-17","terms":{"battery":"蓄電所"}},
+  "3023":{"issuer":"ラサ商事","doc":"S100YJIY","filed":"2026-06-24","terms":{"chip":"半導体"}},
+  "3035":{"issuer":"ケイティケイ","doc":"S100ZBQZ","filed":"2026-11-10","terms":{"security":"ネットワークセキュリティ"}},
+  "3036":{"issuer":"アルコニックス","doc":"S100YCV6","filed":"2026-06-17","terms":{"chip":"半導体","space":"宇宙分野","battery":"リチウムイオン電池"}},
+  "3040":{"issuer":"ソリトンシステムズ","doc":"S100XRPJ","filed":"2026-03-24","research":{"ai":"AI","auto":"自動運転レベル"},"terms":{"chip":"半導体デバイス"}},
+  "3042":{"issuer":"セキュアヴェイル","doc":"S100YH8N","filed":"2026-06-24","terms":{"ai":"AI","security":"脆弱性診断"}},
+  "3070":{"issuer":"ジェリービーンズグループ","doc":"S100Y0EP","filed":"2026-04-23","terms":{"battery":"蓄電池"}},
+  "3083":{"issuer":"スターシーズ","doc":"S100Y7XS","filed":"2026-06-01","terms":{"ai":"AI","battery":"系統用蓄電池"}},
+  "3089":{"issuer":"テクノアルファ","doc":"S100XN4S","filed":"2026-02-25","terms":{"chip":"半導体製造"}},
+  "3101":{"issuer":"東洋紡","doc":"S100YGRC","filed":"2026-06-23","research":{"chip":"半導体パッケージ"},"terms":{}},
+  "3103":{"issuer":"ユニチカ","doc":"S100YJHA","filed":"2026-06-25","research":{"chip":"半導体","battery":"リチウムイオン電池"},"terms":{}},
+  "3104":{"issuer":"フジボウホールディングス","doc":"S100YIS2","filed":"2026-06-24","research":{"chip":"半導体デバイス"},"terms":{}},
+  "3105":{"issuer":"日清紡ホールディングス","doc":"S100XT05","filed":"2026-03-26","research":{"ai":"AI","space":"衛星通信","drone":"ドローン","battery":"リチウムイオン電池"},"terms":{"chip":"半導体"}},
+  "3106":{"issuer":"倉敷紡績","doc":"S100YIYE","filed":"2026-06-25","research":{"ai":"AI","robot":"協働ロボット","chip":"半導体"},"terms":{}},
+  "3107":{"issuer":"ダイワボウホールディングス","doc":"S100YGNL","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "3109":{"issuer":"シキボウ","doc":"S100YGL9","filed":"2026-06-24","research":{"space":"宇宙分野"},"terms":{}},
+  "3131":{"issuer":"シンデン・ハイテックス","doc":"S100YEWH","filed":"2026-06-22","terms":{"ai":"AI","chip":"半導体","dc":"データセンター","battery":"蓄電池"}},
+  "3132":{"issuer":"マクニカホールディングス","doc":"S100YGVR","filed":"2026-06-23","terms":{"chip":"半導体","auto":"自動運転システム","security":"サイバーセキュリティ"}},
+  "3135":{"issuer":"マーケットエンタープライズ","doc":"S100Z46R","filed":"2026-09-28","terms":{"ai":"生成AI"}},
+  "3137":{"issuer":"ファンデリー","doc":"S100YEF7","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "3150":{"issuer":"グリムス","doc":"S100YFUS","filed":"2026-06-22","terms":{"power":"電力系統","battery":"系統用蓄電池"}},
+  "3153":{"issuer":"八洲電機","doc":"S100YE8H","filed":"2026-06-19","terms":{"ai":"AI","dc":"データセンター","power":"受変電設備"}},
+  "3156":{"issuer":"レスター","doc":"S100YJ4V","filed":"2026-06-29","terms":{"chip":"半導体"}},
+  "3161":{"issuer":"アゼアス","doc":"S100YSKW","filed":"2026-07-29","terms":{"chip":"半導体製造"}},
+  "3173":{"issuer":"Cominix","doc":"S100YCYQ","filed":"2026-06-18","terms":{"chip":"半導体","optic":"光ファイバー"}},
+  "3179":{"issuer":"シュッピン","doc":"S100YHC7","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "3204":{"issuer":"トーア紡コーポレーション","doc":"S100XTN7","filed":"2026-03-26","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "3231":{"issuer":"野村不動産ホールディングス","doc":"S100YH2N","filed":"2026-06-23","research":{"robot":"清掃ロボット"},"terms":{"dc":"データセンター"}},
+  "3300":{"issuer":"アンビション DX ホールディングス","doc":"S100Z3CP","filed":"2026-09-24","terms":{"ai":"AI"}},
+  "3315":{"issuer":"日本コークス工業","doc":"S100YK1Z","filed":"2026-06-25","research":{"battery":"二次電池"},"terms":{}},
+  "3321":{"issuer":"ミタチ産業","doc":"S100YYVJ","filed":"2026-08-27","terms":{"chip":"半導体"}},
+  "3371":{"issuer":"ソフトクリエイトホールディングス","doc":"S100YF8C","filed":"2026-06-19","terms":{"dc":"データセンター"}},
+  "3374":{"issuer":"内外テック","doc":"S100YH0J","filed":"2026-06-23","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "3388":{"issuer":"明治電機工業","doc":"S100YKYA","filed":"2026-06-25","terms":{"robot":"産業用ロボット"}},
+  "3401":{"issuer":"帝人","doc":"S100YCMK","filed":"2026-06-18","research":{"ai":"AI","chip":"半導体製造","battery":"リチウムイオン二次電池"},"terms":{}},
+  "3402":{"issuer":"東レ","doc":"S100YFG9","filed":"2026-06-22","research":{"ai":"AI","chip":"半導体","battery":"リチウムイオン電池"},"terms":{}},
+  "3405":{"issuer":"クラレ","doc":"S100XSSZ","filed":"2026-03-25","research":{"ai":"AI","robot":"ロボティクス","optic":"光ファイバー","battery":"リチウムイオン二次電池"},"terms":{}},
+  "3407":{"issuer":"旭化成","doc":"S100YGRD","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体"},"terms":{"battery":"リチウムイオン電池"}},
+  "3416":{"issuer":"ピクスタ","doc":"S100XUME","filed":"2026-03-27","research":{"ai":"AI"},"terms":{}},
+  "3420":{"issuer":"ケー・エフ・シー","doc":"S100YDJU","filed":"2026-06-18","research":{"ai":"AI","robot":"ロボットアーム"},"terms":{}},
+  "3422":{"issuer":"J-MAX","doc":"S100YJJI","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "3431":{"issuer":"宮地エンジニアリンググループ","doc":"S100YDPT","filed":"2026-06-24","research":{"ai":"AI","robot":"溶接ロボット","drone":"ドローン"},"terms":{}},
+  "3433":{"issuer":"トーカロ","doc":"S100YFML","filed":"2026-06-22","terms":{"chip":"半導体"}},
+  "3434":{"issuer":"アルファCo","doc":"S100YGLQ","filed":"2026-06-23","research":{"ai":"AI","auto":"自動運転車"},"terms":{}},
+  "3436":{"issuer":"SUMCO","doc":"S100XRR5","filed":"2026-03-26","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "3437":{"issuer":"特殊電極","doc":"S100YD8G","filed":"2026-06-18","research":{"robot":"協働ロボット"},"terms":{}},
+  "3441":{"issuer":"山王","doc":"S100ZA1D","filed":"2026-10-28","terms":{"chip":"半導体製造装置"}},
+  "3443":{"issuer":"川田テクノロジーズ","doc":"S100YF5H","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"robot":"産業用ロボット"}},
+  "3444":{"issuer":"菊池製作所","doc":"S100YROC","filed":"2026-07-22","research":{"ai":"AI","defense":"防衛分野"},"terms":{"robot":"ロボティクス","chip":"半導体製造装置","drone":"ドローン"}},
+  "3445":{"issuer":"RS Technologies","doc":"S100XUA2","filed":"2026-03-26","terms":{"ai":"AI","chip":"シリコンウェーハ","dc":"データセンター","battery":"蓄電池"}},
+  "3446":{"issuer":"ジェイテックコーポレーション","doc":"S100Z4HT","filed":"2026-09-28","research":{"ai":"AI"},"terms":{"chip":"半導体","dc":"データセンター","space":"宇宙分野"}},
+  "3449":{"issuer":"テクノフレックス","doc":"S100XU8H","filed":"2026-03-26","terms":{"robot":"ロボット事業","chip":"半導体"}},
+  "3486":{"issuer":"グローバル・リンク・マネジメント","doc":"S100XU06","filed":"2026-03-25","research":{"ai":"AI"},"terms":{}},
+  "3491":{"issuer":"GA technologies","doc":"S100XHWU","filed":"2026-01-28","terms":{"ai":"AI"}},
+  "3496":{"issuer":"アズーム","doc":"S100ZOK1","filed":"2026-12-17","terms":{"ai":"生成AI"}},
+  "3498":{"issuer":"霞ヶ関キャピタル","doc":"S100ZJUL","filed":"2026-11-25","terms":{"ai":"AI","dc":"データセンター"}},
+  "3501":{"issuer":"SUMINOE","doc":"S100YYVN","filed":"2026-08-27","research":{"auto":"自動運転技術"},"terms":{}},
+  "3559":{"issuer":"ピーバンドットコム","doc":"S100YH49","filed":"2026-06-22","terms":{"ai":"生成AI","chip":"半導体"}},
+  "3562":{"issuer":"No.1","doc":"S100Y62C","filed":"2026-05-25","terms":{"ai":"AI","chip":"半導体製造装置"}},
+  "3565":{"issuer":"アセンテック","doc":"S100Y14Y","filed":"2026-04-27","terms":{"chip":"半導体メモリ"}},
+  "3569":{"issuer":"セーレン","doc":"S100YH1G","filed":"2026-06-24","terms":{"chip":"シリコンウェーハ","space":"人工衛星"}},
+  "3571":{"issuer":"ソトー","doc":"S100YGQR","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "3622":{"issuer":"ネットイヤーグループ","doc":"S100YF6I","filed":"2026-06-22","terms":{"ai":"生成AI"}},
+  "3625":{"issuer":"テックファームホールディングス","doc":"S100Z468","filed":"2026-09-28","research":{"ai":"AI","drone":"ドローン"},"terms":{}},
+  "3626":{"issuer":"TISI","doc":"S100YH5C","filed":"2026-06-22","research":{"ai":"AI","quantum":"量子コンピューティング"},"terms":{}},
+  "3627":{"issuer":"テクミラホールディングス","doc":"S100Y74O","filed":"2026-05-28","terms":{"ai":"AI"}},
+  "3633":{"issuer":"GMOペパボ","doc":"S100XS5R","filed":"2026-03-19","research":{"ai":"大規模言語モデル"},"terms":{}},
+  "3636":{"issuer":"三菱総合研究所","doc":"S100ZNAP","filed":"2026-12-11","research":{"ai":"生成AI","robot":"ロボティクス","chip":"半導体"},"terms":{}},
+  "3640":{"issuer":"電算","doc":"S100YJ1O","filed":"2026-06-25","terms":{"ai":"AI","dc":"データセンター"}},
+  "3647":{"issuer":"アスリナ","doc":"S100ZKD3","filed":"2026-11-26","terms":{"power":"電力系統","battery":"蓄電池"}},
+  "3648":{"issuer":"AGS","doc":"S100YEL6","filed":"2026-06-19","research":{"ai":"生成AI"},"terms":{"dc":"データセンター","security":"サイバー攻撃対策"}},
+  "3649":{"issuer":"ファインデックス","doc":"S100XTNK","filed":"2026-03-25","terms":{"ai":"生成AI"}},
+  "3652":{"issuer":"ディジタルメディアプロフェッショナル","doc":"S100YGPD","filed":"2026-06-22","terms":{"ai":"ディープラーニング","robot":"協働ロボット","chip":"半導体向け","drone":"ドローン"}},
+  "3653":{"issuer":"モルフォ","doc":"S100XHZH","filed":"2026-01-28","terms":{"ai":"AI"}},
+  "3656":{"issuer":"KLab","doc":"S100XU7P","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "3668":{"issuer":"コロプラ","doc":"S100ZOB7","filed":"2026-12-16","terms":{"ai":"AI"}},
+  "3671":{"issuer":"ソフトマックス","doc":"S100XURZ","filed":"2026-03-27","terms":{"dc":"データセンター"}},
+  "3673":{"issuer":"ブロードリーフ","doc":"S100XS43","filed":"2026-03-23","terms":{"ai":"AI"}},
+  "3674":{"issuer":"オークファン","doc":"S100XDE3","filed":"2025-12-26","terms":{"ai":"AI"}},
+  "3676":{"issuer":"デジタルハーツホールディングス","doc":"S100YH90","filed":"2026-06-23","terms":{"security":"セキュリティ監視"}},
+  "3678":{"issuer":"メディアドゥ","doc":"S100Y71R","filed":"2026-05-28","research":{"ai":"AI"},"terms":{}},
+  "3680":{"issuer":"ホットリンク","doc":"S100XTX2","filed":"2026-03-26","research":{"ai":"生成AI"},"terms":{}},
+  "3682":{"issuer":"エンカレッジ・テクノロジ","doc":"S100YD54","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "3687":{"issuer":"フィックスターズ","doc":"S100XAQJ","filed":"2025-12-16","terms":{"ai":"AI","chip":"半導体","quantum":"量子コンピューティング"}},
+  "3690":{"issuer":"イルグルム","doc":"S100ZNYN","filed":"2026-12-15","terms":{"ai":"AI"}},
+  "3692":{"issuer":"FFRIセキュリティ","doc":"S100YKWG","filed":"2026-06-25","terms":{"security":"脆弱性検査"}},
+  "3694":{"issuer":"オプティム","doc":"S100YLSB","filed":"2026-06-26","terms":{"ai":"AI","robot":"手術支援ロボット","dc":"データセンター","drone":"ドローン"}},
+  "3695":{"issuer":"GMOプロダクトプラットフォーム","doc":"S100XRA9","filed":"2026-03-18","terms":{"ai":"AI"}},
+  "3696":{"issuer":"セレス","doc":"S100XU6S","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "3697":{"issuer":"SHIFT","doc":"S100ZJBU","filed":"2026-11-24","terms":{"ai":"生成AI"}},
+  "3698":{"issuer":"CRI・ミドルウェア","doc":"S100ZNIV","filed":"2026-12-11","research":{"ai":"AI"},"terms":{}},
+  "3710":{"issuer":"ジョルダン","doc":"S100XDG9","filed":"2025-12-26","research":{"ai":"AI"},"terms":{"drone":"ドローン"}},
+  "3719":{"issuer":"AIストーム","doc":"S100XV8F","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "3726":{"issuer":"フォーシーズHD","doc":"S100XCAO","filed":"2025-12-22","terms":{"battery":"系統用蓄電池"}},
+  "3727":{"issuer":"アプリックス","doc":"S100XV4W","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "3733":{"issuer":"ソフトウェア・サービス","doc":"S100XHCP","filed":"2026-01-26","research":{"ai":"AI"},"terms":{}},
+  "3741":{"issuer":"セック","doc":"S100YIG2","filed":"2026-06-24","research":{"ai":"AI","space":"宇宙分野","auto":"自動運転車","quantum":"量子コンピューティング"},"terms":{"robot":"サービスロボット","defense":"防衛関連"}},
+  "3744":{"issuer":"サイオス","doc":"S100XTY8","filed":"2026-03-25","terms":{"ai":"生成AI"}},
+  "3762":{"issuer":"テクマトリックス","doc":"S100YL8T","filed":"2026-06-25","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "3763":{"issuer":"プロシップ","doc":"S100YD0F","filed":"2026-06-17","research":{"ai":"AI"},"terms":{}},
+  "3766":{"issuer":"システムズ・デザイン","doc":"S100YGLS","filed":"2026-06-22","research":{"ai":"生成AI"},"terms":{}},
+  "3771":{"issuer":"システムリサーチ","doc":"S100YHX1","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "3773":{"issuer":"アドバンスト・メディア","doc":"S100YGKZ","filed":"2026-06-24","research":{"dc":"データセンター"},"terms":{"ai":"AI"}},
+  "3774":{"issuer":"インターネットイニシアティブ","doc":"S100YHYH","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"dc":"データセンター","power":"無停電電源装置","security":"セキュリティ監視"}},
+  "3776":{"issuer":"ブロードバンドタワー","doc":"S100WZGB","filed":"2026-03-19","research":{"optic":"光ファイバー"},"terms":{"ai":"生成AI","dc":"データセンター","power":"無停電電源装置","security":"ランサムウェア対策"}},
+  "3778":{"issuer":"さくらインターネット","doc":"S100YBG6","filed":"2026-06-15","terms":{"ai":"生成AI","dc":"データセンター"}},
+  "3788":{"issuer":"GMOグローバルサイン・ホールディングス","doc":"S100XREJ","filed":"2026-03-18","terms":{"ai":"AI"}},
+  "3793":{"issuer":"ドリコム","doc":"S100YGW0","filed":"2026-06-22","terms":{"security":"脆弱性診断"}},
+  "3796":{"issuer":"いい生活","doc":"S100YF6G","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "3798":{"issuer":"ULSグループ","doc":"S100YCBQ","filed":"2026-06-17","research":{"ai":"AI"},"terms":{}},
+  "3802":{"issuer":"エコミック","doc":"S100YHB3","filed":"2026-06-23","terms":{"dc":"データセンター"}},
+  "3807":{"issuer":"フィスコ","doc":"S100XV4F","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "3816":{"issuer":"大和コンピューター","doc":"S100ZA4D","filed":"2026-10-27","research":{"ai":"AI"},"terms":{}},
+  "3817":{"issuer":"SRAホールディングス","doc":"S100YHQM","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "3823":{"issuer":"THE WHY HOW DO COMPANY","doc":"S100YTBE","filed":"2026-07-30","terms":{"ai":"AI"}},
+  "3825":{"issuer":"リミックスポイント","doc":"S100YJHT","filed":"2026-06-24","terms":{"battery":"蓄電池"}},
+  "3826":{"issuer":"システムインテグレータ","doc":"S100Y7MS","filed":"2026-05-29","terms":{"ai":"AI"}},
+  "3834":{"issuer":"朝日ネット","doc":"S100YEHW","filed":"2026-06-19","terms":{"dc":"データセンター"}},
+  "3835":{"issuer":"eBASE","doc":"S100YEPQ","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "3836":{"issuer":"アバントグループ","doc":"S100Z38F","filed":"2026-09-18","terms":{"ai":"AI"}},
+  "3837":{"issuer":"アドソル日進","doc":"S100YFRS","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "3839":{"issuer":"ODKソリューションズ","doc":"S100YHN8","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "3840":{"issuer":"ヴィクトン","doc":"S100YKGU","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "3841":{"issuer":"ジーダット","doc":"S100YAUW","filed":"2026-06-12","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "3842":{"issuer":"ネクストジェン","doc":"S100YD0G","filed":"2026-06-18","terms":{"ai":"AI"}},
+  "3844":{"issuer":"コムチュア","doc":"S100YL64","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "3845":{"issuer":"アイフリークモバイル","doc":"S100YJ02","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "3848":{"issuer":"データ・アプリケーション","doc":"S100YBU2","filed":"2026-06-16","terms":{"ai":"AI"}},
+  "3850":{"issuer":"イントラマート","doc":"S100YBTF","filed":"2026-06-18","terms":{"ai":"AI"}},
+  "3853":{"issuer":"アステリア","doc":"S100YGH9","filed":"2026-06-22","terms":{"ai":"フィジカルAI","space":"宇宙空間"}},
+  "3854":{"issuer":"アイル","doc":"S100Z8PG","filed":"2026-10-16","research":{"ai":"AI"},"terms":{}},
+  "3858":{"issuer":"ユビキタスAI","doc":"S100YDYA","filed":"2026-06-29","research":{"quantum":"量子コンピュータ","security":"サイバーセキュリティ"},"terms":{}},
+  "3861":{"issuer":"王子ホールディングス","doc":"S100YJ8J","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "3863":{"issuer":"日本製紙","doc":"S100YJ5X","filed":"2026-06-25","research":{"ai":"人工知能"},"terms":{}},
+  "3865":{"issuer":"北越コーポレーション","doc":"S100YITB","filed":"2026-06-25","research":{"space":"宇宙航空研究開発機構"},"terms":{}},
+  "3878":{"issuer":"巴川コーポレーション","doc":"S100YDU9","filed":"2026-06-18","terms":{"chip":"半導体"}},
+  "3891":{"issuer":"ニッポン高度紙工業","doc":"S100YD7L","filed":"2026-06-17","research":{"ai":"AI","dc":"データセンター","battery":"全固体電池"},"terms":{}},
+  "3896":{"issuer":"阿波製紙","doc":"S100YL59","filed":"2026-06-25","terms":{"battery":"蓄電池"}},
+  "3901":{"issuer":"マークラインズ","doc":"S100XSGJ","filed":"2026-03-23","terms":{"battery":"リチウムイオン電池"}},
+  "3905":{"issuer":"データセクション","doc":"S100YMGV","filed":"2026-06-29","terms":{"ai":"AI","dc":"データセンター"}},
+  "3907":{"issuer":"シリコンスタジオ","doc":"S100XNL3","filed":"2026-02-26","terms":{"ai":"AI","robot":"ロボットアーム"}},
+  "3908":{"issuer":"コラボス","doc":"S100YEB9","filed":"2026-06-18","terms":{"ai":"AI"}},
+  "3909":{"issuer":"ショーケース","doc":"S100YMC0","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "3910":{"issuer":"エムケイシステム","doc":"S100YL5Q","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "3913":{"issuer":"GreenBee","doc":"S100XT1W","filed":"2026-03-24","terms":{"ai":"AI","security":"脆弱性診断","battery":"系統用蓄電池"}},
+  "3914":{"issuer":"JIG-SAW","doc":"S100XSVD","filed":"2026-03-24","terms":{"ai":"生成AI","security":"セキュリティ監視"}},
+  "3915":{"issuer":"テラスカイ","doc":"S100Y60F","filed":"2026-05-25","terms":{"ai":"AI","quantum":"量子コンピュータ"}},
+  "3916":{"issuer":"デジタル・インフォメーション・テクノロジー","doc":"S100Z4HZ","filed":"2026-09-28","terms":{"ai":"生成AI","security":"サイバーセキュリティ"}},
+  "3918":{"issuer":"PCIソリューションズ","doc":"S100YECU","filed":"2026-06-19","terms":{"ai":"AI","chip":"半導体"}},
+  "3920":{"issuer":"アイビーシー","doc":"S100XBM8","filed":"2025-12-19","research":{"ai":"生成AI"},"terms":{}},
+  "3922":{"issuer":"PR TIMES","doc":"S100Y6DH","filed":"2026-05-26","terms":{"ai":"生成AI"}},
+  "3923":{"issuer":"ラクス","doc":"S100YL65","filed":"2026-06-25","terms":{"ai":"機械学習"}},
+  "3927":{"issuer":"フーバーブレイン","doc":"S100YI0F","filed":"2026-06-23","terms":{"ai":"生成AI"}},
+  "3929":{"issuer":"ソーシャルワイヤー","doc":"S100YF9R","filed":"2026-06-24","terms":{"ai":"生成AI"}},
+  "3930":{"issuer":"はてな","doc":"S100ZASH","filed":"2026-10-29","terms":{"ai":"生成AI"}},
+  "3931":{"issuer":"バリューゴルフ","doc":"S100Y0HP","filed":"2026-04-23","terms":{"ai":"AI","battery":"系統用蓄電池"}},
+  "3932":{"issuer":"アカツキ","doc":"S100YLRB","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "3934":{"issuer":"ベネフィットジャパン","doc":"S100YHUS","filed":"2026-06-23","terms":{"ai":"AI","robot":"ロボット事業"}},
+  "3936":{"issuer":"グローバルウェイ","doc":"S100YIGW","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "3937":{"issuer":"Ubicomホールディングス","doc":"S100YHAT","filed":"2026-06-23","terms":{"ai":"人工知能","robot":"ロボティクス"}},
+  "3939":{"issuer":"カナミックネットワーク","doc":"S100ZOIL","filed":"2026-12-17","terms":{"ai":"AI"}},
+  "3941":{"issuer":"レンゴー","doc":"S100YI9N","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体製造"},"terms":{}},
+  "3944":{"issuer":"古林紙工","doc":"S100XRPZ","filed":"2026-03-19","research":{"ai":"AI"},"terms":{}},
+  "3950":{"issuer":"ザ・パック","doc":"S100XU2H","filed":"2026-03-25","research":{"robot":"ロボットアーム"},"terms":{}},
+  "3958":{"issuer":"笹徳印刷","doc":"S100Z33V","filed":"2026-09-24","research":{"ai":"生成AI"},"terms":{}},
+  "3962":{"issuer":"チェンジホールディングス","doc":"S100YJC3","filed":"2026-06-24","terms":{"ai":"AI","robot":"サービスロボット","security":"サイバーセキュリティ"}},
+  "3965":{"issuer":"キャピタル・アセット・プランニング","doc":"S100XB9Q","filed":"2025-12-18","terms":{"ai":"生成AI"}},
+  "3967":{"issuer":"エルテス","doc":"S100Y6AI","filed":"2026-05-27","terms":{"ai":"AI"}},
+  "3968":{"issuer":"セグエグループ","doc":"S100XTVB","filed":"2026-03-26","research":{"ai":"AI"},"terms":{"security":"ネットワークセキュリティ"}},
+  "3976":{"issuer":"シャノン","doc":"S100XV3B","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "3979":{"issuer":"うるる","doc":"S100YJOL","filed":"2026-06-24","terms":{"ai":"機械学習"}},
+  "3981":{"issuer":"ビーグリー","doc":"S100XUQE","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "3984":{"issuer":"ユーザーローカル","doc":"S100Z2OT","filed":"2026-09-16","terms":{"ai":"人工知能"}},
+  "3986":{"issuer":"ビーブレイクシステムズ","doc":"S100Z448","filed":"2026-09-28","research":{"ai":"AI"},"terms":{}},
+  "3987":{"issuer":"エコモット","doc":"S100ZKJX","filed":"2026-11-27","terms":{"ai":"フィジカルAI","robot":"ロボティクス"}},
+  "3988":{"issuer":"SYSホールディングス","doc":"S100ZABE","filed":"2026-10-29","terms":{"dc":"データセンター"}},
+  "3991":{"issuer":"ウォンテッドリー","doc":"S100ZJKG","filed":"2026-11-24","terms":{"ai":"AI"}},
+  "3992":{"issuer":"ニーズウェル","doc":"S100XAHG","filed":"2025-12-15","terms":{"ai":"AI"}},
+  "3993":{"issuer":"PKSHA Technology","doc":"S100XC4P","filed":"2025-12-22","terms":{"ai":"機械学習"}},
+  "3994":{"issuer":"マネーフォワード","doc":"S100XM4Q","filed":"2026-02-19","terms":{"ai":"AI"}},
+  "3996":{"issuer":"サインポスト","doc":"S100Y6B0","filed":"2026-05-28","research":{"ai":"生成AI"},"terms":{}},
+  "3997":{"issuer":"トレードワークス","doc":"S100XVCG","filed":"2026-03-30","terms":{"ai":"生成AI","security":"脆弱性診断"}},
+  "3998":{"issuer":"すららネット","doc":"S100XUP0","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "4004":{"issuer":"レゾナック・ホールディングス","doc":"S100XTT8","filed":"2026-03-25","research":{"ai":"AI","chip":"半導体","space":"宇宙空間","battery":"リチウムイオン電池"},"terms":{}},
+  "4005":{"issuer":"住友化学","doc":"S100YAUO","filed":"2026-06-22","research":{"ai":"AI","dc":"データセンター","optic":"光通信用","battery":"リチウムイオン二次電池"},"terms":{"chip":"半導体"}},
+  "4008":{"issuer":"住友精化","doc":"S100YKNS","filed":"2026-06-26","research":{"chip":"半導体","battery":"リチウムイオン二次電池"},"terms":{}},
+  "4011":{"issuer":"ヘッドウォータース","doc":"S100XUSL","filed":"2026-03-27","terms":{"ai":"AI","robot":"人型ロボット","drone":"ドローン"}},
+  "4012":{"issuer":"アクシス","doc":"S100XS04","filed":"2026-03-19","terms":{"ai":"AI"}},
+  "4013":{"issuer":"勤次郎","doc":"S100XR7V","filed":"2026-03-19","research":{"ai":"AI"},"terms":{}},
+  "4016":{"issuer":"MITホールディングス","doc":"S100XMVG","filed":"2026-02-24","terms":{"drone":"ドローン"}},
+  "4021":{"issuer":"日産化学","doc":"S100YIML","filed":"2026-06-24","research":{"ai":"機械学習","optic":"光電融合","drone":"ドローン","battery":"リチウムイオン電池","solar":"ペロブスカイト太陽電池"},"terms":{"chip":"半導体材料"}},
+  "4022":{"issuer":"ラサ工業","doc":"S100YD99","filed":"2026-06-22","research":{"chip":"半導体関連","battery":"リチウムイオン電池"},"terms":{}},
+  "4023":{"issuer":"クレハ","doc":"S100YFHO","filed":"2026-06-22","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "4027":{"issuer":"テイカ","doc":"S100YHFP","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "4028":{"issuer":"石原産業","doc":"S100YIFO","filed":"2026-06-24","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "4041":{"issuer":"日本曹達","doc":"S100YJKO","filed":"2026-06-25","research":{"ai":"生成AI","chip":"半導体"},"terms":{}},
+  "4042":{"issuer":"東ソー","doc":"S100YE5Q","filed":"2026-06-24","research":{"ai":"機械学習","chip":"半導体の製造","battery":"二次電池"},"terms":{}},
+  "4043":{"issuer":"トクヤマ","doc":"S100YDQ3","filed":"2026-06-19","research":{"ai":"AI","chip":"半導体","optic":"光電融合"},"terms":{}},
+  "4044":{"issuer":"セントラル硝子","doc":"S100YGND","filed":"2026-06-22","terms":{"chip":"半導体","battery":"リチウムイオン電池"}},
+  "4045":{"issuer":"東亞合成","doc":"S100XTI8","filed":"2026-03-25","research":{"ai":"生成AI","chip":"半導体","battery":"二次電池"},"terms":{}},
+  "4046":{"issuer":"大阪ソーダ","doc":"S100YKCT","filed":"2026-06-25","research":{"battery":"全固体電池"},"terms":{}},
+  "4047":{"issuer":"関東電化工業","doc":"S100YJCK","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体材料","battery":"リチウムイオン二次電池"},"terms":{}},
+  "4052":{"issuer":"フィーチャ","doc":"S100Z1RU","filed":"2026-09-28","terms":{"ai":"機械学習"}},
+  "4053":{"issuer":"Sun Asterisk","doc":"S100XTX9","filed":"2026-03-25","research":{"security":"サイバーセキュリティー"},"terms":{"ai":"AI"}},
+  "4054":{"issuer":"日本情報クリエイト","doc":"S100Z492","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "4055":{"issuer":"ティアンドエスグループ","doc":"S100XD2T","filed":"2025-12-25","research":{"space":"宇宙航空研究開発機構"},"terms":{"ai":"AI","chip":"半導体"}},
+  "4056":{"issuer":"ニューラルグループ","doc":"S100XV3Y","filed":"2026-03-30","terms":{"ai":"AI","dc":"データセンター"}},
+  "4057":{"issuer":"インターファクトリー","doc":"S100YXG0","filed":"2026-08-19","terms":{"ai":"AI"}},
+  "4059":{"issuer":"まぐまぐ","doc":"S100ZOQU","filed":"2026-12-17","terms":{"ai":"AI"}},
+  "4060":{"issuer":"rakumo","doc":"S100XUZC","filed":"2026-03-27","terms":{"ai":"生成AI"}},
+  "4061":{"issuer":"デンカ","doc":"S100YCU0","filed":"2026-06-17","research":{"battery":"リチウムイオン二次電池"},"terms":{"chip":"半導体"}},
+  "4062":{"issuer":"イビデン","doc":"S100YC4B","filed":"2026-06-18","research":{"ai":"AI","chip":"半導体関連","dc":"データセンター"},"terms":{}},
+  "4063":{"issuer":"信越化学工業","doc":"S100YE9I","filed":"2026-06-19","research":{"dc":"データセンター","optic":"光ファイバー"},"terms":{"chip":"半導体"}},
+  "4064":{"issuer":"日本カーバイド工業","doc":"S100YJLD","filed":"2026-06-25","terms":{"chip":"半導体用"}},
+  "4068":{"issuer":"ベイシス","doc":"S100Z3RZ","filed":"2026-09-24","terms":{"ai":"AI"}},
+  "4069":{"issuer":"BlueMeme","doc":"S100Z5HJ","filed":"2026-09-30","research":{"quantum":"量子コンピュータ"},"terms":{"ai":"AI"}},
+  "4071":{"issuer":"プラスアルファ・コンサルティング","doc":"S100XD0A","filed":"2025-12-25","terms":{"ai":"AI"}},
+  "4072":{"issuer":"電算システムホールディングス","doc":"S100XSJW","filed":"2026-03-24","terms":{"ai":"生成AI","dc":"データセンター"}},
+  "4073":{"issuer":"ジィ・シィ企画","doc":"S100Z2TG","filed":"2026-09-18","terms":{"dc":"データセンター"}},
+  "4074":{"issuer":"ラキール","doc":"S100XUN1","filed":"2026-03-26","terms":{"ai":"AI","dc":"データセンター"}},
+  "4075":{"issuer":"ブレインズテクノロジー","doc":"S100ZA4Q","filed":"2026-10-27","research":{"robot":"ヒューマノイド"},"terms":{"ai":"AI"}},
+  "4076":{"issuer":"シイエヌエス","doc":"S100YYRG","filed":"2026-08-26","terms":{"ai":"AI"}},
+  "4078":{"issuer":"堺化学工業","doc":"S100YICQ","filed":"2026-06-24","research":{"ai":"生成AI"},"terms":{}},
+  "4082":{"issuer":"第一稀元素化学工業","doc":"S100Y9OW","filed":"2026-06-15","research":{"solar":"ペロブスカイト太陽電池"},"terms":{"chip":"半導体","battery":"二次電池"}},
+  "4088":{"issuer":"エア・ウォーター","doc":"S100YTII","filed":"2026-07-31","research":{"chip":"半導体","dc":"データセンター","battery":"二次電池"},"terms":{}},
+  "4091":{"issuer":"日本酸素ホールディングス","doc":"S100YB9P","filed":"2026-06-15","research":{"chip":"半導体製造"},"terms":{}},
+  "4092":{"issuer":"日本化学工業","doc":"S100YJUC","filed":"2026-06-25","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "4093":{"issuer":"東邦アセチレン","doc":"S100YL3N","filed":"2026-06-25","terms":{"chip":"半導体製造"}},
+  "4094":{"issuer":"日本化学産業","doc":"S100YH9F","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体","battery":"二次電池"},"terms":{}},
+  "4099":{"issuer":"四国化成ホールディングス","doc":"S100XSPO","filed":"2026-03-24","research":{"chip":"半導体"},"terms":{}},
+  "4100":{"issuer":"戸田工業","doc":"S100YIHV","filed":"2026-06-24","research":{"chip":"半導体パッケージ"},"terms":{"battery":"リチウムイオン電池"}},
+  "4107":{"issuer":"伊勢化学工業","doc":"S100XT8H","filed":"2026-03-27","research":{"chip":"半導体"},"terms":{}},
+  "4109":{"issuer":"ステラ ケミファ","doc":"S100YDCE","filed":"2026-06-18","research":{"battery":"リチウムイオン二次電池"},"terms":{"chip":"半導体デバイス"}},
+  "4112":{"issuer":"保土谷化学工業","doc":"S100YGIX","filed":"2026-06-22","research":{"chip":"半導体","solar":"ペロブスカイト型太陽電池"},"terms":{}},
+  "4114":{"issuer":"日本触媒","doc":"S100YBP7","filed":"2026-06-17","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "4116":{"issuer":"大日精化工業","doc":"S100YGML","filed":"2026-06-25","research":{"chip":"半導体関連"},"terms":{}},
+  "4118":{"issuer":"カネカ","doc":"S100YIFD","filed":"2026-06-24","terms":{"ai":"AI","battery":"蓄電池"}},
+  "4119":{"issuer":"日本ピグメントホールディングス","doc":"S100YGDM","filed":"2026-06-26","research":{"chip":"半導体向け"},"terms":{}},
+  "4124":{"issuer":"大阪油化工業","doc":"S100ZOI2","filed":"2026-12-17","terms":{"space":"宇宙産業"}},
+  "4125":{"issuer":"三和油化工業","doc":"S100YEHE","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "4166":{"issuer":"かっこ","doc":"S100XTRE","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "4167":{"issuer":"ココペリ","doc":"S100YKE7","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "4168":{"issuer":"ヤプリ","doc":"S100XVB7","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "4169":{"issuer":"ENECHANGE","doc":"S100YGHR","filed":"2026-06-22","terms":{"ai":"AI","power":"電力系統"}},
+  "4170":{"issuer":"Kaizen Platform","doc":"S100XSOQ","filed":"2026-03-30","terms":{"ai":"生成AI"}},
+  "4172":{"issuer":"Hiクラテス","doc":"S100XCQ7","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "4176":{"issuer":"ココナラ","doc":"S100ZIZM","filed":"2026-11-19","terms":{"ai":"AI"}},
+  "4179":{"issuer":"ジーネクスト","doc":"S100YIOX","filed":"2026-06-25","terms":{"ai":"生成AI"}},
+  "4180":{"issuer":"Appier Group","doc":"S100XTNG","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "4182":{"issuer":"三菱瓦斯化学","doc":"S100YEUU","filed":"2026-06-22","research":{"ai":"機械学習","chip":"半導体製造","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "4183":{"issuer":"三井化学","doc":"S100YGUI","filed":"2026-06-22","research":{"ai":"生成AI"},"terms":{"chip":"半導体","battery":"リチウムイオン電池"}},
+  "4186":{"issuer":"東京応化工業","doc":"S100XT0N","filed":"2026-03-24","research":{"ai":"生成AI","chip":"半導体"},"terms":{}},
+  "4187":{"issuer":"大阪有機化学工業","doc":"S100XLS3","filed":"2026-02-24","terms":{"chip":"半導体向け"}},
+  "4188":{"issuer":"三菱ケミカルグループ","doc":"S100YFSR","filed":"2026-06-22","research":{"chip":"半導体製造","optic":"光通信","space":"衛星通信","drone":"ドローン"},"terms":{}},
+  "4189":{"issuer":"KHネオケム","doc":"S100XT28","filed":"2026-03-25","terms":{"chip":"半導体"}},
+  "4192":{"issuer":"スパイダープラス","doc":"S100XT30","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "4193":{"issuer":"ファブリカホールディングス","doc":"S100YK86","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "4194":{"issuer":"ビジョナル","doc":"S100Z8ZJ","filed":"2026-10-21","terms":{"ai":"生成AI"}},
+  "4198":{"issuer":"テンダ","doc":"S100YXP8","filed":"2026-08-26","terms":{"ai":"AI"}},
+  "4199":{"issuer":"ワンダープラネット","doc":"S100ZJG5","filed":"2026-11-24","terms":{"ai":"生成AI"}},
+  "4202":{"issuer":"ダイセル","doc":"S100YBO0","filed":"2026-06-17","research":{"ai":"生成AI","chip":"半導体","battery":"蓄電池"},"terms":{}},
+  "4203":{"issuer":"住友ベークライト","doc":"S100YE8L","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"chip":"半導体関連"}},
+  "4204":{"issuer":"積水化学工業","doc":"S100YBAY","filed":"2026-06-12","research":{"solar":"ペロブスカイト太陽電池"},"terms":{"chip":"半導体材料","battery":"リチウムイオン電池"}},
+  "4205":{"issuer":"日本ゼオン","doc":"S100YJ12","filed":"2026-06-25","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "4208":{"issuer":"UBE","doc":"S100YD42","filed":"2026-06-18","terms":{"battery":"リチウムイオン電池"}},
+  "4216":{"issuer":"旭有機材","doc":"S100YDDN","filed":"2026-06-17","research":{"chip":"半導体製造装置"},"terms":{}},
+  "4220":{"issuer":"リケンテクノス","doc":"S100Y9PN","filed":"2026-06-10","research":{"chip":"半導体"},"terms":{}},
+  "4221":{"issuer":"大倉工業","doc":"S100XSNI","filed":"2026-03-23","research":{"robot":"手術支援ロボット"},"terms":{}},
+  "4222":{"issuer":"児玉化学工業","doc":"S100YLN8","filed":"2026-06-26","research":{"chip":"半導体"},"terms":{}},
+  "4224":{"issuer":"ロンシール工業","doc":"S100YGGD","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "4229":{"issuer":"群栄化学工業","doc":"S100YD30","filed":"2026-06-19","research":{"chip":"半導体"},"terms":{}},
+  "4231":{"issuer":"タイガースポリマー","doc":"S100YK4M","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "4234":{"issuer":"サンエー化研","doc":"S100YK61","filed":"2026-06-25","research":{"chip":"半導体"},"terms":{}},
+  "4237":{"issuer":"フジプレアム","doc":"S100YH1C","filed":"2026-06-23","research":{"space":"宇宙空間","solar":"ペロブスカイト太陽電池"},"terms":{"chip":"半導体関連"}},
+  "4238":{"issuer":"ミライアル","doc":"S100Y0E4","filed":"2026-04-22","research":{"ai":"AI"},"terms":{"chip":"シリコンウェーハ"}},
+  "4241":{"issuer":"アテクト","doc":"S100YDEW","filed":"2026-06-23","terms":{"chip":"半導体"}},
+  "4242":{"issuer":"タカギセイコー","doc":"S100YGHA","filed":"2026-06-22","terms":{"robot":"搬送ロボット"}},
+  "4245":{"issuer":"ダイキアクシス","doc":"S100XU1D","filed":"2026-03-26","terms":{"dc":"データセンター"}},
+  "4247":{"issuer":"ポバール興業","doc":"S100YK0F","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "4249":{"issuer":"森六","doc":"S100YE00","filed":"2026-06-18","terms":{"chip":"半導体材料","battery":"リチウムイオン電池"}},
+  "4258":{"issuer":"網屋","doc":"S100XTTR","filed":"2026-03-25","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "4259":{"issuer":"エクサウィザーズ","doc":"S100YFZ6","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "4261":{"issuer":"アジアクエスト","doc":"S100XVLI","filed":"2026-03-31","terms":{"ai":"AI"}},
+  "4263":{"issuer":"サスメド","doc":"S100Z4GF","filed":"2026-09-29","terms":{"ai":"機械学習"}},
+  "4264":{"issuer":"セキュア","doc":"S100XTNP","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "4265":{"issuer":"Institution for a Global Society","doc":"S100YIQZ","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "4270":{"issuer":"BeeX","doc":"S100Y5VS","filed":"2026-05-25","terms":{"ai":"機械学習"}},
+  "4272":{"issuer":"日本化薬","doc":"S100YD4R","filed":"2026-06-19","research":{"ai":"AI","drone":"ドローン"},"terms":{"chip":"半導体用"}},
+  "4274":{"issuer":"細谷火工","doc":"S100YJCX","filed":"2026-06-25","research":{"space":"人工衛星"},"terms":{}},
+  "4275":{"issuer":"カーリット","doc":"S100YIGR","filed":"2026-06-24","research":{"defense":"防衛分野"},"terms":{"chip":"シリコンウェーハ"}},
+  "4284":{"issuer":"ソルクシーズ","doc":"S100XRPQ","filed":"2026-03-25","terms":{"ai":"生成AI","chip":"半導体","defense":"防衛分野","auto":"自動運転技術"}},
+  "4288":{"issuer":"アズジェント","doc":"S100YGM0","filed":"2026-06-24","terms":{"security":"ネットワークセキュリティ"}},
+  "4293":{"issuer":"セプテーニ・ホールディングス","doc":"S100XT7F","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "4299":{"issuer":"ハイマックス","doc":"S100YC5V","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "4307":{"issuer":"野村総合研究所","doc":"S100YBM8","filed":"2026-06-15","research":{"ai":"AI"},"terms":{"dc":"データセンター"}},
+  "4308":{"issuer":"Jストリーム","doc":"S100YH2T","filed":"2026-06-23","terms":{"ai":"AI","dc":"データセンター"}},
+  "4323":{"issuer":"日本システム技術","doc":"S100YI5H","filed":"2026-06-24","terms":{"ai":"生成AI"}},
+  "4326":{"issuer":"インテージホールディングス","doc":"S100Z39P","filed":"2026-09-24","terms":{"ai":"人工知能","dc":"データセンター"}},
+  "4344":{"issuer":"ソースネクスト","doc":"S100XSUV","filed":"2026-03-24","terms":{"ai":"AI","security":"エンドポイントセキュリティ"}},
+  "4347":{"issuer":"ブロードメディア","doc":"S100YK4A","filed":"2026-06-25","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "4360":{"issuer":"マナック・ケミカル・パートナーズ","doc":"S100YGOW","filed":"2026-06-26","terms":{"chip":"半導体"}},
+  "4362":{"issuer":"日本精化","doc":"S100YCCG","filed":"2026-06-17","research":{"solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "4366":{"issuer":"ダイトーケミックス","doc":"S100YGAU","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体","dc":"データセンター"},"terms":{}},
+  "4368":{"issuer":"扶桑化学工業","doc":"S100YEIS","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "4369":{"issuer":"トリケミカル研究所","doc":"S100XYYG","filed":"2026-04-24","terms":{"chip":"半導体","optic":"光ファイバー"}},
+  "4370":{"issuer":"モビルス","doc":"S100ZJVK","filed":"2026-11-26","terms":{"ai":"AI"}},
+  "4371":{"issuer":"コアコンセプト・テクノロジー","doc":"S100XUXC","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "4372":{"issuer":"ユミルリンク","doc":"S100XS86","filed":"2026-03-25","terms":{"dc":"データセンター","security":"不正アクセス対策"}},
+  "4373":{"issuer":"シンプレクス・ホールディングス","doc":"S100YARY","filed":"2026-06-11","terms":{"ai":"AI"}},
+  "4375":{"issuer":"セーフィー","doc":"S100XUXF","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "4376":{"issuer":"くふうカンパニーホールディングス","doc":"S100XC6R","filed":"2025-12-22","research":{"ai":"AI"},"terms":{}},
+  "4377":{"issuer":"ワンキャリア","doc":"S100XUP3","filed":"2026-03-27","terms":{"ai":"生成AI"}},
+  "4378":{"issuer":"CINC","doc":"S100XHNB","filed":"2026-01-28","terms":{"ai":"AI"}},
+  "4379":{"issuer":"Photosynth","doc":"S100XV3D","filed":"2026-03-27","terms":{"ai":"フィジカルAI"}},
+  "4381":{"issuer":"ビープラッツ","doc":"S100YDPE","filed":"2026-06-18","terms":{"ai":"生成AI"}},
+  "4382":{"issuer":"HEROZ","doc":"S100YS1Z","filed":"2026-07-23","terms":{"ai":"AI","dc":"データセンター","security":"ネットワークセキュリティ"}},
+  "4385":{"issuer":"メルカリ","doc":"S100Z2BE","filed":"2026-09-17","research":{"robot":"ロボティクス"},"terms":{"ai":"AI"}},
+  "4386":{"issuer":"SIGグループ","doc":"S100YH0Q","filed":"2026-06-24","terms":{"ai":"AI","chip":"半導体製造装置","dc":"データセンター","security":"サイバーセキュリティ"}},
+  "4387":{"issuer":"ZUU","doc":"S100YKM3","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "4388":{"issuer":"エーアイ","doc":"S100YGJY","filed":"2026-06-22","terms":{"ai":"深層学習"}},
+  "4389":{"issuer":"プロパティデータバンク","doc":"S100YHXO","filed":"2026-06-23","terms":{"ai":"AI","dc":"データセンター"}},
+  "4390":{"issuer":"IPS","doc":"S100YBB2","filed":"2026-06-12","terms":{"dc":"データセンター"}},
+  "4392":{"issuer":"FIG","doc":"S100XUAL","filed":"2026-03-27","terms":{"robot":"搬送ロボット","chip":"半導体","drone":"無人飛行機"}},
+  "4394":{"issuer":"エクスモーション","doc":"S100XN3A","filed":"2026-02-25","terms":{"ai":"生成AI"}},
+  "4395":{"issuer":"アクリート","doc":"S100XUCA","filed":"2026-03-26","terms":{"ai":"AI","quantum":"量子計算機"}},
+  "4396":{"issuer":"システムサポートホールディングス","doc":"S100Z429","filed":"2026-09-25","terms":{"ai":"AI","dc":"データセンター"}},
+  "4397":{"issuer":"チームスピリット","doc":"S100ZJO4","filed":"2026-11-25","terms":{"ai":"AI"}},
+  "4398":{"issuer":"ブロードバンドセキュリティ","doc":"S100Z33X","filed":"2026-09-18","terms":{"dc":"データセンター","security":"脆弱性診断"}},
+  "4401":{"issuer":"ADEKA","doc":"S100YBCU","filed":"2026-06-15","research":{"ai":"AI","drone":"無人航空機","battery":"リチウムイオン電池"},"terms":{"chip":"半導体材料"}},
+  "4403":{"issuer":"日油","doc":"S100YI3F","filed":"2026-06-25","research":{"chip":"半導体用"},"terms":{"defense":"防衛関連"}},
+  "4406":{"issuer":"新日本理化","doc":"S100YGXD","filed":"2026-06-23","research":{"ai":"生成AI","chip":"半導体用","dc":"データセンター"},"terms":{}},
+  "4409":{"issuer":"東邦化学工業","doc":"S100YGU8","filed":"2026-06-24","research":{"chip":"半導体向け"},"terms":{}},
+  "4410":{"issuer":"ハリマ化成グループ","doc":"S100YEIE","filed":"2026-06-25","research":{"ai":"機械学習","dc":"データセンター","battery":"二次電池"},"terms":{"chip":"半導体"}},
+  "4412":{"issuer":"サイエンスアーツ","doc":"S100ZJON","filed":"2026-11-25","terms":{"ai":"AI"}},
+  "4413":{"issuer":"ボードルア","doc":"S100Y6J0","filed":"2026-05-27","terms":{"ai":"AI"}},
+  "4414":{"issuer":"フレクト","doc":"S100YG80","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "4415":{"issuer":"ブロードエンタープライズ","doc":"S100XSGS","filed":"2026-03-23","research":{"ai":"AI"},"terms":{}},
+  "4416":{"issuer":"True Data","doc":"S100YI9P","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "4417":{"issuer":"グローバルセキュリティエキスパート","doc":"S100YFEX","filed":"2026-06-24","terms":{"security":"サイバーセキュリティ"}},
+  "4418":{"issuer":"JDSC","doc":"S100Z461","filed":"2026-09-25","terms":{"ai":"AI"}},
+  "4419":{"issuer":"Finatextホールディングス","doc":"S100YHUU","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "4420":{"issuer":"イーソル","doc":"S100XV6D","filed":"2026-03-30","research":{"ai":"AI"},"terms":{}},
+  "4422":{"issuer":"VALUENEX","doc":"S100Z9YZ","filed":"2026-10-27","terms":{"ai":"AI"}},
+  "4425":{"issuer":"Kudan","doc":"S100YIKS","filed":"2026-06-26","terms":{"ai":"AI","robot":"ロボティクス","chip":"半導体"}},
+  "4427":{"issuer":"EduLab","doc":"S100XCYG","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "4428":{"issuer":"シノプス","doc":"S100XUCN","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "4429":{"issuer":"リックソフト","doc":"S100Y6L5","filed":"2026-05-27","terms":{"ai":"AI"}},
+  "4430":{"issuer":"東海ソフト","doc":"S100YYUD","filed":"2026-08-27","terms":{"ai":"生成AI","chip":"半導体製造装置"}},
+  "4431":{"issuer":"スマレジ","doc":"S100YSPI","filed":"2026-07-28","terms":{"ai":"AI"}},
+  "4432":{"issuer":"ウイングアーク1st","doc":"S100Y628","filed":"2026-05-25","terms":{"ai":"AI"}},
+  "4434":{"issuer":"サーバーワークス","doc":"S100Y5TF","filed":"2026-05-25","terms":{"ai":"AI","robot":"ロボティクス"}},
+  "4436":{"issuer":"ミンカブ・ジ・インフォノイド","doc":"S100YJON","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "4439":{"issuer":"東名","doc":"S100ZJIR","filed":"2026-11-24","terms":{"power":"送配電","battery":"蓄電池"}},
+  "4440":{"issuer":"ヴィッツ","doc":"S100ZIIZ","filed":"2026-11-24","research":{"auto":"自動運転サービス"},"terms":{"ai":"AI","robot":"協働ロボット","chip":"半導体検査","security":"サイバーセキュリティ"}},
+  "4441":{"issuer":"トビラシステムズ","doc":"S100XH6J","filed":"2026-01-26","terms":{"ai":"機械学習"}},
+  "4442":{"issuer":"バルテス・ホールディングス","doc":"S100YE1A","filed":"2026-06-23","terms":{"ai":"AI","security":"脆弱性診断"}},
+  "4443":{"issuer":"Sansan","doc":"S100YXFQ","filed":"2026-08-19","terms":{"ai":"AI"}},
+  "4444":{"issuer":"インフォネットグループ","doc":"S100YLDD","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "4445":{"issuer":"リビン・テクノロジーズ","doc":"S100XDJI","filed":"2025-12-26","terms":{"ai":"AI"}},
+  "4446":{"issuer":"Link-Uグループ","doc":"S100ZA5J","filed":"2026-10-28","terms":{"ai":"AI","dc":"データセンター"}},
+  "4447":{"issuer":"ピー・ビーシステムズ","doc":"S100XCY2","filed":"2025-12-24","terms":{"ai":"生成AI","drone":"ドローン","security":"サイバーセキュリティ"}},
+  "4448":{"issuer":"kubell","doc":"S100XSJP","filed":"2026-03-23","terms":{"ai":"AI"}},
+  "4450":{"issuer":"パワーソリューションズ","doc":"S100XU6D","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "4452":{"issuer":"花王","doc":"S100XT6G","filed":"2026-03-25","research":{"chip":"半導体用"},"terms":{}},
+  "4461":{"issuer":"第一工業製薬","doc":"S100YCSC","filed":"2026-06-19","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "4462":{"issuer":"石原ケミカル","doc":"S100YHRO","filed":"2026-06-24","terms":{"chip":"半導体"}},
+  "4463":{"issuer":"日華化学","doc":"S100XTLN","filed":"2026-03-25","research":{"chip":"半導体"},"terms":{}},
+  "4464":{"issuer":"ソフト99コーポレーション","doc":"S100YKEL","filed":"2026-06-25","research":{"chip":"半導体用"},"terms":{}},
+  "4471":{"issuer":"三洋化成工業","doc":"S100YC0P","filed":"2026-06-16","research":{"ai":"AI","space":"宇宙分野"},"terms":{"chip":"半導体関連"}},
+  "4475":{"issuer":"HENNGE","doc":"S100XCC9","filed":"2025-12-24","terms":{"security":"標的型攻撃対策"}},
+  "4476":{"issuer":"AI CROSS","doc":"S100XUJV","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "4478":{"issuer":"フリー","doc":"S100Z4LO","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "4479":{"issuer":"マクアケ","doc":"S100ZNV3","filed":"2026-12-15","terms":{"ai":"AI"}},
+  "4480":{"issuer":"メドレー","doc":"S100XUX3","filed":"2026-03-27","terms":{"ai":"生成AI"}},
+  "4483":{"issuer":"JMDC","doc":"S100YJCA","filed":"2026-06-24","research":{"ai":"ディープラーニング"},"terms":{}},
+  "4484":{"issuer":"ランサーズ","doc":"S100YFEP","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "4488":{"issuer":"AI inside","doc":"S100YJYU","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "4491":{"issuer":"コンピューターマネージメント","doc":"S100YGM1","filed":"2026-06-24","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "4492":{"issuer":"ゼネテック","doc":"S100YJQM","filed":"2026-06-25","terms":{"ai":"AI","robot":"産業用ロボット","chip":"半導体製造装置","auto":"自動運転システム"}},
+  "4493":{"issuer":"サイバーセキュリティクラウド","doc":"S100XTY6","filed":"2026-03-25","terms":{"ai":"AI","robot":"ロボティクス","security":"サイバーセキュリティ"}},
+  "4495":{"issuer":"アイキューブドシステムズ","doc":"S100Z39X","filed":"2026-09-25","terms":{"security":"サイバーセキュリティ"}},
+  "4496":{"issuer":"コマースOneホールディングス","doc":"S100YHS5","filed":"2026-06-24","terms":{"ai":"生成AI"}},
+  "4498":{"issuer":"サイバートラスト","doc":"S100YI8R","filed":"2026-06-23","research":{"ai":"AI","quantum":"量子計算機"},"terms":{}},
+  "4499":{"issuer":"Speee","doc":"S100XC4C","filed":"2025-12-22","terms":{"ai":"AI"}},
+  "4502":{"issuer":"武田薬品工業","doc":"S100YB5L","filed":"2026-06-17","terms":{"ai":"人工知能"}},
+  "4507":{"issuer":"塩野義製薬","doc":"S100YF57","filed":"2026-06-19","research":{"ai":"AI","quantum":"量子コンピュータ"},"terms":{}},
+  "4523":{"issuer":"エーザイ","doc":"S100YB05","filed":"2026-06-12","research":{"ai":"AI"},"terms":{}},
+  "4540":{"issuer":"ツムラ","doc":"S100YFC1","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "4543":{"issuer":"テルモ","doc":"S100YGMG","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "4544":{"issuer":"H.U.グループホールディングス","doc":"S100YB46","filed":"2026-06-15","research":{"ai":"AI","robot":"ロボティクス"},"terms":{}},
+  "4564":{"issuer":"オンコセラピー・サイエンス","doc":"S100YHRD","filed":"2026-06-23","research":{"ai":"人工知能"},"terms":{}},
+  "4565":{"issuer":"ネクセラファーマ","doc":"S100XTYN","filed":"2026-03-25","research":{"ai":"AI"},"terms":{}},
+  "4588":{"issuer":"オンコリスバイオファーマ","doc":"S100XTMG","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "4591":{"issuer":"リボミック","doc":"S100YF0X","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "4612":{"issuer":"日本ペイントホールディングス","doc":"S100XU2S","filed":"2026-03-26","research":{"ai":"人工知能"},"terms":{}},
+  "4613":{"issuer":"関西ペイント","doc":"S100YHKQ","filed":"2026-06-23","research":{"battery":"二次電池"},"terms":{}},
+  "4617":{"issuer":"中国塗料","doc":"S100YGSJ","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "4620":{"issuer":"藤倉化成","doc":"S100YJ15","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "4626":{"issuer":"太陽ホールディングス","doc":"S100YBLG","filed":"2026-06-16","research":{"ai":"AI","dc":"データセンター","space":"衛星通信"},"terms":{"chip":"半導体パッケージ"}},
+  "4628":{"issuer":"エスケー化研","doc":"S100YJ5K","filed":"2026-06-25","research":{"ai":"生成AI","dc":"データセンター"},"terms":{}},
+  "4631":{"issuer":"DIC","doc":"S100XS2N","filed":"2026-03-23","research":{"ai":"AI","drone":"ドローン","battery":"リチウムイオン電池"},"terms":{}},
+  "4634":{"issuer":"artience","doc":"S100XRLA","filed":"2026-03-19","research":{"ai":"生成AI","chip":"半導体向け","solar":"ペロブスカイト太陽電池"},"terms":{"battery":"リチウムイオン電池"}},
+  "4641":{"issuer":"アルプス技研","doc":"S100XTGN","filed":"2026-03-25","research":{"robot":"ロボットの開発"},"terms":{}},
+  "4651":{"issuer":"サニックスホールディングス","doc":"S100YKAR","filed":"2026-06-25","terms":{"battery":"蓄電池"}},
+  "4657":{"issuer":"環境管理センター","doc":"S100Z45G","filed":"2026-09-28","research":{"ai":"AI","robot":"ロボットの開発"},"terms":{}},
+  "4662":{"issuer":"フォーカスシステムズ","doc":"S100YFP2","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "4664":{"issuer":"アール・エス・シー","doc":"S100YIKA","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "4667":{"issuer":"アイサンテクノロジー","doc":"S100YBI7","filed":"2026-06-30","terms":{"auto":"自動運転システム"}},
+  "4674":{"issuer":"クレスコ","doc":"S100YDHC","filed":"2026-06-18","terms":{"ai":"AI"}},
+  "4676":{"issuer":"フジ・メディア・ホールディングス","doc":"S100YHYX","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "4685":{"issuer":"菱友システムズ","doc":"S100YH80","filed":"2026-06-23","research":{"ai":"生成AI"},"terms":{}},
+  "4687":{"issuer":"TDCソフト","doc":"S100YH3J","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "4689":{"issuer":"LINEヤフー","doc":"S100YBXD","filed":"2026-06-18","terms":{"ai":"AI"}},
+  "4707":{"issuer":"キタック","doc":"S100XFRF","filed":"2026-01-19","research":{"ai":"AI"},"terms":{}},
+  "4709":{"issuer":"IDホールディングス","doc":"S100Y7D7","filed":"2026-05-29","research":{"ai":"AI","robot":"ロボティクス"},"terms":{"security":"サイバーセキュリティ"}},
+  "4722":{"issuer":"フューチャー","doc":"S100XTFP","filed":"2026-03-25","research":{"ai":"AI"},"terms":{}},
+  "4725":{"issuer":"CAC Holdings","doc":"S100XSXA","filed":"2026-03-25","research":{"ai":"AI"},"terms":{}},
+  "4728":{"issuer":"トーセ","doc":"S100ZIUS","filed":"2026-11-19","research":{"ai":"AI"},"terms":{}},
+  "4733":{"issuer":"オービックビジネスコンサルタント","doc":"S100YD49","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "4736":{"issuer":"日本ラッド","doc":"S100YGDA","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "4743":{"issuer":"アイティフォー","doc":"S100YAUM","filed":"2026-06-12","research":{"ai":"生成AI"},"terms":{}},
+  "4751":{"issuer":"サイバーエージェント","doc":"S100XCU9","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "4755":{"issuer":"楽天グループ","doc":"S100XTNW","filed":"2026-03-26","research":{"ai":"AI"},"terms":{}},
+  "4761":{"issuer":"さくらケーシーエス","doc":"S100YEEF","filed":"2026-06-19","research":{"ai":"AI"},"terms":{"dc":"データセンター"}},
+  "4763":{"issuer":"クリーク・アンド・リバー社","doc":"S100Y6IG","filed":"2026-05-26","terms":{"ai":"AI"}},
+  "4768":{"issuer":"大塚商会","doc":"S100XU0X","filed":"2026-03-26","research":{"ai":"AI"},"terms":{}},
+  "4771":{"issuer":"エフアンドエム","doc":"S100YIXJ","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "4777":{"issuer":"ガーラ","doc":"S100XVK0","filed":"2026-03-30","research":{"ai":"AI"},"terms":{}},
+  "4811":{"issuer":"ドリーム・アーツ","doc":"S100XUWD","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "4813":{"issuer":"ACCESS","doc":"S100Y070","filed":"2026-04-28","research":{"ai":"AI"},"terms":{}},
+  "4814":{"issuer":"ネクストウェア","doc":"S100YN09","filed":"2026-06-29","research":{"drone":"ドローン","security":"ランサムウェア対策"},"terms":{"ai":"AI"}},
+  "4820":{"issuer":"イーエムシステムズ","doc":"S100XUIK","filed":"2026-03-26","research":{"ai":"AI"},"terms":{}},
+  "4825":{"issuer":"ウェザーニューズ","doc":"S100YXMM","filed":"2026-08-20","research":{"ai":"AI"},"terms":{}},
+  "4826":{"issuer":"CIJ","doc":"S100Z2CK","filed":"2026-09-16","research":{"ai":"AI"},"terms":{}},
+  "4828":{"issuer":"ビジネスエンジニアリング","doc":"S100YD7D","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "4832":{"issuer":"JFEシステムズ","doc":"S100YCWP","filed":"2026-06-17","research":{"ai":"生成AI"},"terms":{}},
+  "4839":{"issuer":"WOWOW","doc":"S100YDWH","filed":"2026-06-18","terms":{"space":"通信衛星"}},
+  "4847":{"issuer":"インテリジェント ウェイブ","doc":"S100Z2KC","filed":"2026-09-18","terms":{"security":"サイバーセキュリティ"}},
+  "4889":{"issuer":"レナサイエンス","doc":"S100YGXR","filed":"2026-06-23","terms":{"ai":"人工知能","optic":"光ファイバー"}},
+  "4892":{"issuer":"サイフューズ","doc":"S100XV4M","filed":"2026-03-27","research":{"robot":"ロボティクス"},"terms":{}},
+  "4901":{"issuer":"富士フイルムホールディングス","doc":"S100YIBH","filed":"2026-06-24","research":{"ai":"AI","robot":"産業用ロボット","dc":"データセンター"},"terms":{"chip":"半導体材料"}},
+  "4902":{"issuer":"コニカミノルタ","doc":"S100YB93","filed":"2026-06-12","research":{"ai":"AI","chip":"半導体製造装置","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "4912":{"issuer":"ライオン","doc":"S100XU1E","filed":"2026-03-26","research":{"ai":"生成AI","chip":"半導体","power":"変圧器","battery":"二次電池"},"terms":{}},
+  "4914":{"issuer":"高砂香料工業","doc":"S100YGT4","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "4922":{"issuer":"コーセーホールディングス","doc":"S100XSUW","filed":"2026-03-24","research":{"quantum":"量子コンピュータ"},"terms":{}},
+  "4928":{"issuer":"ノエビアホールディングス","doc":"S100ZMCE","filed":"2026-12-08","research":{"ai":"AI"},"terms":{}},
+  "4960":{"issuer":"ケミプロ化成","doc":"S100YIYR","filed":"2026-06-25","research":{"solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "4966":{"issuer":"上村工業","doc":"S100YIOW","filed":"2026-06-24","research":{"chip":"半導体パッケージ"},"terms":{}},
+  "4968":{"issuer":"荒川化学工業","doc":"S100YF3H","filed":"2026-06-23","research":{"ai":"生成AI","chip":"半導体","dc":"データセンター","battery":"リチウムイオン二次電池"},"terms":{}},
+  "4970":{"issuer":"東洋合成工業","doc":"S100YGHH","filed":"2026-06-23","research":{"chip":"半導体"},"terms":{}},
+  "4971":{"issuer":"メック","doc":"S100XRJV","filed":"2026-03-23","terms":{"ai":"AI","chip":"半導体パッケージ"}},
+  "4973":{"issuer":"日本高純度化学","doc":"S100YD8M","filed":"2026-06-17","terms":{"ai":"AI","chip":"半導体パッケージ","space":"人工衛星"}},
+  "4975":{"issuer":"JCU","doc":"S100YIEL","filed":"2026-06-24","research":{"ai":"AI"},"terms":{"chip":"半導体用"}},
+  "4978":{"issuer":"リプロセル","doc":"S100YLVF","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "4979":{"issuer":"OATアグリオ","doc":"S100XSHI","filed":"2026-03-24","research":{"ai":"AI"},"terms":{}},
+  "4980":{"issuer":"デクセリアルズ","doc":"S100YGAR","filed":"2026-06-22","terms":{"ai":"生成AI","chip":"半導体","dc":"データセンター","optic":"光通信用","battery":"リチウムイオン二次電池"}},
+  "4985":{"issuer":"アース製薬","doc":"S100XSLS","filed":"2026-03-24","research":{"ai":"AI"},"terms":{}},
+  "4992":{"issuer":"北興化学工業","doc":"S100XMF0","filed":"2026-02-20","research":{"drone":"ドローン"},"terms":{}},
+  "4996":{"issuer":"クミアイ化学工業","doc":"S100XH23","filed":"2026-01-27","research":{"ai":"AI","chip":"半導体材料","drone":"ドローン"},"terms":{}},
+  "4997":{"issuer":"日本農薬","doc":"S100YATP","filed":"2026-06-12","research":{"drone":"無人航空機"},"terms":{}},
+  "5016":{"issuer":"JX金属","doc":"S100YINW","filed":"2026-06-24","research":{"optic":"光通信","fusion":"核融合発電"},"terms":{"ai":"AI","chip":"半導体","dc":"データセンター","power":"電力ケーブル","battery":"リチウムイオン電池"}},
+  "5018":{"issuer":"MORESCO","doc":"S100Y64F","filed":"2026-05-26","research":{"ai":"AI","chip":"半導体製造装置","fusion":"フュージョンエネルギー","solar":"ペロブスカイト型太陽電池"},"terms":{}},
+  "5019":{"issuer":"出光興産","doc":"S100YCS3","filed":"2026-06-17","research":{"ai":"生成AI","robot":"産業用ロボット","chip":"半導体","space":"宇宙用","battery":"全固体電池"},"terms":{}},
+  "5020":{"issuer":"ENEOSホールディングス","doc":"S100YF7I","filed":"2026-06-23","research":{"ai":"機械学習","chip":"半導体","dc":"データセンター","optic":"光ファイバー","battery":"二次電池"},"terms":{}},
+  "5021":{"issuer":"コスモエネルギーホールディングス","doc":"S100YI3A","filed":"2026-06-24","research":{"dc":"データセンター","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "5026":{"issuer":"トリプルアイズ","doc":"S100ZJM5","filed":"2026-11-25","terms":{"ai":"AI","dc":"データセンター"}},
+  "5027":{"issuer":"AnyMind Group","doc":"S100XUHG","filed":"2026-03-26","terms":{"ai":"生成AI"}},
+  "5028":{"issuer":"セカンドサイトアナリティカ","doc":"S100XSMG","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "5029":{"issuer":"サークレイス","doc":"S100YHBZ","filed":"2026-06-24","terms":{"ai":"生成AI"}},
+  "5034":{"issuer":"unerry","doc":"S100Z46V","filed":"2026-09-25","terms":{"ai":"AI"}},
+  "5035":{"issuer":"HOUSEI","doc":"S100XU4M","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "5036":{"issuer":"日本ビジネスシステムズ","doc":"S100XB8X","filed":"2025-12-18","terms":{"ai":"生成AI"}},
+  "5038":{"issuer":"eWeLL","doc":"S100XSJZ","filed":"2026-03-23","terms":{"ai":"生成AI"}},
+  "5074":{"issuer":"テスホールディングス","doc":"S100Z42D","filed":"2026-09-25","terms":{"power":"電力系統","battery":"蓄電システム"}},
+  "5076":{"issuer":"インフロニア・ホールディングス","doc":"S100YCIP","filed":"2026-06-16","research":{"ai":"AI","robot":"点検ロボット","auto":"自動運転システム","battery":"蓄電池"},"terms":{}},
+  "5101":{"issuer":"横浜ゴム","doc":"S100XSMJ","filed":"2026-03-25","research":{"ai":"機械学習"},"terms":{}},
+  "5108":{"issuer":"ブリヂストン","doc":"S100XRPR","filed":"2026-03-18","research":{"space":"月面探査"},"terms":{}},
+  "5110":{"issuer":"住友ゴム工業","doc":"S100XT7A","filed":"2026-03-24","research":{"ai":"AI"},"terms":{}},
+  "5121":{"issuer":"藤倉コンポジット","doc":"S100YJDM","filed":"2026-06-24","research":{"chip":"半導体製造装置","dc":"データセンター","battery":"リチウムイオンバッテリー"},"terms":{}},
+  "5125":{"issuer":"ファインズ","doc":"S100Z4FT","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "5129":{"issuer":"FIXER","doc":"S100YZBJ","filed":"2026-11-27","terms":{"ai":"生成AI","security":"セキュリティ監視"}},
+  "5131":{"issuer":"リンカーズ","doc":"S100Z9WO","filed":"2026-10-26","terms":{"ai":"AI"}},
+  "5132":{"issuer":"pluszero","doc":"S100XHEY","filed":"2026-01-26","terms":{"ai":"AI","robot":"ロボットの導入"}},
+  "5133":{"issuer":"テリロジーホールディングス","doc":"S100YGVT","filed":"2026-06-23","terms":{"ai":"機械学習","optic":"光ファイバー","security":"ネットワークセキュリティ"}},
+  "5136":{"issuer":"tripla","doc":"S100XH92","filed":"2026-01-26","terms":{"ai":"AI"}},
+  "5137":{"issuer":"スマートドライブ","doc":"S100XC5Q","filed":"2025-12-22","terms":{"ai":"AI"}},
+  "5138":{"issuer":"Rebase","doc":"S100YGUZ","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "5139":{"issuer":"オープンワーク","doc":"S100XTDI","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "5142":{"issuer":"アキレス","doc":"S100YJF9","filed":"2026-06-25","research":{"chip":"半導体"},"terms":{}},
+  "5162":{"issuer":"朝日ラバー","doc":"S100YKQB","filed":"2026-06-25","research":{"space":"宇宙ステーション"},"terms":{}},
+  "5185":{"issuer":"フコク","doc":"S100YG75","filed":"2026-06-22","research":{"robot":"ロボティクス","chip":"半導体","space":"宇宙航空研究開発機構"},"terms":{}},
+  "5186":{"issuer":"ニッタ","doc":"S100YGN5","filed":"2026-06-23","research":{"chip":"半導体","space":"宇宙分野"},"terms":{}},
+  "5189":{"issuer":"櫻護謨","doc":"S100YIQ8","filed":"2026-06-24","research":{"space":"宇宙分野"},"terms":{}},
+  "5201":{"issuer":"AGC","doc":"S100XSTU","filed":"2026-03-24","terms":{"chip":"半導体関連"}},
+  "5204":{"issuer":"石塚硝子","doc":"S100YBU1","filed":"2026-06-17","research":{"ai":"AI"},"terms":{}},
+  "5208":{"issuer":"有沢製作所","doc":"S100YCDM","filed":"2026-06-17","research":{"ai":"生成AI"},"terms":{}},
+  "5210":{"issuer":"日本山村硝子","doc":"S100YHIJ","filed":"2026-06-24","research":{"chip":"半導体関連","optic":"光通信"},"terms":{}},
+  "5214":{"issuer":"日本電気硝子","doc":"S100XU17","filed":"2026-03-26","research":{"ai":"AI","chip":"半導体","battery":"二次電池"},"terms":{}},
+  "5216":{"issuer":"倉元製作所","doc":"S100XU8N","filed":"2026-03-26","terms":{"robot":"ロボット事業","chip":"半導体","solar":"ペロブスカイト太陽電池"}},
+  "5218":{"issuer":"オハラ","doc":"S100XHTP","filed":"2026-01-29","research":{"space":"宇宙用"},"terms":{"chip":"半導体"}},
+  "5232":{"issuer":"住友大阪セメント","doc":"S100YH1Y","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体"},"terms":{"optic":"光通信"}},
+  "5240":{"issuer":"monoAI technology","doc":"S100XU3Y","filed":"2026-03-26","terms":{"ai":"AI","robot":"ロボティクス","dc":"データセンター"}},
+  "5243":{"issuer":"note","doc":"S100XMWX","filed":"2026-02-25","terms":{"ai":"AI"}},
+  "5246":{"issuer":"ELEMENTS","doc":"S100XMUN","filed":"2026-02-25","terms":{"ai":"AI"}},
+  "5248":{"issuer":"テクノロジーズ","doc":"S100Y02W","filed":"2026-04-22","terms":{"ai":"AI"}},
+  "5250":{"issuer":"GMOプライム・ストラテジー","doc":"S100XN9A","filed":"2026-02-25","terms":{"ai":"AI"}},
+  "5252":{"issuer":"日本ナレッジ","doc":"S100YJNJ","filed":"2026-06-24","terms":{"ai":"AI","robot":"産業用ロボット"}},
+  "5254":{"issuer":"Arent","doc":"S100Z4WQ","filed":"2026-09-29","terms":{"ai":"AI"}},
+  "5255":{"issuer":"モンスターラボ","doc":"S100XVZN","filed":"2026-03-31","terms":{"ai":"AI"}},
+  "5256":{"issuer":"Fusic","doc":"S100Z3D3","filed":"2026-09-24","terms":{"ai":"AI"}},
+  "5257":{"issuer":"ノバシステム","doc":"S100XT6D","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "5282":{"issuer":"ジオスター","doc":"S100YG98","filed":"2026-06-23","research":{"defense":"防衛分野"},"terms":{}},
+  "5285":{"issuer":"ヤマックス","doc":"S100YFLV","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "5287":{"issuer":"イトーヨーギョー","doc":"S100YJYN","filed":"2026-06-26","research":{"battery":"蓄電システム"},"terms":{}},
+  "5301":{"issuer":"東海カーボン","doc":"S100XU85","filed":"2026-03-26","research":{"chip":"半導体","battery":"二次電池"},"terms":{}},
+  "5302":{"issuer":"日本カーボン","doc":"S100XT3M","filed":"2026-03-25","research":{"ai":"AI","chip":"半導体関連","dc":"データセンター"},"terms":{}},
+  "5304":{"issuer":"SECカーボン","doc":"S100YDCX","filed":"2026-06-19","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "5310":{"issuer":"東洋炭素","doc":"S100XTP9","filed":"2026-03-25","research":{"ai":"AI","battery":"蓄電池"},"terms":{"chip":"半導体製造","fusion":"核融合炉"}},
+  "5331":{"issuer":"ノリタケ","doc":"S100Y4PM","filed":"2026-06-22","research":{"ai":"AI","robot":"ロボット向け","chip":"半導体向け"},"terms":{}},
+  "5332":{"issuer":"TOTO","doc":"S100YC72","filed":"2026-06-16","research":{"chip":"半導体製造装置"},"terms":{}},
+  "5333":{"issuer":"NGK","doc":"S100YF7M","filed":"2026-06-22","research":{"dc":"データセンター"},"terms":{"chip":"半導体製造装置"}},
+  "5334":{"issuer":"日本特殊陶業","doc":"S100YJTF","filed":"2026-06-25","terms":{"chip":"半導体製造装置"}},
+  "5337":{"issuer":"ダントーホールディングス","doc":"S100XSWN","filed":"2026-03-25","terms":{"battery":"系統用蓄電池"}},
+  "5341":{"issuer":"ASAHI EITOホールディングス","doc":"S100XNR4","filed":"2026-02-27","terms":{"battery":"蓄電池"}},
+  "5344":{"issuer":"MARUWA","doc":"S100YB11","filed":"2026-06-12","terms":{"chip":"半導体"}},
+  "5351":{"issuer":"品川リフラ","doc":"S100YFV6","filed":"2026-06-22","terms":{"chip":"半導体製造装置"}},
+  "5355":{"issuer":"日本坩堝","doc":"S100YINX","filed":"2026-06-24","research":{"battery":"二次電池"},"terms":{}},
+  "5367":{"issuer":"ニッカトー","doc":"S100Y9NY","filed":"2026-06-15","terms":{"chip":"半導体"}},
+  "5381":{"issuer":"マイポックス","doc":"S100YFK2","filed":"2026-06-19","research":{"ai":"生成AI","chip":"半導体材料","dc":"データセンター","optic":"光ファイバー"},"terms":{}},
+  "5384":{"issuer":"フジミインコーポレーテッド","doc":"S100YE62","filed":"2026-06-19","research":{"chip":"半導体デバイス"},"terms":{}},
+  "5393":{"issuer":"ニチアス","doc":"S100YG7B","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "5401":{"issuer":"日本製鉄","doc":"S100YF8E","filed":"2026-06-23","research":{"ai":"AI","dc":"データセンター"},"terms":{"chip":"半導体用"}},
+  "5406":{"issuer":"神戸製鋼所","doc":"S100YCDA","filed":"2026-06-18","research":{"ai":"AI","chip":"半導体用","dc":"データセンター","battery":"二次電池"},"terms":{"robot":"溶接ロボット"}},
+  "5411":{"issuer":"JFEホールディングス","doc":"S100YCUD","filed":"2026-06-19","research":{"ai":"AI","robot":"ロボティクス"},"terms":{}},
+  "5463":{"issuer":"丸一鋼管","doc":"S100YDSC","filed":"2026-06-19","research":{"ai":"AI"},"terms":{}},
+  "5464":{"issuer":"モリ工業","doc":"S100YEUF","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "5471":{"issuer":"大同特殊鋼","doc":"S100YNEC","filed":"2026-06-30","research":{"ai":"AI","robot":"産業ロボット"},"terms":{}},
+  "5482":{"issuer":"愛知製鋼","doc":"S100YLIN","filed":"2026-06-29","research":{"auto":"自動運転バス"},"terms":{}},
+  "5527":{"issuer":"property technologies","doc":"S100XN0E","filed":"2026-02-25","terms":{"ai":"AI"}},
+  "5533":{"issuer":"エリッツホールディングス","doc":"S100XCQ3","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "5535":{"issuer":"ミガロホールディングス","doc":"S100YFV9","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "5541":{"issuer":"大平洋金属","doc":"S100YDBT","filed":"2026-06-19","research":{"battery":"リチウムイオン電池"},"terms":{}},
+  "5542":{"issuer":"新報国マテリアル","doc":"S100XTM9","filed":"2026-03-30","terms":{"chip":"半導体"}},
+  "5563":{"issuer":"新日本電工","doc":"S100XUK7","filed":"2026-03-26","terms":{"battery":"リチウムイオン電池"}},
+  "5570":{"issuer":"ジェノバ","doc":"S100XC8W","filed":"2025-12-22","terms":{"dc":"データセンター","space":"人工衛星","drone":"ドローン"}},
+  "5572":{"issuer":"Ridge-i","doc":"S100Z9MR","filed":"2026-10-23","terms":{"ai":"AI","space":"人工衛星"}},
+  "5574":{"issuer":"ABEJA","doc":"S100ZJK2","filed":"2026-11-24","terms":{"ai":"AI","robot":"ロボティクス","auto":"自動運転車"}},
+  "5575":{"issuer":"Globee","doc":"S100YYMC","filed":"2026-08-25","terms":{"ai":"AI"}},
+  "5576":{"issuer":"オービーシステム","doc":"S100YC6U","filed":"2026-06-17","terms":{"ai":"生成AI","power":"送配電"}},
+  "5578":{"issuer":"ARアドバンストテクノロジ","doc":"S100ZJY3","filed":"2026-11-25","terms":{"ai":"AI"}},
+  "5582":{"issuer":"グリッド","doc":"S100Z4LV","filed":"2026-09-29","terms":{"ai":"AI","dc":"データセンター","power":"電力系統","quantum":"量子コンピュータ","battery":"蓄電所"}},
+  "5586":{"issuer":"Laboro.AI","doc":"S100XBVM","filed":"2025-12-19","terms":{"ai":"AI","chip":"半導体"}},
+  "5588":{"issuer":"ファーストアカウンティング","doc":"S100XUQ2","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "5591":{"issuer":"AVILEN","doc":"S100XULB","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "5592":{"issuer":"くすりの窓口","doc":"S100YKTN","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "5597":{"issuer":"ブルーイノベーション","doc":"S100XVG3","filed":"2026-03-30","terms":{"ai":"AI","robot":"ドローン・ロボット","power":"送電線","auto":"自動運転車","drone":"ドローン"}},
+  "5599":{"issuer":"S&J","doc":"S100YHZO","filed":"2026-06-23","terms":{"security":"サイバーセキュリティ"}},
+  "5602":{"issuer":"栗本鐵工所","doc":"S100YDW9","filed":"2026-06-24","research":{"power":"電力ケーブル","battery":"二次電池"},"terms":{}},
+  "5603":{"issuer":"虹技","doc":"S100YJMF","filed":"2026-06-25","research":{"chip":"半導体"},"terms":{}},
+  "5609":{"issuer":"日本鋳造","doc":"S100YGG5","filed":"2026-06-24","research":{"chip":"半導体製造装置"},"terms":{}},
+  "5618":{"issuer":"ナイル","doc":"S100XV5Y","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "5631":{"issuer":"日本製鋼所","doc":"S100Y7BQ","filed":"2026-06-19","research":{"ai":"AI"},"terms":{"defense":"防衛関連"}},
+  "5644":{"issuer":"メタルアート","doc":"S100YLLM","filed":"2026-06-26","research":{"ai":"AI","robot":"産業用ロボット"},"terms":{}},
+  "5659":{"issuer":"日本精線","doc":"S100YDZS","filed":"2026-06-22","research":{"chip":"半導体"},"terms":{}},
+  "5698":{"issuer":"エンビプロ・ホールディングス","doc":"S100Z2QT","filed":"2026-09-18","terms":{"battery":"リチウムイオン電池"}},
+  "5704":{"issuer":"JMC","doc":"S100XSBE","filed":"2026-03-24","terms":{"space":"宇宙分野"}},
+  "5706":{"issuer":"三井金属","doc":"S100YBQV","filed":"2026-06-24","research":{"battery":"全固体電池"},"terms":{"chip":"半導体"}},
+  "5707":{"issuer":"東邦亜鉛","doc":"S100YI2P","filed":"2026-06-26","research":{"battery":"リチウムイオン電池"},"terms":{}},
+  "5711":{"issuer":"三菱マテリアル","doc":"S100YFRY","filed":"2026-06-22","research":{"chip":"半導体"},"terms":{}},
+  "5713":{"issuer":"住友金属鉱山","doc":"S100YJ6N","filed":"2026-06-24","research":{"chip":"半導体","battery":"リチウムイオン二次電池"},"terms":{}},
+  "5714":{"issuer":"DOWAホールディングス","doc":"S100YGIN","filed":"2026-06-23","research":{"ai":"AI","battery":"リチウムイオン電池"},"terms":{"chip":"半導体"}},
+  "5715":{"issuer":"古河機械金属","doc":"S100YIDC","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "5724":{"issuer":"アサカ理研","doc":"S100XCLW","filed":"2025-12-23","research":{"battery":"リチウムイオン電池"},"terms":{}},
+  "5726":{"issuer":"大阪チタニウムテクノロジーズ","doc":"S100YHFZ","filed":"2026-06-23","research":{"ai":"AI","battery":"二次電池"},"terms":{}},
+  "5741":{"issuer":"UACJ","doc":"S100YCV0","filed":"2026-06-18","research":{"ai":"AI","chip":"半導体製造装置","battery":"リチウムイオン電池"},"terms":{}},
+  "5742":{"issuer":"エヌアイシ・オートテック","doc":"S100YGNV","filed":"2026-06-23","terms":{"robot":"小型ロボット","chip":"半導体"}},
+  "5801":{"issuer":"古河電気工業","doc":"S100YCF0","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体","dc":"データセンタ","optic":"光電融合","space":"人工衛星","fusion":"核融合"},"terms":{}},
+  "5802":{"issuer":"住友電気工業","doc":"S100YL2M","filed":"2026-06-26","research":{"ai":"AI","dc":"データセンター","quantum":"量子センサ","battery":"蓄電池","fusion":"核融合炉"},"terms":{"chip":"半導体","optic":"光ファイバ","power":"送配電"}},
+  "5803":{"issuer":"フジクラ","doc":"S100YGP3","filed":"2026-06-23","research":{"ai":"生成AI","robot":"ロボティクス","chip":"半導体","dc":"データセンタ","fusion":"フュージョンエネルギー"},"terms":{"optic":"光ファイバ","power":"電力ケーブル"}},
+  "5805":{"issuer":"SWCC","doc":"S100YE42","filed":"2026-06-18","research":{"ai":"生成AI","chip":"半導体検査","dc":"データセンター","optic":"光通信"},"terms":{"power":"電力ケーブル"}},
+  "5816":{"issuer":"オーナンバ","doc":"S100XV82","filed":"2026-03-30","research":{"dc":"データセンター","security":"サイバーセキュリティー","battery":"蓄電システム","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "5817":{"issuer":"JMACS","doc":"S100Y6GG","filed":"2026-05-26","research":{"ai":"人工知能","robot":"産業用ロボット","dc":"データセンター","optic":"光ファイバー","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "5821":{"issuer":"平河ヒューテック","doc":"S100YKSU","filed":"2026-06-25","research":{"ai":"生成AI","optic":"光ファイバー"},"terms":{"chip":"半導体検査"}},
+  "5832":{"issuer":"ちゅうぎんフィナンシャルグループ","doc":"S100YB0D","filed":"2026-06-15","research":{"ai":"AI"},"terms":{}},
+  "5838":{"issuer":"楽天銀行","doc":"S100YGME","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "5842":{"issuer":"インテグラル・グループ","doc":"S100XOZ3","filed":"2026-03-19","terms":{"ai":"AI"}},
+  "5845":{"issuer":"全保連","doc":"S100YEH1","filed":"2026-06-19","research":{"ai":"AI"},"terms":{}},
+  "5857":{"issuer":"AREホールディングス","doc":"S100YBFP","filed":"2026-06-15","terms":{"chip":"半導体"}},
+  "5858":{"issuer":"STG","doc":"S100YL7C","filed":"2026-06-25","terms":{"drone":"ドローン"}},
+  "5868":{"issuer":"ロココ","doc":"S100XSJ5","filed":"2026-03-25","research":{"ai":"AI"},"terms":{}},
+  "5871":{"issuer":"SOLIZE Holdings","doc":"S100XSRF","filed":"2026-03-25","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "5884":{"issuer":"クラダシ","doc":"S100Z4S4","filed":"2026-09-29","terms":{"power":"電力系統","battery":"蓄電所"}},
+  "5885":{"issuer":"ジーデップ・アドバンス","doc":"S100YXZQ","filed":"2026-08-21","terms":{"ai":"AI","chip":"半導体"}},
+  "5901":{"issuer":"東洋製罐グループホールディングス","doc":"S100YGR9","filed":"2026-06-23","research":{"ai":"AI","drone":"ドローン","battery":"リチウムイオン二次電池"},"terms":{}},
+  "5909":{"issuer":"コロナ","doc":"S100YF55","filed":"2026-06-23","research":{"security":"サイバーセキュリティ"},"terms":{}},
+  "5911":{"issuer":"横河ブリッジホールディングス","doc":"S100YH06","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"chip":"半導体製造装置"}},
+  "5915":{"issuer":"駒井ハルテック","doc":"S100YKDC","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "5922":{"issuer":"那須電機鉄工","doc":"S100YJYT","filed":"2026-06-25","research":{"power":"配電線"},"terms":{}},
+  "5923":{"issuer":"高田機工","doc":"S100YI9L","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "5939":{"issuer":"大谷工業","doc":"S100YKRJ","filed":"2026-06-25","research":{"optic":"光ケーブル"},"terms":{}},
+  "5942":{"issuer":"日本フイルコン","doc":"S100XMRB","filed":"2026-02-25","terms":{"chip":"フォトマスク"}},
+  "5943":{"issuer":"ノーリツ","doc":"S100XUKL","filed":"2026-03-26","research":{"ai":"AI"},"terms":{}},
+  "5947":{"issuer":"リンナイ","doc":"S100YJCU","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "5955":{"issuer":"ワイズホールディングス","doc":"S100YDSY","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "5957":{"issuer":"日東精工","doc":"S100XVV3","filed":"2026-03-31","research":{"robot":"ロボットの開発","battery":"リチウムイオンバッテリー"},"terms":{}},
+  "5975":{"issuer":"東プレ","doc":"S100YHLP","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "5976":{"issuer":"高周波熱錬","doc":"S100YIP6","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "5982":{"issuer":"マルゼン","doc":"S100Y6B9","filed":"2026-05-26","terms":{"optic":"光通信"}},
+  "5983":{"issuer":"イワブチ","doc":"S100YHYU","filed":"2026-06-24","research":{"solar":"ペロブスカイト太陽電池"},"terms":{"power":"配電線","defense":"防衛関連"}},
+  "5985":{"issuer":"サンコール","doc":"S100YKOJ","filed":"2026-06-26","research":{"dc":"データセンター"},"terms":{"optic":"光ファイバー"}},
+  "5988":{"issuer":"パイオラックス","doc":"S100YDNF","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "5989":{"issuer":"エイチワン","doc":"S100YFUA","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "5991":{"issuer":"日本発條","doc":"S100YD4O","filed":"2026-06-17","terms":{"chip":"半導体検査"}},
+  "5992":{"issuer":"中央発條","doc":"S100YBNR","filed":"2026-06-17","research":{"space":"宇宙分野"},"terms":{}},
+  "6005":{"issuer":"三浦工業","doc":"S100YEGC","filed":"2026-06-19","research":{"chip":"半導体"},"terms":{"robot":"搬送ロボット"}},
+  "6013":{"issuer":"タクマ","doc":"S100YB3J","filed":"2026-06-17","research":{"chip":"半導体"},"terms":{}},
+  "6023":{"issuer":"ダイハツインフィニアース","doc":"S100YCLQ","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "6027":{"issuer":"弁護士ドットコム","doc":"S100YFWI","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "6031":{"issuer":"ZETA","doc":"S100XVUK","filed":"2026-03-31","terms":{"ai":"AI"}},
+  "6039":{"issuer":"日本動物高度医療センター","doc":"S100YGKM","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "6046":{"issuer":"リンクバル","doc":"S100XBUR","filed":"2025-12-19","research":{"ai":"AI"},"terms":{}},
+  "6047":{"issuer":"Gunosy","doc":"S100YYKZ","filed":"2026-08-25","terms":{"ai":"機械学習"}},
+  "6050":{"issuer":"イー・ガーディアン","doc":"S100ZN13","filed":"2026-12-10","terms":{"security":"サイバーセキュリティ"}},
+  "6054":{"issuer":"リブセンス","doc":"S100XSWS","filed":"2026-03-26","terms":{"ai":"機械学習"}},
+  "6055":{"issuer":"ジャパンマテリアル","doc":"S100YHDN","filed":"2026-06-23","terms":{"chip":"半導体"}},
+  "6058":{"issuer":"ベクトル","doc":"S100Y7IM","filed":"2026-05-29","terms":{"ai":"生成AI"}},
+  "6081":{"issuer":"アライドアーキテクツ","doc":"S100XVCC","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "6083":{"issuer":"ERIホールディングス","doc":"S100YYGU","filed":"2026-08-26","terms":{"robot":"ロボットの開発","drone":"ドローン"}},
+  "6087":{"issuer":"アビスト","doc":"S100XARO","filed":"2025-12-18","research":{"ai":"AI"},"terms":{}},
+  "6088":{"issuer":"シグマクシス・ホールディングス","doc":"S100YG2R","filed":"2026-06-23","terms":{"ai":"生成AI"}},
+  "6090":{"issuer":"ヒューマン・メタボローム・テクノロジーズ","doc":"S100Z2EI","filed":"2026-09-17","research":{"ai":"AI"},"terms":{}},
+  "6091":{"issuer":"ウエスコホールディングス","doc":"S100Z9QH","filed":"2026-10-26","research":{"ai":"AI","optic":"光ファイバ","space":"衛星データ"},"terms":{}},
+  "6092":{"issuer":"エンバイオ・ホールディングス","doc":"S100YKUO","filed":"2026-06-25","terms":{"battery":"蓄電所"}},
+  "6094":{"issuer":"フリークアウト・ホールディングス","doc":"S100XCVT","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "6098":{"issuer":"リクルートホールディングス","doc":"S100YDHL","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "6103":{"issuer":"オークマ","doc":"S100YFQC","filed":"2026-06-22","research":{"ai":"AI","robot":"協働ロボット","chip":"半導体製造装置","defense":"防衛関連"},"terms":{}},
+  "6104":{"issuer":"芝浦機械","doc":"S100YLEZ","filed":"2026-06-29","research":{"ai":"AI","dc":"データセンター","battery":"二次電池"},"terms":{"robot":"産業用ロボット"}},
+  "6113":{"issuer":"アマダ","doc":"S100YKCP","filed":"2026-06-25","research":{"ai":"AI","robot":"搬送ロボット"},"terms":{}},
+  "6118":{"issuer":"アイダエンジニアリング","doc":"S100YG50","filed":"2026-06-23","research":{"ai":"AI","battery":"蓄電池"},"terms":{"robot":"産業用ロボット"}},
+  "6125":{"issuer":"岡本工作機械製作所","doc":"S100YKCW","filed":"2026-06-25","research":{"dc":"データセンター"},"terms":{"chip":"半導体関連"}},
+  "6134":{"issuer":"FUJI","doc":"S100YKAW","filed":"2026-06-25","terms":{"chip":"半導体製造装置"}},
+  "6136":{"issuer":"オーエスジー","doc":"S100XM3S","filed":"2026-02-19","research":{"chip":"半導体","space":"宇宙分野"},"terms":{}},
+  "6140":{"issuer":"旭ダイヤモンド工業","doc":"S100YJMM","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "6143":{"issuer":"ソディック","doc":"S100XUQM","filed":"2026-03-27","research":{"ai":"AI","chip":"半導体","optic":"光通信"},"terms":{}},
+  "6146":{"issuer":"ディスコ","doc":"S100YC6I","filed":"2026-06-16","terms":{"chip":"半導体製造装置"}},
+  "6151":{"issuer":"日東工器","doc":"S100YFFT","filed":"2026-06-22","research":{"chip":"半導体製造装置"},"terms":{}},
+  "6155":{"issuer":"高松機械工業","doc":"S100YHHC","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6158":{"issuer":"和井田製作所","doc":"S100YI25","filed":"2026-06-23","terms":{"chip":"半導体"}},
+  "6159":{"issuer":"ミクロン精密","doc":"S100ZIPE","filed":"2026-11-19","research":{"ai":"フィジカルAI","dc":"データセンター"},"terms":{}},
+  "6165":{"issuer":"パンチ工業","doc":"S100YE8P","filed":"2026-06-22","research":{"space":"宇宙産業"},"terms":{}},
+  "6166":{"issuer":"中村超硬","doc":"S100YM8Y","filed":"2026-06-29","terms":{"chip":"半導体向け"}},
+  "6167":{"issuer":"冨士ダイス","doc":"S100YEI1","filed":"2026-06-19","research":{"dc":"データセンター","optic":"光通信用","battery":"二次電池"},"terms":{"chip":"半導体"}},
+  "6171":{"issuer":"土木管理総合試験所","doc":"S100XSOI","filed":"2026-03-23","terms":{"ai":"AI"}},
+  "6177":{"issuer":"AppBank","doc":"S100XVHM","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "6182":{"issuer":"メタリアル","doc":"S100Y6W8","filed":"2026-05-27","terms":{"ai":"AI"}},
+  "6183":{"issuer":"ベルシステム24ホールディングス","doc":"S100Y5Z2","filed":"2026-05-25","terms":{"ai":"AI"}},
+  "6184":{"issuer":"鎌倉新書","doc":"S100Y0J1","filed":"2026-04-23","terms":{"ai":"AI"}},
+  "6185":{"issuer":"SMN","doc":"S100YIYU","filed":"2026-06-24","terms":{"ai":"人工知能"}},
+  "6191":{"issuer":"エアトリ","doc":"S100XCN2","filed":"2025-12-23","terms":{"ai":"AI"}},
+  "6193":{"issuer":"バーチャレクス・ホールディングス","doc":"S100YK5W","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "6199":{"issuer":"セラク","doc":"S100ZK2N","filed":"2026-11-26","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "6200":{"issuer":"インソース","doc":"S100ZODS","filed":"2026-12-16","terms":{"ai":"生成AI"}},
+  "6203":{"issuer":"豊和工業","doc":"S100YF38","filed":"2026-06-23","research":{"defense":"防衛省向け"},"terms":{}},
+  "6208":{"issuer":"石川製作所","doc":"S100YDE9","filed":"2026-06-18","terms":{"defense":"防衛機器"}},
+  "6209":{"issuer":"リケンNPR","doc":"S100YHYP","filed":"2026-06-24","research":{"robot":"産業用ロボット"},"terms":{"chip":"半導体"}},
+  "6218":{"issuer":"エンシュウ","doc":"S100YKK8","filed":"2026-06-26","research":{"chip":"半導体"},"terms":{}},
+  "6222":{"issuer":"島精機製作所","doc":"S100YIO7","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6223":{"issuer":"西部技研","doc":"S100XTV5","filed":"2026-03-26","terms":{"chip":"半導体","battery":"リチウムイオン電池"}},
+  "6224":{"issuer":"JRC","doc":"S100Y688","filed":"2026-05-27","terms":{"robot":"産業用ロボット"}},
+  "6226":{"issuer":"守谷輸送機工業","doc":"S100YGR0","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"chip":"半導体関連","dc":"データセンター"}},
+  "6227":{"issuer":"AIメカテック","doc":"S100Z3FB","filed":"2026-09-24","terms":{"chip":"半導体パッケージ"}},
+  "6228":{"issuer":"ジェイ・イー・ティ","doc":"S100Y7JM","filed":"2026-05-29","terms":{"chip":"半導体製造"}},
+  "6229":{"issuer":"オーケーエム","doc":"S100YHR0","filed":"2026-06-24","terms":{"chip":"半導体"}},
+  "6232":{"issuer":"ACSL","doc":"S100XVUY","filed":"2026-03-31","terms":{"ai":"AI","robot":"ロボティクス","space":"人工衛星","drone":"ドローン"}},
+  "6233":{"issuer":"KLASS","doc":"S100XBSH","filed":"2025-12-22","terms":{"chip":"半導体関連","battery":"蓄電池"}},
+  "6235":{"issuer":"オプトラン","doc":"S100XTSL","filed":"2026-03-25","terms":{"chip":"半導体","optic":"光通信","battery":"リチウムイオン電池"}},
+  "6237":{"issuer":"イワキポンプ","doc":"S100YHPM","filed":"2026-06-24","terms":{"chip":"半導体","battery":"二次電池"}},
+  "6238":{"issuer":"フリュー","doc":"S100YFJB","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "6240":{"issuer":"ヤマシンフィルタ","doc":"S100YD4Z","filed":"2026-06-19","terms":{"chip":"半導体","power":"配電盤"}},
+  "6245":{"issuer":"ヒラノテクシード","doc":"S100YIRK","filed":"2026-06-24","research":{"chip":"半導体","solar":"ペロブスカイト太陽電池"},"terms":{"battery":"二次電池"}},
+  "6248":{"issuer":"横田製作所","doc":"S100YETX","filed":"2026-06-26","terms":{"chip":"半導体"}},
+  "6254":{"issuer":"野村マイクロ・サイエンス","doc":"S100YG4U","filed":"2026-06-23","terms":{"chip":"半導体の製造"}},
+  "6255":{"issuer":"エヌ・ピー・シー","doc":"S100ZJQW","filed":"2026-11-25","terms":{"ai":"AI","drone":"ドローン","solar":"ペロブスカイト太陽電池"}},
+  "6258":{"issuer":"平田機工","doc":"S100YH6Y","filed":"2026-06-23","research":{"ai":"生成AI"},"terms":{"robot":"搬送ロボット","chip":"半導体関連"}},
+  "6264":{"issuer":"マルマエ","doc":"S100ZJGF","filed":"2026-11-24","terms":{"robot":"産業用ロボット","chip":"半導体製造装置"}},
+  "6265":{"issuer":"コンバム","doc":"S100XUYZ","filed":"2026-03-27","terms":{"robot":"ロボットハンド"}},
+  "6266":{"issuer":"タツモ","doc":"S100XS15","filed":"2026-03-23","terms":{"robot":"産業用ロボット","chip":"半導体関連"}},
+  "6268":{"issuer":"ナブテスコ","doc":"S100XTOY","filed":"2026-03-25","research":{"chip":"半導体"},"terms":{"robot":"産業用ロボット"}},
+  "6269":{"issuer":"三井海洋開発","doc":"S100XU6C","filed":"2026-03-26","research":{"ai":"AI","power":"変電設備","drone":"ドローン"},"terms":{}},
+  "6273":{"issuer":"SMC","doc":"S100YLC6","filed":"2026-06-26","research":{"chip":"半導体製造装置"},"terms":{}},
+  "6276":{"issuer":"シリウスビジョン","doc":"S100XTP6","filed":"2026-03-25","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "6278":{"issuer":"ユニオンツール","doc":"S100XSU7","filed":"2026-03-24","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "6282":{"issuer":"オイレス工業","doc":"S100YLBX","filed":"2026-06-26","research":{"chip":"半導体製造装置","dc":"データセンター"},"terms":{}},
+  "6289":{"issuer":"技研製作所","doc":"S100ZJBO","filed":"2026-11-24","research":{"ai":"AI","auto":"自動運転技術"},"terms":{}},
+  "6291":{"issuer":"日本エアーテック","doc":"S100XUPZ","filed":"2026-03-27","terms":{"chip":"半導体"}},
+  "6292":{"issuer":"カワタ","doc":"S100YJHG","filed":"2026-06-25","research":{"battery":"リチウムイオン二次電池"},"terms":{}},
+  "6298":{"issuer":"ワイエイシイホールディングス","doc":"S100YMTQ","filed":"2026-06-29","terms":{"chip":"半導体"}},
+  "6301":{"issuer":"小松製作所","doc":"S100YD25","filed":"2026-06-18","research":{"robot":"ロボットの実証","optic":"光通信用","space":"宇宙航空研究開発機構"},"terms":{"chip":"半導体製造","defense":"防衛関連","auto":"無人ダンプトラック"}},
+  "6302":{"issuer":"住友重機械工業","doc":"S100XT1R","filed":"2026-03-26","research":{"ai":"AI","robot":"ロボティクス","dc":"データセンター","quantum":"量子コンピュータ"},"terms":{"chip":"半導体製造装置","defense":"防衛装備品"}},
+  "6306":{"issuer":"日工","doc":"S100YH1J","filed":"2026-06-24","research":{"ai":"AI"},"terms":{"power":"配電盤"}},
+  "6315":{"issuer":"TOWA","doc":"S100YERT","filed":"2026-06-19","terms":{"chip":"半導体製造"}},
+  "6316":{"issuer":"丸山製作所","doc":"S100XAQD","filed":"2025-12-17","research":{"battery":"リチウムイオン電池"},"terms":{}},
+  "6317":{"issuer":"北川鉄工所","doc":"S100YHUP","filed":"2026-06-25","research":{"robot":"協働ロボット","auto":"自動運転システム"},"terms":{"chip":"半導体関連"}},
+  "6322":{"issuer":"タクミナ","doc":"S100YFBY","filed":"2026-06-22","research":{"battery":"二次電池"},"terms":{}},
+  "6323":{"issuer":"ローツェ","doc":"S100Y5GM","filed":"2026-05-22","terms":{"robot":"搬送ロボット","chip":"半導体関連"}},
+  "6324":{"issuer":"ハーモニック・ドライブ・システムズ","doc":"S100YBHC","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "6326":{"issuer":"クボタ","doc":"S100XR0M","filed":"2026-03-16","research":{"ai":"生成AI","space":"人工衛星","auto":"自動運転技術"},"terms":{}},
+  "6327":{"issuer":"北川精機","doc":"S100Z4C6","filed":"2026-09-28","research":{"robot":"協働ロボット"},"terms":{}},
+  "6328":{"issuer":"荏原実業","doc":"S100XPJL","filed":"2026-03-09","terms":{"battery":"蓄電システム"}},
+  "6330":{"issuer":"東洋エンジニアリング","doc":"S100YI4K","filed":"2026-06-23","research":{"battery":"蓄電池"},"terms":{"ai":"人工知能"}},
+  "6332":{"issuer":"月島ホールディングス","doc":"S100YH1A","filed":"2026-06-23","research":{"ai":"AI","drone":"ドローン"},"terms":{"battery":"二次電池"}},
+  "6333":{"issuer":"TEIKOKU","doc":"S100YL5Z","filed":"2026-06-26","terms":{"chip":"半導体"}},
+  "6335":{"issuer":"東京機械製作所","doc":"S100YI7P","filed":"2026-06-24","research":{"robot":"清掃ロボット"},"terms":{}},
+  "6336":{"issuer":"石井表記","doc":"S100Y0EE","filed":"2026-04-23","research":{"ai":"AI","chip":"半導体関連"},"terms":{}},
+  "6337":{"issuer":"テセック","doc":"S100YHSE","filed":"2026-06-23","research":{"ai":"AI"},"terms":{"chip":"半導体検査"}},
+  "6338":{"issuer":"タカトリ","doc":"S100ZOJR","filed":"2026-12-17","research":{"ai":"AI"},"terms":{"chip":"半導体製造"}},
+  "6339":{"issuer":"新東工業","doc":"S100YE4V","filed":"2026-06-19","research":{"ai":"AI","robot":"産業用ロボット","chip":"半導体","battery":"二次電池"},"terms":{}},
+  "6340":{"issuer":"澁谷工業","doc":"S100Z359","filed":"2026-09-24","research":{"ai":"AI"},"terms":{"chip":"半導体製造"}},
+  "6361":{"issuer":"荏原製作所","doc":"S100XS6E","filed":"2026-03-23","research":{"ai":"AI","space":"宇宙産業"},"terms":{"chip":"半導体製造"}},
+  "6363":{"issuer":"酉島製作所","doc":"S100YDRV","filed":"2026-06-22","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "6365":{"issuer":"電業社機械製作所","doc":"S100YI72","filed":"2026-06-25","terms":{"power":"配電盤"}},
+  "6366":{"issuer":"千代田化工建設","doc":"S100YEDH","filed":"2026-06-18","research":{"ai":"AI","space":"宇宙航空研究開発機構"},"terms":{}},
+  "6367":{"issuer":"ダイキン工業","doc":"S100YFQL","filed":"2026-06-24","research":{"ai":"AI","dc":"データセンター"},"terms":{"chip":"半導体用","defense":"防衛省向け"}},
+  "6368":{"issuer":"オルガノ","doc":"S100YK07","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "6369":{"issuer":"トーヨーカネツ","doc":"S100YDS7","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "6370":{"issuer":"栗田工業","doc":"S100YBAT","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体製造","dc":"データセンター"},"terms":{}},
+  "6376":{"issuer":"日機装","doc":"S100XU3R","filed":"2026-03-26","terms":{"space":"宇宙事業"}},
+  "6379":{"issuer":"レイズネクスト","doc":"S100YDME","filed":"2026-06-22","research":{"ai":"AI","robot":"ロボットの開発"},"terms":{}},
+  "6383":{"issuer":"ダイフク","doc":"S100XT4W","filed":"2026-03-24","research":{"ai":"AI","robot":"搬送ロボット"},"terms":{"chip":"半導体"}},
+  "6384":{"issuer":"昭和真空","doc":"S100YKGJ","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"robot":"搬送ロボット","chip":"半導体製造装置"}},
+  "6387":{"issuer":"サムコ","doc":"S100Z9F4","filed":"2026-10-22","terms":{"chip":"半導体"}},
+  "6395":{"issuer":"タダノ","doc":"S100XQP3","filed":"2026-03-18","research":{"ai":"AI"},"terms":{}},
+  "6405":{"issuer":"鈴茂器工","doc":"S100YN3J","filed":"2026-06-29","research":{"ai":"AI","robot":"ロボティクス"},"terms":{}},
+  "6407":{"issuer":"CKD","doc":"S100YGB2","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"chip":"半導体製造","battery":"リチウムイオン電池"}},
+  "6408":{"issuer":"小倉クラッチ","doc":"S100YJ6L","filed":"2026-06-25","research":{"robot":"サービスロボット","chip":"半導体"},"terms":{}},
+  "6412":{"issuer":"平和ホールディングス","doc":"S100YM5Z","filed":"2026-06-26","research":{"ai":"AI"},"terms":{}},
+  "6418":{"issuer":"日本金銭機械","doc":"S100YHD7","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "6430":{"issuer":"ダイコク電機","doc":"S100YGWC","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "6436":{"issuer":"アマノ","doc":"S100YJFL","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6440":{"issuer":"JUKI","doc":"S100XSJU","filed":"2026-03-23","research":{"ai":"AI"},"terms":{}},
+  "6444":{"issuer":"サンデン","doc":"S100XUJB","filed":"2026-03-27","research":{"ai":"人工知能"},"terms":{}},
+  "6448":{"issuer":"ブラザー工業","doc":"S100YECO","filed":"2026-06-22","research":{"robot":"産業用ロボット"},"terms":{}},
+  "6455":{"issuer":"モリタホールディングス","doc":"S100YE56","filed":"2026-06-19","research":{"drone":"ドローン","battery":"リチウムイオン電池"},"terms":{}},
+  "6457":{"issuer":"グローリー","doc":"S100YG4D","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "6458":{"issuer":"新晃工業","doc":"S100Y1I3","filed":"2026-06-22","research":{"dc":"データセンター"},"terms":{}},
+  "6464":{"issuer":"ツバキ・ナカシマ","doc":"S100XTLM","filed":"2026-03-25","terms":{"chip":"半導体製造装置","optic":"光通信用"}},
+  "6467":{"issuer":"ニチダイ","doc":"S100YGVK","filed":"2026-06-24","research":{"chip":"半導体","space":"宇宙分野"},"terms":{}},
+  "6470":{"issuer":"大豊工業","doc":"S100YF06","filed":"2026-06-22","research":{"ai":"AI","robot":"協働ロボット","drone":"ドローン"},"terms":{}},
+  "6471":{"issuer":"日本精工","doc":"S100YFE3","filed":"2026-06-22","research":{"ai":"AI","robot":"ロボット向け","chip":"半導体製造装置"},"terms":{}},
+  "6472":{"issuer":"NTN","doc":"S100Y8YZ","filed":"2026-06-17","research":{"robot":"産業用ロボット"},"terms":{}},
+  "6473":{"issuer":"ジェイテクト","doc":"S100YEL3","filed":"2026-06-19","research":{"ai":"AI","robot":"搬送ロボット","chip":"半導体"},"terms":{}},
+  "6474":{"issuer":"不二越","doc":"S100XMRN","filed":"2026-02-24","research":{"ai":"生成AI","robot":"ロボット事業"},"terms":{}},
+  "6479":{"issuer":"ミネベアミツミ","doc":"S100YISS","filed":"2026-06-24","research":{"ai":"AI","robot":"ロボット向け","dc":"データセンター","space":"宇宙産業","battery":"リチウムイオン二次電池"},"terms":{"chip":"半導体デバイス"}},
+  "6480":{"issuer":"日本トムソン","doc":"S100YD87","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "6481":{"issuer":"THK","doc":"S100XRWN","filed":"2026-03-18","research":{"ai":"AI"},"terms":{"robot":"産業用ロボット","chip":"半導体製造装置"}},
+  "6490":{"issuer":"PILLAR","doc":"S100YD79","filed":"2026-06-18","terms":{"chip":"半導体"}},
+  "6493":{"issuer":"NITTAN","doc":"S100YIJ0","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "6494":{"issuer":"NFKホールディングス","doc":"S100YL8X","filed":"2026-06-26","terms":{"chip":"半導体検査"}},
+  "6498":{"issuer":"キッツ","doc":"S100XS6X","filed":"2026-03-19","terms":{"chip":"半導体"}},
+  "6501":{"issuer":"日立製作所","doc":"S100YGBO","filed":"2026-06-22","research":{"dc":"データセンター","space":"人工衛星","quantum":"量子コンピュータ","fusion":"核融合"},"terms":{"ai":"AI","chip":"半導体製造装置"}},
+  "6503":{"issuer":"三菱電機","doc":"S100YD3V","filed":"2026-06-19","research":{"ai":"AI","robot":"産業用ロボット","chip":"半導体","dc":"データセンター","optic":"光ファイバー","space":"宇宙航空研究開発機構","defense":"防衛関連","auto":"自動運転サービス"},"terms":{}},
+  "6504":{"issuer":"富士電機","doc":"S100YEEB","filed":"2026-06-19","research":{"ai":"AI"},"terms":{"chip":"半導体","power":"受変電設備","battery":"蓄電システム"}},
+  "6506":{"issuer":"安川電機","doc":"S100Y69H","filed":"2026-05-25","terms":{"ai":"AI","robot":"溶接ロボット","chip":"半導体"}},
+  "6507":{"issuer":"シンフォニアテクノロジー","doc":"S100YI4V","filed":"2026-06-25","research":{"ai":"AI","robot":"搬送ロボット","dc":"データセンタ","space":"宇宙事業","defense":"防衛分野"},"terms":{"chip":"半導体製造装置"}},
+  "6508":{"issuer":"明電舎","doc":"S100YIHP","filed":"2026-06-24","research":{"dc":"データセンター"},"terms":{"chip":"半導体","power":"変圧器"}},
+  "6513":{"issuer":"オリジン","doc":"S100YJF6","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"chip":"半導体の製造"}},
+  "6516":{"issuer":"山洋電気","doc":"S100YCEQ","filed":"2026-06-17","research":{"ai":"AI","robot":"産業用ロボット","chip":"半導体製造装置","battery":"リチウムイオンバッテリ"},"terms":{}},
+  "6518":{"issuer":"三相電機","doc":"S100YE1K","filed":"2026-06-22","research":{"chip":"半導体製造"},"terms":{}},
+  "6521":{"issuer":"オキサイド","doc":"S100Y5QW","filed":"2026-05-22","terms":{"ai":"AI","chip":"半導体製造","dc":"データセンター","optic":"光ファイバ","quantum":"量子コンピューティング"}},
+  "6522":{"issuer":"アスタリスク","doc":"S100Z5F3","filed":"2026-11-26","research":{"ai":"AI"},"terms":{}},
+  "6523":{"issuer":"PHCホールディングス","doc":"S100YHPK","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "6524":{"issuer":"湖北工業","doc":"S100XT3K","filed":"2026-03-26","research":{"chip":"半導体製造装置","dc":"データセンタ","space":"宇宙分野","quantum":"量子コンピュータ"},"terms":{"ai":"AI","optic":"光ファイバ"}},
+  "6525":{"issuer":"KOKUSAI ELECTRIC","doc":"S100YJUA","filed":"2026-06-25","research":{"dc":"データセンター"},"terms":{"chip":"半導体製造装置"}},
+  "6526":{"issuer":"ソシオネクスト","doc":"S100YHHK","filed":"2026-06-23","terms":{"ai":"AI","chip":"半導体","dc":"データセンター"}},
+  "6533":{"issuer":"Orchestra Holdings","doc":"S100XTR2","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "6535":{"issuer":"アイモバイル","doc":"S100Z9LG","filed":"2026-10-22","terms":{"ai":"AI","battery":"系統用蓄電池"}},
+  "6538":{"issuer":"ディスラプターズ","doc":"S100YH9V","filed":"2026-06-24","terms":{"ai":"生成AI"}},
+  "6539":{"issuer":"MS-Japan","doc":"S100YEG1","filed":"2026-06-18","terms":{"ai":"AI"}},
+  "6544":{"issuer":"ジャパンエレベーターサービスホールディングス","doc":"S100YEZ8","filed":"2026-06-19","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "6546":{"issuer":"フルテック","doc":"S100XURA","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "6554":{"issuer":"エスユーエス","doc":"S100XBSY","filed":"2025-12-22","terms":{"ai":"AI"}},
+  "6555":{"issuer":"MS&Consulting","doc":"S100Y6L3","filed":"2026-05-26","terms":{"ai":"AI"}},
+  "6560":{"issuer":"エル・ティー・エス","doc":"S100XRW4","filed":"2026-03-23","terms":{"ai":"AI"}},
+  "6562":{"issuer":"ジーニー","doc":"S100YNBB","filed":"2026-06-30","terms":{"ai":"AI"}},
+  "6563":{"issuer":"みらいワークス","doc":"S100XBZI","filed":"2025-12-22","terms":{"ai":"AI","robot":"ロボティクス"}},
+  "6568":{"issuer":"神戸天然物化学","doc":"S100YACF","filed":"2026-06-23","terms":{"chip":"半導体製造"}},
+  "6572":{"issuer":"オープングループ","doc":"S100Y69Y","filed":"2026-05-25","terms":{"ai":"人工知能"}},
+  "6574":{"issuer":"コンヴァノ","doc":"S100YN95","filed":"2026-06-30","terms":{"ai":"AI"}},
+  "6578":{"issuer":"コレックホールディングス","doc":"S100Y78X","filed":"2026-05-28","terms":{"battery":"蓄電池"}},
+  "6579":{"issuer":"ログリー","doc":"S100YNSQ","filed":"2026-06-30","terms":{"ai":"機械学習"}},
+  "6580":{"issuer":"ライトアップ","doc":"S100YLCH","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "6584":{"issuer":"三櫻工業","doc":"S100YL53","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体","dc":"データセンター","battery":"蓄電池"},"terms":{}},
+  "6588":{"issuer":"東芝テック","doc":"S100YHCF","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6590":{"issuer":"芝浦メカトロニクス","doc":"S100YAST","filed":"2026-06-15","terms":{"chip":"半導体製造装置"}},
+  "6592":{"issuer":"マブチモーター","doc":"S100XUAX","filed":"2026-03-26","terms":{"robot":"協調ロボット"}},
+  "6594":{"issuer":"ニデック","doc":"S100Z5CA","filed":"2026-09-30","research":{"ai":"AI","robot":"ヒューマノイド","chip":"半導体","dc":"データセンター","space":"宇宙分野","drone":"ドローン","security":"サイバーセキュリティ","battery":"蓄電システム"},"terms":{}},
+  "6597":{"issuer":"HPCシステムズ","doc":"S100Z4KT","filed":"2026-09-28","research":{"quantum":"量子コンピュータ"},"terms":{"ai":"AI"}},
+  "6599":{"issuer":"エブレン","doc":"S100YI0V","filed":"2026-06-25","terms":{"ai":"AI","chip":"半導体"}},
+  "6613":{"issuer":"QDレーザ","doc":"S100YF90","filed":"2026-06-19","terms":{"ai":"AI","chip":"半導体","optic":"シリコンフォトニクス"}},
+  "6614":{"issuer":"シキノハイテック","doc":"S100YHLM","filed":"2026-06-23","terms":{"chip":"半導体","dc":"データセンター"}},
+  "6615":{"issuer":"ユー・エム・シー・エレクトロニクス","doc":"S100YK9A","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "6616":{"issuer":"トレックス・セミコンダクター","doc":"S100YFAJ","filed":"2026-06-23","research":{"ai":"フィジカルAI"},"terms":{"chip":"半導体"}},
+  "6617":{"issuer":"東光高岳","doc":"S100YL24","filed":"2026-06-25","terms":{"power":"変圧器","security":"セキュリティ監視"}},
+  "6619":{"issuer":"ダブル・スコープ","doc":"S100XZF3","filed":"2026-04-17","terms":{"battery":"リチウムイオン二次電池"}},
+  "6620":{"issuer":"宮越ホールディングス","doc":"S100YJZT","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "6622":{"issuer":"ダイヘン","doc":"S100YEET","filed":"2026-06-19","research":{"ai":"AI","chip":"半導体製造","battery":"蓄電池"},"terms":{"robot":"産業用ロボット","power":"変圧器"}},
+  "6627":{"issuer":"テラプローブ","doc":"S100XTOJ","filed":"2026-03-25","terms":{"chip":"半導体製造"}},
+  "6629":{"issuer":"テクノホライゾン","doc":"S100YLV9","filed":"2026-06-26","terms":{"robot":"ロボティクス"}},
+  "6632":{"issuer":"JVCケンウッド","doc":"S100YG3R","filed":"2026-06-22","research":{"ai":"AI","chip":"半導体材料","optic":"光通信用","quantum":"量子コンピュータ","security":"サイバーセキュリティ"},"terms":{}},
+  "6634":{"issuer":"JNグループ","doc":"S100XN0W","filed":"2026-02-25","research":{"ai":"AI","robot":"搬送ロボット","drone":"ドローン"},"terms":{}},
+  "6637":{"issuer":"寺崎電気産業","doc":"S100YKLJ","filed":"2026-06-26","terms":{"power":"配電盤"}},
+  "6638":{"issuer":"ミマキエンジニアリング","doc":"S100YCRC","filed":"2026-06-22","terms":{"chip":"半導体製造装置"}},
+  "6643":{"issuer":"戸上電機製作所","doc":"S100YJNT","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"power":"配電盤"}},
+  "6644":{"issuer":"大崎電気工業","doc":"S100YGJ0","filed":"2026-06-25","research":{"battery":"蓄電池"},"terms":{}},
+  "6645":{"issuer":"オムロン","doc":"S100YG81","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"power":"無停電電源装置","battery":"蓄電システム"}},
+  "6647":{"issuer":"森尾電機","doc":"S100YJH1","filed":"2026-06-25","terms":{"power":"配電盤"}},
+  "6648":{"issuer":"かわでん","doc":"S100YKAV","filed":"2026-06-25","research":{"dc":"データセンター"},"terms":{"power":"配電盤"}},
+  "6651":{"issuer":"日東工業","doc":"S100YIVN","filed":"2026-06-24","research":{"ai":"生成AI","dc":"データセンター","battery":"蓄電池","solar":"ペロブスカイト太陽電池"},"terms":{"power":"配電盤"}},
+  "6652":{"issuer":"IDEC","doc":"S100YEDS","filed":"2026-06-18","terms":{"robot":"協働ロボット"}},
+  "6653":{"issuer":"正興電機製作所","doc":"S100XU9B","filed":"2026-03-26","research":{"robot":"点検ロボット"},"terms":{"ai":"AI","dc":"データセンター","power":"変電所","battery":"蓄電所"}},
+  "6656":{"issuer":"インスペック","doc":"S100YR8L","filed":"2026-07-17","terms":{"ai":"生成AI","chip":"半導体パッケージ","dc":"データセンター"}},
+  "6658":{"issuer":"シライ電子工業","doc":"S100YEDB","filed":"2026-06-19","terms":{"chip":"半導体用","battery":"蓄電池"}},
+  "6663":{"issuer":"太洋テクノレックス","doc":"S100XRF9","filed":"2026-03-17","research":{"ai":"AI"},"terms":{"robot":"ロボットシステム","chip":"半導体パッケージ"}},
+  "6666":{"issuer":"リバーエレテック","doc":"S100YJ84","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体","optic":"光トランシーバー"},"terms":{"dc":"データセンター"}},
+  "6668":{"issuer":"アドテック プラズマ テクノロジー","doc":"S100ZKC0","filed":"2026-11-26","terms":{"chip":"半導体"}},
+  "6674":{"issuer":"ジーエス・ユアサ コーポレーション","doc":"S100YH71","filed":"2026-06-23","research":{"space":"宇宙用"},"terms":{"battery":"蓄電池"}},
+  "6675":{"issuer":"サクサ","doc":"S100YJLC","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6677":{"issuer":"エスケーエレクトロニクス","doc":"S100ZNOU","filed":"2026-12-15","terms":{"chip":"フォトマスク"}},
+  "6695":{"issuer":"キャストリコ","doc":"S100YJNO","filed":"2026-06-24","terms":{"chip":"半導体デバイス"}},
+  "6699":{"issuer":"ダイヤモンドエレクトリックホールディングス","doc":"S100YLYF","filed":"2026-06-29","research":{"battery":"リチウムイオンバッテリー","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "6701":{"issuer":"日本電気","doc":"S100YBFV","filed":"2026-06-18","research":{"ai":"AI","optic":"光海底ケーブル","quantum":"量子暗号通信","security":"サイバーセキュリティ"},"terms":{}},
+  "6702":{"issuer":"富士通","doc":"S100YM3K","filed":"2026-06-26","research":{"ai":"AI","quantum":"量子コンピュータ"},"terms":{"dc":"データセンター"}},
+  "6703":{"issuer":"沖電気工業","doc":"S100YFGL","filed":"2026-06-22","research":{"ai":"AI","robot":"搬送ロボット","chip":"半導体","optic":"光通信","auto":"自動運転トラック"},"terms":{"defense":"防衛関連"}},
+  "6706":{"issuer":"電気興業","doc":"S100YH6S","filed":"2026-06-30","research":{"ai":"深層学習","defense":"防衛事業"},"terms":{}},
+  "6707":{"issuer":"サンケン電気","doc":"S100YI8X","filed":"2026-06-24","terms":{"chip":"半導体デバイス"}},
+  "6721":{"issuer":"ウインテスト","doc":"S100XW0L","filed":"2026-03-31","research":{"ai":"AI"},"terms":{"chip":"半導体検査"}},
+  "6723":{"issuer":"ルネサスエレクトロニクス","doc":"S100XR06","filed":"2026-03-19","research":{"ai":"AI","dc":"データセンター","power":"無停電電源装置","battery":"蓄電システム"},"terms":{"chip":"半導体"}},
+  "6724":{"issuer":"セイコーエプソン","doc":"S100YJ6A","filed":"2026-06-24","research":{"ai":"AI","dc":"データセンター","space":"宇宙空間"},"terms":{"robot":"産業用ロボット","chip":"半導体"}},
+  "6727":{"issuer":"ワコム","doc":"S100YHU2","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6728":{"issuer":"アルバック","doc":"S100Z3KY","filed":"2026-09-25","research":{"quantum":"量子コンピュータ","battery":"蓄電池"},"terms":{"robot":"搬送ロボット","chip":"半導体"}},
+  "6730":{"issuer":"アクセル","doc":"S100YC4Y","filed":"2026-06-16","terms":{"ai":"AI"}},
+  "6731":{"issuer":"ピクセラ","doc":"S100XCO8","filed":"2025-12-26","terms":{"ai":"AI"}},
+  "6736":{"issuer":"サン電子","doc":"S100YKGG","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "6737":{"issuer":"EIZO","doc":"S100YEV1","filed":"2026-06-19","research":{"robot":"手術支援ロボット"},"terms":{}},
+  "6740":{"issuer":"ジャパンディスプレイ","doc":"S100YH91","filed":"2026-06-23","research":{"space":"衛星通信"},"terms":{}},
+  "6741":{"issuer":"日本信号","doc":"S100YAO1","filed":"2026-06-15","research":{"ai":"AI","robot":"ロボティクス"},"terms":{}},
+  "6744":{"issuer":"能美防災","doc":"S100YHTN","filed":"2026-06-24","terms":{"defense":"防衛機器"}},
+  "6748":{"issuer":"星和電機","doc":"S100XVH2","filed":"2026-03-30","research":{"ai":"AI"},"terms":{"chip":"半導体製造装置","optic":"光通信","power":"無停電電源装置","battery":"リチウムイオン電池"}},
+  "6752":{"issuer":"パナソニック ホールディングス","doc":"S100YETA","filed":"2026-06-19","research":{"ai":"AI","robot":"ロボティクス","dc":"データセンター","battery":"蓄電池"},"terms":{}},
+  "6753":{"issuer":"シャープ","doc":"S100YHZV","filed":"2026-06-23","research":{"ai":"AI","robot":"搬送ロボット","space":"衛星通信","drone":"無人飛行機"},"terms":{"battery":"蓄電池"}},
+  "6754":{"issuer":"アンリツ","doc":"S100YH5E","filed":"2026-06-23","research":{"ai":"AI","robot":"ロボティクス","dc":"データセンター","space":"衛星通信","battery":"全固体電池"},"terms":{"optic":"光通信用"}},
+  "6758":{"issuer":"ソニーグループ","doc":"S100YE2C","filed":"2026-06-18","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "6762":{"issuer":"TDK","doc":"S100YD2Y","filed":"2026-06-17","research":{"ai":"AI","dc":"データセンター","optic":"光電融合"},"terms":{"battery":"二次電池"}},
+  "6768":{"issuer":"タムラ製作所","doc":"S100YIQG","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体","dc":"データセンター","power":"無停電電源装置"},"terms":{}},
+  "6769":{"issuer":"ザインエレクトロニクス","doc":"S100XTHX","filed":"2026-03-26","research":{"chip":"半導体","dc":"データセンター"},"terms":{"ai":"AI"}},
+  "6770":{"issuer":"アルプスアルパイン","doc":"S100YB8V","filed":"2026-06-18","research":{"robot":"ロボティクス","auto":"自動運転技術"},"terms":{}},
+  "6771":{"issuer":"池上通信機","doc":"S100YGW1","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "6777":{"issuer":"santec Holdings","doc":"S100YH8U","filed":"2026-06-23","research":{"chip":"半導体製造装置","dc":"データセンタ"},"terms":{"optic":"光伝送装置"}},
+  "6779":{"issuer":"日本電波工業","doc":"S100YFNH","filed":"2026-06-22","research":{"ai":"AI","chip":"半導体","dc":"データセンター","optic":"光トランシーバー","space":"宇宙用"},"terms":{}},
+  "6785":{"issuer":"鈴木","doc":"S100Z35F","filed":"2026-09-24","research":{"robot":"ロボットの開発"},"terms":{"chip":"半導体関連"}},
+  "6787":{"issuer":"メイコー","doc":"S100YIE8","filed":"2026-06-26","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "6798":{"issuer":"SMK","doc":"S100YFRH","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "6800":{"issuer":"ヨコオ","doc":"S100YI9J","filed":"2026-06-24","research":{"chip":"半導体検査","optic":"光電融合"},"terms":{}},
+  "6806":{"issuer":"ヒロセ電機","doc":"S100YJDW","filed":"2026-06-24","research":{"battery":"蓄電池"},"terms":{"chip":"半導体"}},
+  "6807":{"issuer":"日本航空電子工業","doc":"S100YF73","filed":"2026-06-19","research":{"ai":"AI","dc":"データセンター","defense":"防衛装備庁","auto":"自動運転技術","quantum":"量子コンピュータ"},"terms":{"chip":"半導体製造装置","space":"宇宙用"}},
+  "6809":{"issuer":"TOA","doc":"S100YFVG","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "6810":{"issuer":"マクセル","doc":"S100YJH7","filed":"2026-06-24","terms":{"chip":"半導体製造","battery":"リチウムイオン電池"}},
+  "6814":{"issuer":"古野電気","doc":"S100Y3Q6","filed":"2026-05-18","research":{"ai":"AI","defense":"防衛装備品","auto":"無人運航船","drone":"ドローン"},"terms":{}},
+  "6820":{"issuer":"アイコム","doc":"S100YGGJ","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "6822":{"issuer":"大井電気","doc":"S100YI6A","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "6823":{"issuer":"リオン","doc":"S100YI2O","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "6824":{"issuer":"新コスモス電機","doc":"S100YJBP","filed":"2026-06-26","research":{"chip":"半導体"},"terms":{}},
+  "6832":{"issuer":"アオイ電子","doc":"S100YLRR","filed":"2026-06-26","research":{"ai":"AI","dc":"データセンター"},"terms":{"chip":"半導体"}},
+  "6834":{"issuer":"精工技研","doc":"S100YB9C","filed":"2026-06-18","research":{"dc":"データセンター"},"terms":{"optic":"光通信用"}},
+  "6835":{"issuer":"アライドテレシスホールディングス","doc":"S100XVFP","filed":"2026-03-30","research":{"ai":"AI","dc":"データセンター","security":"サイバーセキュリティ"},"terms":{}},
+  "6836":{"issuer":"ぷらっとホーム","doc":"S100YHPG","filed":"2026-06-25","research":{"dc":"データセンター"},"terms":{}},
+  "6838":{"issuer":"多摩川ホールディングス","doc":"S100XHR9","filed":"2026-01-28","terms":{"optic":"光伝送装置"}},
+  "6841":{"issuer":"横河電機","doc":"S100YE3H","filed":"2026-06-18","research":{"ai":"AI","security":"サイバーセキュリティ"},"terms":{"optic":"光通信"}},
+  "6844":{"issuer":"新電元工業","doc":"S100YHJ7","filed":"2026-06-24","research":{"robot":"ロボティクス","security":"サイバーセキュリティ"},"terms":{"chip":"半導体"}},
+  "6845":{"issuer":"アズビル","doc":"S100YEE5","filed":"2026-06-19","research":{"ai":"人工知能","dc":"データセンタ"},"terms":{"chip":"半導体"}},
+  "6848":{"issuer":"東亜ディーケーケー","doc":"S100YFF9","filed":"2026-06-19","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "6850":{"issuer":"チノー","doc":"S100YJHF","filed":"2026-06-25","research":{"chip":"半導体"},"terms":{}},
+  "6855":{"issuer":"日本電子材料","doc":"S100YHWG","filed":"2026-06-24","terms":{"chip":"半導体検査"}},
+  "6856":{"issuer":"堀場製作所","doc":"S100XSIJ","filed":"2026-03-23","research":{"battery":"二次電池"},"terms":{"chip":"半導体"}},
+  "6857":{"issuer":"アドバンテスト","doc":"S100YKTA","filed":"2026-06-26","research":{"ai":"AI","optic":"光電融合"},"terms":{"chip":"半導体"}},
+  "6858":{"issuer":"小野測器","doc":"S100XR77","filed":"2026-03-16","research":{"ai":"AI","chip":"半導体","battery":"二次電池"},"terms":{}},
+  "6859":{"issuer":"エスペック","doc":"S100YG4Z","filed":"2026-06-23","research":{"ai":"AI"},"terms":{"chip":"半導体","battery":"二次電池"}},
+  "6862":{"issuer":"ミナトホールディングス","doc":"S100YKH4","filed":"2026-06-25","terms":{"chip":"半導体事業"}},
+  "6863":{"issuer":"ニレコ","doc":"S100YFWS","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"chip":"半導体検査","battery":"二次電池","solar":"ペロブスカイト太陽電池"}},
+  "6864":{"issuer":"エヌエフホールディングス","doc":"S100YIMB","filed":"2026-06-24","terms":{"battery":"蓄電システム"}},
+  "6869":{"issuer":"シスメックス","doc":"S100YFAW","filed":"2026-06-22","research":{"robot":"ロボット事業"},"terms":{}},
+  "6870":{"issuer":"日本フェンオール","doc":"S100XU9W","filed":"2026-03-30","terms":{"chip":"半導体製造装置"}},
+  "6871":{"issuer":"日本マイクロニクス","doc":"S100XTD8","filed":"2026-03-25","terms":{"chip":"半導体"}},
+  "6874":{"issuer":"協立電機","doc":"S100Z39B","filed":"2026-09-24","research":{"ai":"フィジカルAI"},"terms":{"chip":"半導体"}},
+  "6875":{"issuer":"メガチップス","doc":"S100YDEK","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "6877":{"issuer":"OBARA GROUP","doc":"S100XB5N","filed":"2025-12-22","research":{"power":"変電所"},"terms":{}},
+  "6882":{"issuer":"三社電機製作所","doc":"S100YFP9","filed":"2026-06-22","research":{"battery":"蓄電池"},"terms":{"chip":"半導体","power":"変圧器"}},
+  "6890":{"issuer":"フェローテック","doc":"S100YJVG","filed":"2026-06-25","research":{"ai":"AI","optic":"光通信","battery":"二次電池"},"terms":{"chip":"半導体"}},
+  "6898":{"issuer":"トミタ電機","doc":"S100Y0O4","filed":"2026-04-24","research":{"ai":"AI","chip":"半導体製造装置"},"terms":{}},
+  "6899":{"issuer":"ASTI","doc":"S100YD3Z","filed":"2026-06-17","research":{"space":"人工衛星","battery":"リチウムイオン電池"},"terms":{"robot":"産業用ロボット"}},
+  "6902":{"issuer":"デンソー","doc":"S100Y9T1","filed":"2026-06-11","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "6904":{"issuer":"原田工業","doc":"S100YJHN","filed":"2026-06-25","research":{"auto":"自動運転技術"},"terms":{}},
+  "6905":{"issuer":"コーセル","doc":"S100YUI9","filed":"2026-08-10","terms":{"chip":"半導体製造装置"}},
+  "6907":{"issuer":"ジオマテック","doc":"S100YKF2","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "6908":{"issuer":"イリソ電子工業","doc":"S100Z57M","filed":"2026-09-30","research":{"ai":"フィジカルAI","robot":"ヒューマノイド"},"terms":{}},
+  "6914":{"issuer":"オプテックスグループ","doc":"S100XU36","filed":"2026-03-26","research":{"ai":"AI","robot":"産業ロボット","chip":"半導体","dc":"データセンター","battery":"二次電池"},"terms":{}},
+  "6918":{"issuer":"アバールデータ","doc":"S100Y38P","filed":"2026-06-24","research":{"optic":"光ファイバ"},"terms":{"chip":"半導体製造装置"}},
+  "6919":{"issuer":"ケル","doc":"S100YJK1","filed":"2026-06-25","research":{"drone":"ドローン"},"terms":{}},
+  "6920":{"issuer":"レーザーテック","doc":"S100Z32V","filed":"2026-09-24","research":{"ai":"AI"},"terms":{"chip":"半導体関連"}},
+  "6925":{"issuer":"ウシオ電機","doc":"S100YKRT","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体用","dc":"データセンター"},"terms":{}},
+  "6926":{"issuer":"岡谷電機産業","doc":"S100YJ7H","filed":"2026-06-24","research":{"chip":"半導体製造装置"},"terms":{"power":"送配電"}},
+  "6927":{"issuer":"ヘリオス テクノ ホールディング","doc":"S100YF8D","filed":"2026-06-22","research":{"chip":"半導体製造装置"},"terms":{}},
+  "6928":{"issuer":"エノモト","doc":"S100YF9J","filed":"2026-06-22","terms":{"chip":"半導体用","optic":"光通信"}},
+  "6941":{"issuer":"山一電機","doc":"S100YHIH","filed":"2026-06-24","research":{"dc":"データセンター","space":"人工衛星","drone":"ドローン"},"terms":{"chip":"半導体検査"}},
+  "6946":{"issuer":"日本アビオニクス","doc":"S100YDXW","filed":"2026-06-18","research":{"ai":"AI","chip":"半導体"},"terms":{"space":"宇宙用","defense":"防衛用"}},
+  "6947":{"issuer":"図研","doc":"S100YD7O","filed":"2026-06-19","research":{"ai":"AI","chip":"半導体設計"},"terms":{}},
+  "6951":{"issuer":"日本電子","doc":"S100YIDD","filed":"2026-06-23","research":{"chip":"半導体"},"terms":{}},
+  "6952":{"issuer":"カシオ計算機","doc":"S100YJ1H","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "6954":{"issuer":"ファナック","doc":"S100YG3Q","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"robot":"ロボットシステム"}},
+  "6955":{"issuer":"FDK","doc":"S100YH9L","filed":"2026-06-23","research":{"ai":"AI"},"terms":{"battery":"蓄電システム"}},
+  "6958":{"issuer":"日本シイエムケイ","doc":"S100YHVS","filed":"2026-06-23","research":{"space":"宇宙航空研究開発機構","auto":"自動運転技術"},"terms":{}},
+  "6961":{"issuer":"エンプラス","doc":"S100YLHU","filed":"2026-06-26","research":{"ai":"AI","dc":"データセンター"},"terms":{"chip":"半導体","optic":"光通信"}},
+  "6962":{"issuer":"大真空","doc":"S100YKVO","filed":"2026-06-25","research":{"optic":"光トランシーバ"},"terms":{}},
+  "6963":{"issuer":"ローム","doc":"S100YF41","filed":"2026-06-19","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "6965":{"issuer":"浜松ホトニクス","doc":"S100ZOOR","filed":"2026-12-17","terms":{"chip":"半導体"}},
+  "6966":{"issuer":"三井ハイテック","doc":"S100XZDC","filed":"2026-04-17","research":{"chip":"半導体"},"terms":{}},
+  "6971":{"issuer":"京セラ","doc":"S100YF47","filed":"2026-06-19","research":{"ai":"AI","robot":"協働ロボット","dc":"データセンター","optic":"光通信","battery":"蓄電池"},"terms":{"chip":"半導体"}},
+  "6976":{"issuer":"太陽誘電","doc":"S100YHU5","filed":"2026-06-23","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "6977":{"issuer":"日本抵抗器製作所","doc":"S100XUGC","filed":"2026-03-27","research":{"ai":"AI"},"terms":{}},
+  "6981":{"issuer":"村田製作所","doc":"S100YHPY","filed":"2026-06-24","research":{"ai":"AI","robot":"ヒューマノイド","chip":"半導体用"},"terms":{"battery":"リチウムイオン二次電池"}},
+  "6986":{"issuer":"双葉電子工業","doc":"S100YK0D","filed":"2026-06-25","research":{"ai":"AI","drone":"無人航空機"},"terms":{"robot":"ロボティクス"}},
+  "6988":{"issuer":"日東電工","doc":"S100YCAR","filed":"2026-06-17","research":{"ai":"AI","chip":"半導体","dc":"データセンター"},"terms":{}},
+  "6989":{"issuer":"北陸電気工業","doc":"S100YJZD","filed":"2026-06-25","research":{"chip":"半導体","space":"宇宙開発"},"terms":{}},
+  "6994":{"issuer":"指月電機製作所","doc":"S100YKEP","filed":"2026-06-25","research":{"ai":"機械学習","chip":"半導体関連"},"terms":{}},
+  "6995":{"issuer":"東海理化電機製作所","doc":"S100Y9M2","filed":"2026-06-09","research":{"chip":"半導体関連","auto":"自動運転レベル"},"terms":{}},
+  "6996":{"issuer":"ニチコン","doc":"S100YLMG","filed":"2026-06-26","research":{"ai":"生成AI","chip":"半導体","fusion":"フュージョンエネルギー"},"terms":{"power":"変圧器","battery":"リチウムイオン二次電池"}},
+  "6997":{"issuer":"日本ケミコン","doc":"S100YL3Z","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体","dc":"データセンター"},"terms":{}},
+  "6998":{"issuer":"日本タングステン","doc":"S100YIQP","filed":"2026-06-25","research":{"ai":"AI","battery":"二次電池"},"terms":{"chip":"半導体"}},
+  "6999":{"issuer":"KOA","doc":"S100YDTW","filed":"2026-06-19","research":{"ai":"AI","dc":"データセンター","optic":"光通信","battery":"蓄電池"},"terms":{}},
+  "7003":{"issuer":"三井E&S","doc":"S100YKIO","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "7004":{"issuer":"カナデビア","doc":"S100YGOR","filed":"2026-06-22","research":{"ai":"AI","robot":"溶接ロボット","chip":"半導体","battery":"リチウムイオン電池"},"terms":{}},
+  "7011":{"issuer":"三菱重工業","doc":"S100YHZG","filed":"2026-06-24","research":{"ai":"AI","robot":"搬送ロボット","chip":"半導体","security":"サイバーセキュリティ"},"terms":{"dc":"データセンター","space":"宇宙機器"}},
+  "7012":{"issuer":"川崎重工業","doc":"S100Y99Z","filed":"2026-06-19","research":{"ai":"フィジカルAI","chip":"半導体製造","space":"宇宙事業","defense":"防衛事業","auto":"自動運転システム"},"terms":{"robot":"ロボット事業"}},
+  "7013":{"issuer":"IHI","doc":"S100YENT","filed":"2026-06-22","research":{"ai":"機械学習","space":"宇宙事業","quantum":"量子コンピュータ"},"terms":{"defense":"防衛機器"}},
+  "7022":{"issuer":"サノヤスホールディングス","doc":"S100YDDF","filed":"2026-06-19","research":{"ai":"AI","robot":"ロボットの活用"},"terms":{"power":"配電盤"}},
+  "7030":{"issuer":"スプリックス","doc":"S100XCTM","filed":"2025-12-26","terms":{"ai":"AI"}},
+  "7031":{"issuer":"インバウンドテック","doc":"S100YMRC","filed":"2026-06-29","terms":{"ai":"生成AI"}},
+  "7033":{"issuer":"マネジメントソリューションズ","doc":"S100XT2O","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "7036":{"issuer":"イーエムネットジャパン","doc":"S100XVWO","filed":"2026-03-31","terms":{"ai":"生成AI"}},
+  "7039":{"issuer":"ブリッジインターナショナルグループ","doc":"S100XV70","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "7043":{"issuer":"アルー","doc":"S100XT2J","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "7044":{"issuer":"ピアラ","doc":"S100XTO4","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "7046":{"issuer":"TDSE","doc":"S100YJTH","filed":"2026-06-26","terms":{"ai":"生成AI"}},
+  "7057":{"issuer":"エヌ・シー・エヌ","doc":"S100YCPU","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "7059":{"issuer":"コプロ・ホールディングス","doc":"S100YDFZ","filed":"2026-06-18","terms":{"chip":"半導体"}},
+  "7060":{"issuer":"ギークス","doc":"S100YJZ1","filed":"2026-06-25","terms":{"ai":"生成AI"}},
+  "7063":{"issuer":"Birdman","doc":"S100Z4LC","filed":"2026-09-29","terms":{"battery":"系統用蓄電池"}},
+  "7066":{"issuer":"ピアズ","doc":"S100XD95","filed":"2025-12-25","terms":{"ai":"AI"}},
+  "7067":{"issuer":"ブランディングテクノロジー","doc":"S100YKT7","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "7072":{"issuer":"インティメート・マージャー","doc":"S100XBTQ","filed":"2025-12-22","terms":{"ai":"生成AI"}},
+  "7077":{"issuer":"ALiNKインターネット","doc":"S100Y69B","filed":"2026-05-27","terms":{"ai":"AI"}},
+  "7078":{"issuer":"INCLUSIVE Holdings","doc":"S100YMA3","filed":"2026-06-26","terms":{"space":"宇宙関連事業"}},
+  "7081":{"issuer":"コーユーレンティア","doc":"S100XTYD","filed":"2026-03-25","terms":{"battery":"蓄電池"}},
+  "7084":{"issuer":"Smile Holdings","doc":"S100YL46","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "7087":{"issuer":"ウイルテック","doc":"S100YHRI","filed":"2026-06-25","terms":{"robot":"ロボットの導入"}},
+  "7089":{"issuer":"フォースタートアップス","doc":"S100YIA4","filed":"2026-06-23","terms":{"space":"宇宙輸送"}},
+  "7090":{"issuer":"リグア","doc":"S100YJLO","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "7093":{"issuer":"アディッシュ","doc":"S100XV2Z","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "7095":{"issuer":"Macbee Planet","doc":"S100YSEQ","filed":"2026-07-27","terms":{"ai":"機械学習"}},
+  "7114":{"issuer":"フーディソン","doc":"S100YJIB","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "7157":{"issuer":"ライフネット生命保険","doc":"S100YC7R","filed":"2026-06-16","terms":{"ai":"AI"}},
+  "7162":{"issuer":"アストマックス","doc":"S100YHVT","filed":"2026-06-25","terms":{"battery":"蓄電池"}},
+  "7185":{"issuer":"ヒロセ通商","doc":"S100YJPR","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "7196":{"issuer":"Casa","doc":"S100XZL9","filed":"2026-04-23","research":{"ai":"AI"},"terms":{}},
+  "7201":{"issuer":"日産自動車","doc":"S100YH2B","filed":"2026-06-22","research":{"ai":"AI","auto":"自動運転車","battery":"リチウムイオンバッテリー"},"terms":{}},
+  "7202":{"issuer":"いすゞ自動車","doc":"S100YFBQ","filed":"2026-06-23","research":{"ai":"AI","auto":"自動運転サービス"},"terms":{}},
+  "7203":{"issuer":"トヨタ自動車","doc":"S100Y8NY","filed":"2026-06-10","research":{"ai":"AI","dc":"データセンター"},"terms":{}},
+  "7213":{"issuer":"レシップホールディングス","doc":"S100YCPI","filed":"2026-06-18","terms":{"power":"無停電電源装置"}},
+  "7215":{"issuer":"ファルテック","doc":"S100YEJ6","filed":"2026-06-18","research":{"ai":"AI"},"terms":{}},
+  "7218":{"issuer":"田中精密工業","doc":"S100YH4P","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "7220":{"issuer":"武蔵精密工業","doc":"S100YGX6","filed":"2026-06-22","research":{"ai":"生成AI","dc":"データセンター"},"terms":{}},
+  "7222":{"issuer":"日産車体","doc":"S100YGCO","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "7224":{"issuer":"新明和工業","doc":"S100YFNV","filed":"2026-06-24","research":{"robot":"自律走行ロボット"},"terms":{"drone":"無人航空機"}},
+  "7231":{"issuer":"トピー工業","doc":"S100YJBN","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "7238":{"issuer":"曙ブレーキ工業","doc":"S100YHCS","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "7242":{"issuer":"カヤバ","doc":"S100YHB1","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "7245":{"issuer":"大同メタル工業","doc":"S100YFV2","filed":"2026-06-22","research":{"ai":"AI","robot":"ロボティクス"},"terms":{}},
+  "7247":{"issuer":"ミクニ","doc":"S100YLLZ","filed":"2026-06-26","terms":{"space":"宇宙用"}},
+  "7259":{"issuer":"アイシン","doc":"S100YAWO","filed":"2026-06-12","research":{"ai":"人工知能","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "7267":{"issuer":"本田技研工業","doc":"S100YDD9","filed":"2026-06-18","research":{"robot":"ロボティクス","space":"宇宙輸送","battery":"リチウムイオンバッテリー"},"terms":{}},
+  "7269":{"issuer":"スズキ","doc":"S100YFG2","filed":"2026-06-23","research":{"robot":"産業用ロボット","auto":"自動運転技術"},"terms":{}},
+  "7270":{"issuer":"SUBARU","doc":"S100YFKZ","filed":"2026-06-22","research":{"ai":"AI","optic":"光ファイバ","space":"宇宙事業","defense":"防衛分野"},"terms":{}},
+  "7271":{"issuer":"安永","doc":"S100YFR1","filed":"2026-06-24","research":{"ai":"AI","chip":"半導体デバイス","battery":"二次電池"},"terms":{}},
+  "7272":{"issuer":"ヤマハ発動機","doc":"S100XRTH","filed":"2026-03-23","terms":{"robot":"ロボティクス","chip":"半導体製造"}},
+  "7276":{"issuer":"小糸製作所","doc":"S100YHHQ","filed":"2026-06-24","research":{"auto":"自動運転技術"},"terms":{}},
+  "7278":{"issuer":"エクセディ","doc":"S100YBAF","filed":"2026-06-15","research":{"drone":"ドローン"},"terms":{}},
+  "7280":{"issuer":"ミツバ","doc":"S100Y9OD","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "7283":{"issuer":"愛三工業","doc":"S100Y9N3","filed":"2026-06-11","research":{"robot":"協働ロボット"},"terms":{}},
+  "7299":{"issuer":"フジオーゼックス","doc":"S100YCH0","filed":"2026-06-17","terms":{"chip":"半導体","battery":"リチウムイオン電池"}},
+  "7309":{"issuer":"シマノ","doc":"S100XQSE","filed":"2026-03-17","research":{"ai":"AI"},"terms":{}},
+  "7318":{"issuer":"セレンディップ・ホールディングス","doc":"S100YI8U","filed":"2026-06-24","research":{"ai":"AI"},"terms":{"robot":"協働ロボット"}},
+  "7320":{"issuer":"Solvvy","doc":"S100Z3SN","filed":"2026-09-24","terms":{"ai":"AI","battery":"蓄電システム"}},
+  "7325":{"issuer":"アイリックコーポレーション","doc":"S100Z4GS","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "7351":{"issuer":"グッドパッチ","doc":"S100ZKDJ","filed":"2026-11-27","terms":{"ai":"AI"}},
+  "7352":{"issuer":"TWOSTONE&Sons","doc":"S100ZJHX","filed":"2026-11-24","terms":{"ai":"AI"}},
+  "7353":{"issuer":"KIYOラーニング","doc":"S100XSRQ","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "7357":{"issuer":"ジオコード","doc":"S100Y7GV","filed":"2026-05-29","terms":{"ai":"AI"}},
+  "7361":{"issuer":"ヒューマンクリエイションホールディングス","doc":"S100ZONN","filed":"2026-12-17","terms":{"ai":"AI"}},
+  "7370":{"issuer":"Enjin","doc":"S100YXYC","filed":"2026-08-21","terms":{"ai":"AI"}},
+  "7371":{"issuer":"Zenken","doc":"S100Z3YQ","filed":"2026-09-28","terms":{"ai":"生成AI"}},
+  "7373":{"issuer":"アイドマ・ホールディングス","doc":"S100ZKN1","filed":"2026-11-27","terms":{"ai":"AI"}},
+  "7377":{"issuer":"DNホールディングス","doc":"S100Z4Q1","filed":"2026-09-30","research":{"ai":"AI"},"terms":{}},
+  "7409":{"issuer":"AeroEdge","doc":"S100Z4JK","filed":"2026-09-28","terms":{"space":"宇宙産業","defense":"防衛関連"}},
+  "7419":{"issuer":"ノジマ","doc":"S100YAOT","filed":"2026-06-12","terms":{"optic":"光ファイバー","space":"衛星放送事業"}},
+  "7433":{"issuer":"伯東","doc":"S100YI3S","filed":"2026-06-23","research":{"chip":"半導体製造","battery":"二次電池"},"terms":{}},
+  "7435":{"issuer":"ナ・デックス","doc":"S100YSCT","filed":"2026-07-27","research":{"chip":"半導体デバイス"},"terms":{}},
+  "7446":{"issuer":"東北化学薬品","doc":"S100ZO0H","filed":"2026-12-16","terms":{"chip":"半導体"}},
+  "7456":{"issuer":"松田産業","doc":"S100YGWM","filed":"2026-06-23","research":{"chip":"半導体","battery":"リチウムイオン電池"},"terms":{}},
+  "7459":{"issuer":"メディパルホールディングス","doc":"S100YI1C","filed":"2026-06-23","research":{"ai":"AI","robot":"ロボットアーム","chip":"半導体製造"},"terms":{}},
+  "7472":{"issuer":"鳥羽洋行","doc":"S100YC9S","filed":"2026-06-18","terms":{"robot":"ロボットの販売","chip":"半導体製造装置"}},
+  "7480":{"issuer":"スズデン","doc":"S100YG54","filed":"2026-06-22","terms":{"chip":"半導体製造装置"}},
+  "7500":{"issuer":"西川計測","doc":"S100Z3XS","filed":"2026-09-28","terms":{"robot":"産業ロボット"}},
+  "7505":{"issuer":"扶桑電通","doc":"S100ZNVC","filed":"2026-12-15","research":{"ai":"AI"},"terms":{}},
+  "7510":{"issuer":"たけびし","doc":"S100YHGY","filed":"2026-06-23","terms":{"chip":"半導体"}},
+  "7525":{"issuer":"リックス","doc":"S100YGQ4","filed":"2026-06-23","research":{"robot":"ロボットの開発"},"terms":{"chip":"半導体"}},
+  "7537":{"issuer":"丸文","doc":"S100YIN7","filed":"2026-06-24","terms":{"ai":"AI","chip":"半導体","space":"宇宙機器"}},
+  "7565":{"issuer":"萬世電機","doc":"S100YLNO","filed":"2026-06-29","terms":{"chip":"半導体"}},
+  "7585":{"issuer":"かんなん丸","doc":"S100Z46T","filed":"2026-09-25","terms":{"ai":"AI"}},
+  "7595":{"issuer":"アルゴグラフィックス","doc":"S100YF23","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "7603":{"issuer":"ジーイエット","doc":"S100Y5TM","filed":"2026-05-22","terms":{"ai":"生成AI"}},
+  "7609":{"issuer":"ダイトロン","doc":"S100XUE0","filed":"2026-03-27","research":{"optic":"光ファイバー"},"terms":{"chip":"半導体"}},
+  "7673":{"issuer":"ダイコー通産","doc":"S100YYF5","filed":"2026-08-27","terms":{"dc":"データセンター"}},
+  "7677":{"issuer":"ヤシマキザイ","doc":"S100YJ1S","filed":"2026-06-25","terms":{"power":"変電設備"}},
+  "7689":{"issuer":"コパ・コーポレーション","doc":"S100Y7HW","filed":"2026-05-29","research":{"ai":"生成AI"},"terms":{}},
+  "7692":{"issuer":"アースインフィニティ","doc":"S100Z9U5","filed":"2026-10-26","terms":{"power":"送配電","battery":"蓄電池"}},
+  "7694":{"issuer":"いつも","doc":"S100YI9F","filed":"2026-06-24","terms":{"ai":"生成AI"}},
+  "7701":{"issuer":"島津製作所","doc":"S100YGJF","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体製造","fusion":"核融合発電"},"terms":{}},
+  "7702":{"issuer":"JMS","doc":"S100YF50","filed":"2026-06-22","research":{"ai":"AI","space":"宇宙航空研究開発機構"},"terms":{}},
+  "7711":{"issuer":"助川電気工業","doc":"S100ZNQW","filed":"2026-12-14","terms":{"chip":"半導体"}},
+  "7713":{"issuer":"シグマ光機","doc":"S100YXKH","filed":"2026-08-24","research":{"chip":"半導体","quantum":"量子技術"},"terms":{}},
+  "7715":{"issuer":"長野計器","doc":"S100YLAN","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体","dc":"データセンター","optic":"光ファイバ","space":"宇宙分野","fusion":"フュージョンエネルギー"},"terms":{}},
+  "7717":{"issuer":"ブイ・テクノロジー","doc":"S100YITH","filed":"2026-06-24","terms":{"chip":"半導体"}},
+  "7719":{"issuer":"東京衡機","doc":"S100Y7MQ","filed":"2026-05-29","research":{"drone":"ドローン"},"terms":{"ai":"AI"}},
+  "7721":{"issuer":"東京計器","doc":"S100YMS0","filed":"2026-06-29","research":{"ai":"AI","chip":"半導体製造装置","optic":"光ファイバ","space":"宇宙事業","auto":"無人運航船"},"terms":{"defense":"防衛関連"}},
+  "7723":{"issuer":"愛知時計電機","doc":"S100YF4W","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "7725":{"issuer":"インターアクション","doc":"S100YYJX","filed":"2026-08-27","terms":{"ai":"AI","chip":"半導体"}},
+  "7729":{"issuer":"東京精密","doc":"S100YEOP","filed":"2026-06-19","terms":{"chip":"半導体製造装置"}},
+  "7730":{"issuer":"マニー","doc":"S100ZJ79","filed":"2026-11-20","research":{"robot":"ロボティクス"},"terms":{}},
+  "7731":{"issuer":"ニコン","doc":"S100YKBP","filed":"2026-06-25","research":{"ai":"AI","chip":"半導体","space":"宇宙航空研究開発機構"},"terms":{}},
+  "7733":{"issuer":"オリンパス","doc":"S100YDN3","filed":"2026-06-18","research":{"ai":"AI","robot":"ロボティクス"},"terms":{}},
+  "7734":{"issuer":"理研計器","doc":"S100YIB1","filed":"2026-06-24","research":{"chip":"半導体"},"terms":{}},
+  "7735":{"issuer":"SCREENホールディングス","doc":"S100YK9N","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"chip":"半導体製造装置"}},
+  "7740":{"issuer":"タムロン","doc":"S100XUB4","filed":"2026-03-26","terms":{"drone":"ドローン"}},
+  "7741":{"issuer":"HOYA","doc":"S100Y90T","filed":"2026-06-05","research":{"ai":"AI","dc":"データセンター","optic":"光トランシーバー"},"terms":{"chip":"半導体用"}},
+  "7743":{"issuer":"シード","doc":"S100YGWB","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "7745":{"issuer":"A&Dホロンホールディングス","doc":"S100YHHI","filed":"2026-06-23","terms":{"chip":"半導体関連"}},
+  "7746":{"issuer":"岡本硝子","doc":"S100YL4M","filed":"2026-06-26","research":{"ai":"生成AI","chip":"半導体検査","dc":"データセンター","optic":"光通信用"},"terms":{}},
+  "7747":{"issuer":"朝日インテック","doc":"S100Z3SS","filed":"2026-09-28","terms":{"robot":"ロボティクス"}},
+  "7751":{"issuer":"キヤノン","doc":"S100XTLJ","filed":"2026-03-25","research":{"ai":"機械学習","solar":"ペロブスカイト太陽電池"},"terms":{"chip":"半導体"}},
+  "7752":{"issuer":"リコー","doc":"S100YBFF","filed":"2026-06-16","research":{"ai":"AI","robot":"ロボット制御","chip":"半導体製造装置","battery":"リチウムイオンバッテリー","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "7760":{"issuer":"IMV","doc":"S100ZOOA","filed":"2026-12-17","research":{"space":"宇宙ビジネス"},"terms":{}},
+  "7762":{"issuer":"シチズン時計","doc":"S100YGYK","filed":"2026-06-23","research":{"ai":"AI","chip":"半導体"},"terms":{}},
+  "7779":{"issuer":"CYBERDYNE","doc":"S100YIAC","filed":"2026-06-23","terms":{"ai":"AI","robot":"搬送ロボット"}},
+  "7794":{"issuer":"イーディーピー","doc":"S100YJVF","filed":"2026-06-24","terms":{"chip":"半導体"}},
+  "7811":{"issuer":"中本パックス","doc":"S100Y635","filed":"2026-05-25","terms":{"chip":"半導体関連","battery":"二次電池"}},
+  "7812":{"issuer":"クレステック","doc":"S100Z3BW","filed":"2026-09-24","research":{"ai":"AI"},"terms":{"robot":"産業用ロボット"}},
+  "7826":{"issuer":"フルヤ金属","doc":"S100Z403","filed":"2026-09-28","terms":{"chip":"半導体","optic":"光ファイバ"}},
+  "7833":{"issuer":"アイフィスジャパン","doc":"S100XT95","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "7836":{"issuer":"アビックス","doc":"S100YM6H","filed":"2026-06-29","research":{"ai":"AI"},"terms":{}},
+  "7840":{"issuer":"フランスベッドホールディングス","doc":"S100YE44","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "7846":{"issuer":"パイロットコーポレーション","doc":"S100XU5I","filed":"2026-03-26","research":{"chip":"半導体製造装置"},"terms":{}},
+  "7856":{"issuer":"萩原工業","doc":"S100XHSU","filed":"2026-01-28","research":{"chip":"半導体関連","battery":"二次電池"},"terms":{}},
+  "7875":{"issuer":"竹田iPホールディングス","doc":"S100YEOH","filed":"2026-06-19","terms":{"chip":"半導体関連"}},
+  "7885":{"issuer":"タカノ","doc":"S100YITM","filed":"2026-06-25","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "7888":{"issuer":"三光合成","doc":"S100YZ2B","filed":"2026-08-28","research":{"ai":"AI"},"terms":{}},
+  "7893":{"issuer":"プロネクサス","doc":"S100YEYJ","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "7902":{"issuer":"ソノコム","doc":"S100YJAF","filed":"2026-06-24","terms":{"chip":"フォトマスク"}},
+  "7908":{"issuer":"きもと","doc":"S100Y5JR","filed":"2026-05-22","research":{"ai":"AI","robot":"ロボティクス","chip":"半導体製造"},"terms":{}},
+  "7911":{"issuer":"TOPPANホールディングス","doc":"S100YIAY","filed":"2026-06-24","research":{"ai":"大規模言語モデル","quantum":"量子コンピュータ"},"terms":{"chip":"半導体関連","battery":"二次電池"}},
+  "7912":{"issuer":"大日本印刷","doc":"S100YF74","filed":"2026-06-23","research":{"optic":"光電融合"},"terms":{"ai":"生成AI","chip":"フォトマスク","battery":"リチウムイオン電池"}},
+  "7916":{"issuer":"光村印刷","doc":"S100YL1G","filed":"2026-06-25","research":{"chip":"半導体製造"},"terms":{}},
+  "7917":{"issuer":"ZACROS","doc":"S100YAZH","filed":"2026-06-17","research":{"ai":"AI","chip":"半導体","battery":"リチウムイオンバッテリー"},"terms":{}},
+  "7944":{"issuer":"ローランド","doc":"S100XNYW","filed":"2026-03-05","research":{"ai":"AI"},"terms":{}},
+  "7951":{"issuer":"ヤマハ","doc":"S100YJE7","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "7952":{"issuer":"河合楽器製作所","doc":"S100YG4C","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "7963":{"issuer":"興研","doc":"S100XTH9","filed":"2026-03-25","research":{"chip":"半導体"},"terms":{}},
+  "7966":{"issuer":"リンテック","doc":"S100YBFC","filed":"2026-06-17","research":{"ai":"生成AI"},"terms":{"chip":"半導体関連"}},
+  "7970":{"issuer":"信越ポリマー","doc":"S100YE3Y","filed":"2026-06-19","terms":{"chip":"半導体関連"}},
+  "7972":{"issuer":"イトーキ","doc":"S100XRIU","filed":"2026-03-18","research":{"ai":"生成AI"},"terms":{}},
+  "7974":{"issuer":"任天堂","doc":"S100Y9NX","filed":"2026-06-25","research":{"ai":"深層学習","chip":"半導体メモリ"},"terms":{}},
+  "7983":{"issuer":"ミロク","doc":"S100XHE6","filed":"2026-01-27","research":{"ai":"生成AI"},"terms":{}},
+  "7988":{"issuer":"ニフコ","doc":"S100YGQB","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "7992":{"issuer":"セーラー万年筆","doc":"S100XUCR","filed":"2026-03-26","terms":{"robot":"ロボットの製造"}},
+  "7995":{"issuer":"バルカー","doc":"S100YC38","filed":"2026-06-16","research":{"ai":"機械学習","chip":"半導体"},"terms":{}},
+  "8001":{"issuer":"伊藤忠商事","doc":"S100YA6H","filed":"2026-06-12","terms":{"chip":"半導体","optic":"光ケーブル","space":"宇宙事業","battery":"蓄電池"}},
+  "8002":{"issuer":"丸紅","doc":"S100YAY4","filed":"2026-06-12","terms":{"chip":"半導体","battery":"蓄電池"}},
+  "8015":{"issuer":"豊田通商","doc":"S100YD8J","filed":"2026-06-18","terms":{"chip":"半導体","security":"サイバーセキュリティ"}},
+  "8020":{"issuer":"兼松","doc":"S100YGCZ","filed":"2026-06-22","research":{"ai":"生成AI"},"terms":{"chip":"半導体","defense":"防衛関連"}},
+  "8035":{"issuer":"東京エレクトロン","doc":"S100YEOO","filed":"2026-06-22","research":{"ai":"AI"},"terms":{"chip":"半導体製造装置"}},
+  "8051":{"issuer":"山善","doc":"S100YBDH","filed":"2026-06-15","terms":{"robot":"産業用ロボット","chip":"半導体","battery":"蓄電池"}},
+  "8053":{"issuer":"住友商事","doc":"S100YARD","filed":"2026-06-12","terms":{"ai":"AI"}},
+  "8056":{"issuer":"BIPROGY","doc":"S100YFCP","filed":"2026-06-22","research":{"ai":"AI","quantum":"量子アニーリング"},"terms":{}},
+  "8057":{"issuer":"内田洋行","doc":"S100Z6XO","filed":"2026-10-09","research":{"ai":"AI"},"terms":{}},
+  "8059":{"issuer":"第一実業","doc":"S100YGOV","filed":"2026-06-23","research":{"ai":"AI"},"terms":{"battery":"リチウムイオン電池"}},
+  "8060":{"issuer":"キヤノンマーケティングジャパン","doc":"S100XS8C","filed":"2026-03-24","research":{"ai":"生成AI"},"terms":{"chip":"半導体"}},
+  "8065":{"issuer":"佐藤商事","doc":"S100YFE8","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "8081":{"issuer":"カナデン","doc":"S100YFEF","filed":"2026-06-22","terms":{"chip":"半導体","power":"無停電電源装置","defense":"防衛装備品"}},
+  "8084":{"issuer":"RYODEN","doc":"S100YGNM","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "8088":{"issuer":"岩谷産業","doc":"S100YBEM","filed":"2026-06-16","research":{"ai":"AI","robot":"溶接ロボット","chip":"半導体向け"},"terms":{}},
+  "8095":{"issuer":"アステナホールディングス","doc":"S100XN2T","filed":"2026-02-25","research":{"chip":"半導体"},"terms":{}},
+  "8101":{"issuer":"GSIクレオス","doc":"S100YGXI","filed":"2026-06-23","terms":{"chip":"半導体製造装置"}},
+  "8105":{"issuer":"Bitcoin Japan","doc":"S100YM8W","filed":"2026-06-29","terms":{"ai":"AI","dc":"データセンター"}},
+  "8131":{"issuer":"ミツウロコグループホールディングス","doc":"S100YAZQ","filed":"2026-06-12","terms":{"battery":"蓄電池"}},
+  "8136":{"issuer":"サンリオ","doc":"S100YNR0","filed":"2026-06-30","terms":{"robot":"ロボットの販売"}},
+  "8137":{"issuer":"サンワテクノス","doc":"S100YJ4F","filed":"2026-06-25","terms":{"robot":"産業用ロボット","chip":"半導体関連"}},
+  "8150":{"issuer":"三信電気","doc":"S100YCKF","filed":"2026-06-18","terms":{"chip":"半導体"}},
+  "8151":{"issuer":"東陽テクニカ","doc":"S100ZMLR","filed":"2026-12-17","terms":{"ai":"機械学習","chip":"半導体","space":"衛星通信","defense":"防衛分野","auto":"自動運転技術","quantum":"量子コンピュータ","security":"サイバーセキュリティ","battery":"全固体電池"}},
+  "8152":{"issuer":"ソマール","doc":"S100YI5G","filed":"2026-06-25","research":{"chip":"半導体関連"},"terms":{}},
+  "8154":{"issuer":"加賀電子","doc":"S100YNQJ","filed":"2026-06-30","terms":{"chip":"半導体"}},
+  "8157":{"issuer":"都築電気","doc":"S100YE5P","filed":"2026-06-19","research":{"ai":"AI"},"terms":{}},
+  "8159":{"issuer":"立花エレテック","doc":"S100YG86","filed":"2026-06-23","terms":{"chip":"半導体"}},
+  "8174":{"issuer":"日本瓦斯","doc":"S100YEGP","filed":"2026-06-19","terms":{"battery":"蓄電池"}},
+  "8285":{"issuer":"三谷産業","doc":"S100YAL6","filed":"2026-06-11","terms":{"chip":"半導体"}},
+  "8331":{"issuer":"千葉銀行","doc":"S100YDSE","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "8518":{"issuer":"日本アジア投資","doc":"S100YMG4","filed":"2026-06-29","terms":{"dc":"データセンター","battery":"蓄電所"}},
+  "8591":{"issuer":"オリックス","doc":"S100YG5L","filed":"2026-06-22","terms":{"power":"変圧器"}},
+  "8704":{"issuer":"トレイダーズホールディングス","doc":"S100YCGC","filed":"2026-06-16","terms":{"ai":"生成AI"}},
+  "8715":{"issuer":"アニコム ホールディングス","doc":"S100YFY1","filed":"2026-06-22","terms":{"robot":"手術支援ロボット"}},
+  "8739":{"issuer":"スパークス・グループ","doc":"S100Y7MV","filed":"2026-05-29","terms":{"battery":"蓄電所"}},
+  "8783":{"issuer":"abc","doc":"S100ZKP1","filed":"2026-11-27","terms":{"security":"サイバーセキュリティ"}},
+  "8801":{"issuer":"三井不動産","doc":"S100YHUO","filed":"2026-06-24","terms":{"power":"送配電"}},
+  "8802":{"issuer":"三菱地所","doc":"S100YBLA","filed":"2026-06-24","terms":{"optic":"光ファイバー"}},
+  "8818":{"issuer":"京阪神ビルディング","doc":"S100YC9O","filed":"2026-06-17","terms":{"dc":"データセンター"}},
+  "8887":{"issuer":"シーラホールディングス","doc":"S100YZFP","filed":"2026-08-28","terms":{"battery":"蓄電所"}},
+  "8931":{"issuer":"和田興産","doc":"S100Y62K","filed":"2026-05-25","terms":{"battery":"蓄電所"}},
+  "8938":{"issuer":"グローム・ホールディングス","doc":"S100YJMT","filed":"2026-06-24","terms":{"battery":"蓄電所"}},
+  "9001":{"issuer":"東武鉄道","doc":"S100Y8FK","filed":"2026-06-22","research":{"auto":"自動運転技術"},"terms":{}},
+  "9005":{"issuer":"東急","doc":"S100YE63","filed":"2026-06-23","terms":{"optic":"光ファイバー"}},
+  "9020":{"issuer":"東日本旅客鉄道","doc":"S100YC7N","filed":"2026-06-17","research":{"ai":"AI"},"terms":{}},
+  "9021":{"issuer":"西日本旅客鉄道","doc":"S100YCFK","filed":"2026-06-16","research":{"ai":"AI","drone":"ドローン"},"terms":{}},
+  "9101":{"issuer":"日本郵船","doc":"S100YBT6","filed":"2026-06-16","research":{"ai":"AI","security":"サイバーセキュリティ"},"terms":{}},
+  "9143":{"issuer":"SGホールディングス","doc":"S100Y9P7","filed":"2026-06-10","terms":{"chip":"半導体"}},
+  "9165":{"issuer":"クオルテック","doc":"S100Z3AF","filed":"2026-09-24","terms":{"ai":"AI","chip":"半導体","battery":"二次電池"}},
+  "9166":{"issuer":"GENDA","doc":"S100Y1F9","filed":"2026-04-28","terms":{"ai":"AI"}},
+  "9211":{"issuer":"エフ・コード","doc":"S100XVKK","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "9216":{"issuer":"ビーウィズ","doc":"S100YYAI","filed":"2026-08-25","terms":{"ai":"AI","dc":"データセンター"}},
+  "9219":{"issuer":"ギックス","doc":"S100Z45E","filed":"2026-09-25","terms":{"ai":"生成AI"}},
+  "9233":{"issuer":"アジア航測","doc":"S100ZNQ5","filed":"2026-12-14","research":{"ai":"AI","battery":"蓄電所"},"terms":{}},
+  "9235":{"issuer":"売れるネット広告社グループ","doc":"S100Z9WP","filed":"2026-10-26","terms":{"ai":"AI","dc":"Data Center"}},
+  "9240":{"issuer":"デリバリーコンサルティング","doc":"S100ZAJ1","filed":"2026-10-28","terms":{"ai":"AI"}},
+  "9241":{"issuer":"フューチャーリンクネットワーク","doc":"S100ZJNJ","filed":"2026-11-25","terms":{"ai":"AI"}},
+  "9242":{"issuer":"メディア総研","doc":"S100Z8T1","filed":"2026-10-20","terms":{"chip":"半導体"}},
+  "9246":{"issuer":"プロジェクトホールディングス","doc":"S100XUQY","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "9249":{"issuer":"日本エコシステム","doc":"S100XCE0","filed":"2025-12-23","terms":{"ai":"AI"}},
+  "9264":{"issuer":"ポエック","doc":"S100ZJR7","filed":"2026-11-25","terms":{"power":"受変電設備"}},
+  "9272":{"issuer":"ブティックス","doc":"S100YJV7","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "9327":{"issuer":"イー・ロジット","doc":"S100YI5P","filed":"2026-06-25","terms":{"robot":"ロボティクス"}},
+  "9331":{"issuer":"キャスター","doc":"S100ZDCW","filed":"2026-11-25","terms":{"ai":"AI"}},
+  "9332":{"issuer":"NISSOホールディングス","doc":"S100YGQ8","filed":"2026-06-22","terms":{"chip":"半導体製造"}},
+  "9336":{"issuer":"大栄環境","doc":"S100YKY3","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "9337":{"issuer":"トリドリ","doc":"S100XQKR","filed":"2026-03-18","terms":{"ai":"機械学習"}},
+  "9339":{"issuer":"コーチ・エィ","doc":"S100XTSA","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "9340":{"issuer":"アソインターナショナル","doc":"S100Z3PS","filed":"2026-09-24","terms":{"ai":"AI"}},
+  "9341":{"issuer":"GENOVA","doc":"S100YFQH","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "9343":{"issuer":"アイビス","doc":"S100XS2D","filed":"2026-03-23","terms":{"ai":"AI","robot":"ロボティクス","chip":"半導体"}},
+  "9344":{"issuer":"アクシスコンサルティング","doc":"S100Z3ZU","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "9348":{"issuer":"ispace","doc":"S100YL5W","filed":"2026-06-25","terms":{"ai":"人工知能","robot":"ロボティクス","space":"ロケットの打上"}},
+  "9360":{"issuer":"鈴与シンワート","doc":"S100YIBT","filed":"2026-06-23","terms":{"dc":"データセンター"}},
+  "9404":{"issuer":"日本テレビホールディングス","doc":"S100Y9BG","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "9405":{"issuer":"朝日放送グループホールディングス","doc":"S100YD4D","filed":"2026-06-22","research":{"ai":"AI","robot":"ロボティクス","dc":"データセンター"},"terms":{}},
+  "9409":{"issuer":"テレビ朝日ホールディングス","doc":"S100YCD2","filed":"2026-06-24","research":{"ai":"AI","robot":"ロボットの開発"},"terms":{}},
+  "9412":{"issuer":"スカパーJSAT","doc":"S100YBNS","filed":"2026-06-16","terms":{"optic":"光ファイバー","space":"衛星通信"}},
+  "9413":{"issuer":"テレビ東京ホールディングス","doc":"S100YCRR","filed":"2026-06-17","research":{"ai":"AI"},"terms":{"space":"衛星放送事業"}},
+  "9418":{"issuer":"U-NEXT HOLDINGS","doc":"S100ZK1E","filed":"2026-11-26","terms":{"ai":"AI"}},
+  "9419":{"issuer":"ワイヤレスゲート","doc":"S100XSUO","filed":"2026-03-24","terms":{"optic":"光ケーブル"}},
+  "9432":{"issuer":"NTT","doc":"S100YCP3","filed":"2026-06-16","research":{"ai":"AI","chip":"半導体","optic":"光電融合","space":"宇宙ビジネス","quantum":"量子コンピュータ"},"terms":{"dc":"データセンター"}},
+  "9433":{"issuer":"KDDI","doc":"S100YKG2","filed":"2026-06-25","research":{"chip":"半導体","optic":"光通信","space":"宇宙空間","drone":"ドローン","quantum":"量子コンピュータ"},"terms":{"ai":"AI","dc":"データセンター"}},
+  "9434":{"issuer":"ソフトバンク","doc":"S100YE76","filed":"2026-06-19","research":{"quantum":"量子技術"},"terms":{"ai":"AI","dc":"データセンター","optic":"光ファイバー","space":"人工衛星"}},
+  "9438":{"issuer":"エムティーアイ","doc":"S100XBLK","filed":"2025-12-19","terms":{"ai":"AI"}},
+  "9449":{"issuer":"GMOインターネットグループ","doc":"S100XSG3","filed":"2026-03-23","terms":{"ai":"AI","security":"脆弱性診断"}},
+  "9450":{"issuer":"ファイバーゲート","doc":"S100Z3AD","filed":"2026-09-24","terms":{"battery":"蓄電池"}},
+  "9474":{"issuer":"ゼンリン","doc":"S100YD65","filed":"2026-06-18","research":{"ai":"AI","auto":"自動運転車"},"terms":{}},
+  "9501":{"issuer":"東京電力ホールディングス","doc":"S100YIHR","filed":"2026-06-24","terms":{"power":"送配電","battery":"蓄電所"}},
+  "9502":{"issuer":"中部電力","doc":"S100YDH0","filed":"2026-06-24","research":{"ai":"AI","robot":"ロボティクス"},"terms":{"power":"送配電"}},
+  "9503":{"issuer":"関西電力","doc":"S100YFXZ","filed":"2026-06-24","research":{"battery":"系統用蓄電池"},"terms":{"dc":"データセンター","power":"送配電"}},
+  "9504":{"issuer":"中国電力","doc":"S100YGCV","filed":"2026-06-23","research":{"ai":"AI","battery":"蓄電池"},"terms":{"power":"送配電"}},
+  "9505":{"issuer":"北陸電力","doc":"S100YE68","filed":"2026-06-24","terms":{"dc":"データセンター","power":"送配電","battery":"蓄電所"}},
+  "9506":{"issuer":"東北電力","doc":"S100YEK2","filed":"2026-06-23","research":{"dc":"データセンター"},"terms":{"power":"送配電"}},
+  "9507":{"issuer":"四国電力","doc":"S100YH23","filed":"2026-06-24","research":{"power":"送配電"},"terms":{}},
+  "9509":{"issuer":"北海道電力","doc":"S100YDWY","filed":"2026-06-23","terms":{"power":"送配電"}},
+  "9511":{"issuer":"沖縄電力","doc":"S100YGEA","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "9513":{"issuer":"電源開発","doc":"S100YISC","filed":"2026-06-24","terms":{"power":"変電設備"}},
+  "9517":{"issuer":"イーレックス","doc":"S100YKV1","filed":"2026-06-25","terms":{"power":"送配電","battery":"蓄電池"}},
+  "9519":{"issuer":"レノバ","doc":"S100YD7F","filed":"2026-06-17","terms":{"ai":"AI","chip":"半導体","dc":"データセンター","power":"送配電","security":"サイバーセキュリティ","battery":"蓄電池"}},
+  "9531":{"issuer":"東京瓦斯","doc":"S100YH8W","filed":"2026-06-23","research":{"ai":"AI","space":"宇宙航空研究開発機構","solar":"ペロブスカイト太陽電池"},"terms":{}},
+  "9532":{"issuer":"大阪瓦斯","doc":"S100YFQT","filed":"2026-06-22","research":{"ai":"AI","power":"電力系統","battery":"蓄電池"},"terms":{}},
+  "9533":{"issuer":"東邦瓦斯","doc":"S100YGFW","filed":"2026-06-23","research":{"ai":"AI"},"terms":{}},
+  "9534":{"issuer":"北海道瓦斯","doc":"S100YGOL","filed":"2026-06-23","research":{"ai":"AI","battery":"蓄電池"},"terms":{}},
+  "9535":{"issuer":"広島ガス","doc":"S100YEHM","filed":"2026-06-19","research":{"battery":"蓄電池"},"terms":{}},
+  "9551":{"issuer":"メタウォーター","doc":"S100YBSD","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "9552":{"issuer":"クオンツ総研ホールディングス","doc":"S100ZOBQ","filed":"2026-12-17","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "9553":{"issuer":"マイクロアド","doc":"S100ZOSN","filed":"2026-12-17","terms":{"ai":"AI"}},
+  "9554":{"issuer":"AViC","doc":"S100XC3I","filed":"2025-12-22","terms":{"ai":"機械学習"}},
+  "9556":{"issuer":"INTLOOP","doc":"S100ZA18","filed":"2026-10-27","terms":{"ai":"AI"}},
+  "9557":{"issuer":"エアークローゼット","doc":"S100Z3ST","filed":"2026-09-24","terms":{"ai":"AI"}},
+  "9558":{"issuer":"ジャパニアス","doc":"S100XN61","filed":"2026-02-25","terms":{"ai":"AI"}},
+  "9560":{"issuer":"プログリット","doc":"S100ZJIK","filed":"2026-11-24","terms":{"ai":"生成AI"}},
+  "9561":{"issuer":"グラッドキューブ","doc":"S100XV2A","filed":"2026-03-27","terms":{"ai":"AI","dc":"DATA CENTER"}},
+  "9610":{"issuer":"ウィルソン・ラーニング ワールドワイド","doc":"S100YNLK","filed":"2026-06-30","research":{"ai":"AI"},"terms":{}},
+  "9619":{"issuer":"イチネンホールディングス","doc":"S100YCGP","filed":"2026-06-16","research":{"chip":"半導体","drone":"ドローン"},"terms":{}},
+  "9621":{"issuer":"建設技術研究所","doc":"S100XUDU","filed":"2026-03-26","research":{"ai":"AI"},"terms":{}},
+  "9629":{"issuer":"ピー・シー・エー","doc":"S100YGVP","filed":"2026-06-23","research":{"ai":"生成AI"},"terms":{}},
+  "9640":{"issuer":"セゾンテクノロジー","doc":"S100YC54","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "9658":{"issuer":"ビジネスブレイン太田昭和","doc":"S100YG97","filed":"2026-06-22","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "9682":{"issuer":"DTS","doc":"S100YCT4","filed":"2026-06-17","research":{"ai":"生成AI"},"terms":{}},
+  "9685":{"issuer":"KYCOMホールディングス","doc":"S100YM1I","filed":"2026-06-26","terms":{"dc":"データセンター"}},
+  "9687":{"issuer":"KSK","doc":"S100YIFE","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "9692":{"issuer":"シーイーシー","doc":"S100XZVZ","filed":"2026-04-21","terms":{"dc":"データセンター"}},
+  "9702":{"issuer":"アイ・エス・ビー","doc":"S100XU2G","filed":"2026-03-26","terms":{"dc":"データセンター"}},
+  "9709":{"issuer":"NCS&A","doc":"S100YAMN","filed":"2026-06-12","research":{"ai":"生成AI"},"terms":{}},
+  "9715":{"issuer":"トランス・コスモス","doc":"S100YENI","filed":"2026-06-19","research":{"ai":"AI"},"terms":{}},
+  "9735":{"issuer":"セコム","doc":"S100YICV","filed":"2026-06-24","research":{"ai":"AI","drone":"ドローン","security":"サイバーセキュリティ"},"terms":{"dc":"データセンター","optic":"光ファイバー","space":"人工衛星"}},
+  "9739":{"issuer":"NSW","doc":"S100YJ3Q","filed":"2026-06-26","terms":{"ai":"AI","dc":"データセンター"}},
+  "9740":{"issuer":"セントラル警備保障","doc":"S100Y6FE","filed":"2026-05-26","research":{"ai":"AI"},"terms":{}},
+  "9742":{"issuer":"アイネス","doc":"S100YF4O","filed":"2026-06-22","research":{"ai":"生成AI"},"terms":{}},
+  "9755":{"issuer":"応用地質","doc":"S100XTJV","filed":"2026-03-25","research":{"ai":"AI","optic":"光ファイバ","drone":"ドローン"},"terms":{}},
+  "9757":{"issuer":"船井総研ホールディングス","doc":"S100XUVD","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "9759":{"issuer":"NSD","doc":"S100YEYZ","filed":"2026-06-22","research":{"ai":"AI"},"terms":{}},
+  "9765":{"issuer":"オオバ","doc":"S100YY0T","filed":"2026-08-25","research":{"ai":"AI","drone":"ドローン"},"terms":{}},
+  "9768":{"issuer":"いであ","doc":"S100XTWL","filed":"2026-03-26","research":{"robot":"ロボットの開発"},"terms":{"ai":"AI","space":"観測衛星"}},
+  "9790":{"issuer":"福井コンピュータホールディングス","doc":"S100YHZN","filed":"2026-06-25","research":{"ai":"AI"},"terms":{}},
+  "9845":{"issuer":"パーカーコーポレーション","doc":"S100YJ1T","filed":"2026-06-24","research":{"ai":"AI","drone":"ドローン"},"terms":{"chip":"半導体"}},
+  "9867":{"issuer":"ソレキア","doc":"S100YKQM","filed":"2026-06-25","terms":{"chip":"半導体"}},
+  "9880":{"issuer":"イノテック","doc":"S100YJ5D","filed":"2026-06-24","terms":{"ai":"AI","chip":"半導体","optic":"光通信"}},
+  "9888":{"issuer":"UEX","doc":"S100YDU2","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "9889":{"issuer":"JBCCホールディングス","doc":"S100YE6B","filed":"2026-06-18","research":{"ai":"生成AI"},"terms":{}},
+  "9895":{"issuer":"コンセック","doc":"S100YI0I","filed":"2026-06-23","terms":{"chip":"半導体","power":"配電盤"}},
+  "9902":{"issuer":"日伝","doc":"S100YCBD","filed":"2026-06-16","terms":{"power":"無停電電源装置"}},
+  "9906":{"issuer":"藤井産業ホールディングス","doc":"S100YJUL","filed":"2026-06-24","terms":{"robot":"産業用ロボット","chip":"半導体","power":"配電盤"}},
+  "9928":{"issuer":"ミロク情報サービス","doc":"S100YKDZ","filed":"2026-06-25","research":{"ai":"生成AI"},"terms":{}},
+  "9962":{"issuer":"ミスミグループ本社","doc":"S100YB3N","filed":"2026-06-16","research":{"ai":"AI"},"terms":{}},
+  "9972":{"issuer":"アルテック","doc":"S100XMNZ","filed":"2026-02-24","terms":{"chip":"半導体"}},
+  "9984":{"issuer":"ソフトバンクグループ","doc":"S100YGH5","filed":"2026-06-22","terms":{"ai":"AI","robot":"ロボティクス","chip":"半導体","dc":"データセンター"}},
+  "9986":{"issuer":"蔵王産業","doc":"S100YJ27","filed":"2026-06-24","research":{"battery":"リチウムイオンバッテリー"},"terms":{}},
+  "429A":{"issuer":"テクセンドフォトマスク","doc":"S100YJ5L","filed":"2026-06-24","terms":{"ai":"AI","chip":"半導体用"}},
+  "196A":{"issuer":"MFS","doc":"S100Z3J0","filed":"2026-09-25","terms":{"ai":"生成AI"}},
+  "471A":{"issuer":"NSグループ","doc":"S100XSQQ","filed":"2026-03-23","terms":{"ai":"AI"}},
+  "142A":{"issuer":"ジンジブ","doc":"S100YHUZ","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "151A":{"issuer":"ダイブグループ","doc":"S100Z40G","filed":"2026-09-28","research":{"ai":"AI"},"terms":{}},
+  "157A":{"issuer":"グリーンモンスター","doc":"S100Z4OA","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "186A":{"issuer":"アストロスケールホールディングス","doc":"S100YSZC","filed":"2026-07-29","terms":{"ai":"AI","robot":"ロボティクス","space":"宇宙空間","defense":"防衛用"}},
+  "194A":{"issuer":"WOLVES HAND","doc":"S100Z4XU","filed":"2026-09-29","research":{"ai":"人工知能"},"terms":{}},
+  "212A":{"issuer":"フィットイージー","doc":"S100XHWN","filed":"2026-01-29","terms":{"ai":"AI"}},
+  "264A":{"issuer":"Schoo","doc":"S100XCX0","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "277A":{"issuer":"グロービング","doc":"S100YYQX","filed":"2026-08-26","terms":{"ai":"AI"}},
+  "286A":{"issuer":"ユカリア","doc":"S100XUVY","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "291A":{"issuer":"リスキル","doc":"S100YI71","filed":"2026-06-23","terms":{"ai":"AI"}},
+  "296A":{"issuer":"令和アカウンティング・ホールディングス","doc":"S100YAIC","filed":"2026-06-11","terms":{"ai":"AI"}},
+  "366A":{"issuer":"ウェルネス・コミュニケーションズ","doc":"S100YKON","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "369A":{"issuer":"エータイ","doc":"S100ZK71","filed":"2026-11-26","terms":{"ai":"AI"}},
+  "372A":{"issuer":"レント","doc":"S100YYO2","filed":"2026-08-26","research":{"battery":"リチウムイオンバッテリー"},"terms":{"ai":"AI","chip":"半導体","power":"電力ケーブル"}},
+  "410A":{"issuer":"GMOコマース","doc":"S100XR0F","filed":"2026-03-17","terms":{"ai":"AI"}},
+  "421A":{"issuer":"ムービン・ストラテジック・キャリア","doc":"S100XSRL","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "446A":{"issuer":"ノースサンド","doc":"S100Y1HV","filed":"2026-04-28","terms":{"ai":"生成AI"}},
+  "480A":{"issuer":"リブ・コンサルティング","doc":"S100XT4I","filed":"2026-03-25","terms":{"ai":"生成AI"}},
+  "505A":{"issuer":"ギークリー","doc":"S100YZ0G","filed":"2026-08-27","terms":{"ai":"AI"}},
+  "166A":{"issuer":"タスキホールディングス","doc":"S100ZO8J","filed":"2026-12-16","terms":{"ai":"AI"}},
+  "276A":{"issuer":"ククレブ・アドバイザーズ","doc":"S100ZJXT","filed":"2026-11-25","terms":{"ai":"AI"}},
+  "247A":{"issuer":"Aiロボティクス","doc":"S100YGSY","filed":"2026-06-22","terms":{"ai":"AI"}},
+  "130A":{"issuer":"Veritas In Silico","doc":"S100XSIT","filed":"2026-03-23","terms":{"ai":"AI"}},
+  "206A":{"issuer":"PRISM BioLab","doc":"S100XCIN","filed":"2025-12-24","terms":{"ai":"AI"}},
+  "520A":{"issuer":"ジェイファーマ","doc":"S100YJUW","filed":"2026-06-24","terms":{"ai":"AI"}},
+  "167A":{"issuer":"リョーサン菱洋ホールディングス","doc":"S100YHJV","filed":"2026-06-24","research":{"ai":"AI"},"terms":{"chip":"半導体"}},
+  "280A":{"issuer":"TMH","doc":"S100XNNH","filed":"2026-02-27","terms":{"chip":"半導体製造装置"}},
+  "287A":{"issuer":"黒田グループ","doc":"S100YFL2","filed":"2026-06-19","terms":{"chip":"半導体"}},
+  "141A":{"issuer":"トライアルホールディングス","doc":"S100Z3TN","filed":"2026-09-24","terms":{"ai":"AI"}},
+  "205A":{"issuer":"ロゴスホールディングス","doc":"S100YYTC","filed":"2026-08-26","terms":{"battery":"蓄電池"}},
+  "253A":{"issuer":"ETSグループ","doc":"S100XCCN","filed":"2025-12-26","terms":{"power":"送電線"}},
+  "256A":{"issuer":"飛島ホールディングス","doc":"S100YIL8","filed":"2026-06-24","research":{"ai":"AI"},"terms":{}},
+  "341A":{"issuer":"トヨコー","doc":"S100YFPI","filed":"2026-06-22","terms":{"optic":"光ファイバー"}},
+  "407A":{"issuer":"UNICONホールディングス","doc":"S100Z4H9","filed":"2026-09-28","terms":{"drone":"ドローン"}},
+  "604A":{"issuer":"ビーエイブル","doc":"S100ZAWS","filed":"2026-10-30","research":{"ai":"フィジカルAI"},"terms":{"robot":"遠隔操作ロボット","power":"送配電"}},
+  "135A":{"issuer":"VRAIN Solution","doc":"S100Y2CG","filed":"2026-05-27","terms":{"ai":"AI"}},
+  "137A":{"issuer":"Cocolive","doc":"S100YXSF","filed":"2026-08-20","terms":{"ai":"AI"}},
+  "145A":{"issuer":"L is B","doc":"S100XRTM","filed":"2026-03-24","terms":{"ai":"AI","security":"脆弱性診断"}},
+  "147A":{"issuer":"ソラコム","doc":"S100YGJH","filed":"2026-06-30","terms":{"ai":"AI","dc":"データセンター","space":"衛星通信","security":"脆弱性診断"}},
+  "149A":{"issuer":"シンカ","doc":"S100XUGX","filed":"2026-03-26","terms":{"ai":"AI"}},
+  "153A":{"issuer":"カウリス","doc":"S100XV0K","filed":"2026-03-30","terms":{"power":"送配電","security":"サイバーセキュリティ"}},
+  "155A":{"issuer":"情報戦略テクノロジー","doc":"S100XTWQ","filed":"2026-03-25","terms":{"ai":"AI","security":"サイバーセキュリティ"}},
+  "173A":{"issuer":"ハンモック","doc":"S100YEGK","filed":"2026-06-19","terms":{"ai":"AI"}},
+  "175A":{"issuer":"Will Smart","doc":"S100XT2X","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "198A":{"issuer":"PostPrime","doc":"S100YZ4E","filed":"2026-08-27","terms":{"ai":"AI"}},
+  "208A":{"issuer":"構造計画研究所ホールディングス","doc":"S100Z0JO","filed":"2026-09-04","research":{"space":"衛星通信"},"terms":{}},
+  "220A":{"issuer":"Faber Company","doc":"S100XBUA","filed":"2025-12-22","terms":{"ai":"人工知能"}},
+  "228A":{"issuer":"オプロ","doc":"S100XN26","filed":"2026-02-25","terms":{"ai":"AI","dc":"データセンター"}},
+  "241A":{"issuer":"ROXX","doc":"S100XCWL","filed":"2025-12-25","terms":{"ai":"AI"}},
+  "244A":{"issuer":"グロースエクスパートナーズ","doc":"S100ZJR8","filed":"2026-11-25","terms":{"ai":"AI","chip":"半導体"}},
+  "263A":{"issuer":"デジタルキューブ","doc":"S100YN30","filed":"2026-06-29","terms":{"ai":"人工知能","dc":"データセンター"}},
+  "265A":{"issuer":"Hmcomm","doc":"S100XTZB","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "269A":{"issuer":"Sapeet","doc":"S100XBWT","filed":"2025-12-19","terms":{"ai":"AI"}},
+  "281A":{"issuer":"インフォメティス","doc":"S100XTSK","filed":"2026-03-26","research":{"security":"サイバーセキュリティ"},"terms":{"ai":"AI","power":"送配電","battery":"蓄電池"}},
+  "290A":{"issuer":"Synspective","doc":"S100XUO9","filed":"2026-03-26","terms":{"ai":"機械学習","space":"衛星コンステレーション","defense":"防衛関連","drone":"ドローン"}},
+  "298A":{"issuer":"GVA TECH","doc":"S100XSCJ","filed":"2026-03-24","terms":{"ai":"AI"}},
+  "303A":{"issuer":"visumo","doc":"S100YCOW","filed":"2026-06-16","terms":{"ai":"生成AI"}},
+  "323A":{"issuer":"フライヤー","doc":"S100Y68H","filed":"2026-05-25","terms":{"ai":"AI"}},
+  "330A":{"issuer":"TalentX","doc":"S100YGDN","filed":"2026-06-26","terms":{"ai":"AI"}},
+  "332A":{"issuer":"ミーク","doc":"S100YKM2","filed":"2026-06-25","terms":{"robot":"警備ロボット"}},
+  "334A":{"issuer":"ビジュアル・プロセッシング・ジャパン","doc":"S100XV29","filed":"2026-03-27","terms":{"ai":"AI"}},
+  "336A":{"issuer":"ダイナミックマッププラットフォーム","doc":"S100YITF","filed":"2026-06-24","terms":{"ai":"AI","chip":"半導体","auto":"自動運転レベル","drone":"ドローン"}},
+  "338A":{"issuer":"ZenmuTech","doc":"S100XV36","filed":"2026-03-27","research":{"drone":"ドローン"},"terms":{"security":"エンドポイントセキュリティ"}},
+  "436A":{"issuer":"サイバーソリューションズ","doc":"S100YRSR","filed":"2026-07-24","research":{"ai":"人工知能"},"terms":{"security":"サイバーセキュリティ"}},
+  "438A":{"issuer":"インフキュリオン","doc":"S100YL3J","filed":"2026-06-25","terms":{"ai":"AI"}},
+  "441A":{"issuer":"NE","doc":"S100YRYV","filed":"2026-07-23","terms":{"ai":"生成AI"}},
+  "460A":{"issuer":"BRANU","doc":"S100XHL0","filed":"2026-01-27","terms":{"ai":"生成AI"}},
+  "464A":{"issuer":"QPSホールディングス","doc":"S100YYOW","filed":"2026-08-26","terms":{"space":"小型SAR衛星"}},
+  "476A":{"issuer":"辻・本郷ITコンサルティング","doc":"S100ZNOS","filed":"2026-12-16","terms":{"ai":"生成AI","security":"エンドポイントセキュリティ"}},
+  "478A":{"issuer":"フツパー","doc":"S100XU0K","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "479A":{"issuer":"PRONI","doc":"S100XTAR","filed":"2026-03-25","terms":{"ai":"AI"}},
+  "519A":{"issuer":"ベーシック","doc":"S100XVIQ","filed":"2026-03-30","terms":{"ai":"AI"}},
+  "548A":{"issuer":"システムエグゼ","doc":"S100YKKE","filed":"2026-06-26","terms":{"ai":"生成AI"}},
+  "550A":{"issuer":"ソフトテックス","doc":"S100YA88","filed":"2026-06-23","research":{"ai":"生成AI"},"terms":{}},
+  "554A":{"issuer":"バトンズ","doc":"S100YNO3","filed":"2026-06-30","terms":{"ai":"AI"}},
+  "581A":{"issuer":"GO","doc":"S100YZFU","filed":"2026-08-28","research":{"auto":"自動運転技術"},"terms":{}},
+  "584A":{"issuer":"LiNKX","doc":"S100Z4LD","filed":"2026-09-28","terms":{"ai":"AI"}},
+  "593A":{"issuer":"ティアフォー","doc":"S100ZOBK","filed":"2026-12-16","research":{"chip":"半導体"},"terms":{"ai":"AI","auto":"自動運転技術"}},
+  "598A":{"issuer":"チャットプラス","doc":"S100Z3UE","filed":"2026-09-25","terms":{"ai":"AI"}},
+  "634A":{"issuer":"レイヤード","doc":"S100Z4Z3","filed":"2026-09-29","terms":{"ai":"AI"}},
+  "218A":{"issuer":"Liberaware","doc":"S100ZAH4","filed":"2026-10-28","terms":{"ai":"AI","robot":"ドローン・ロボット","dc":"データセンター","space":"人工衛星","drone":"ドローン"}},
+  "255A":{"issuer":"ジーエルテクノホールディングス","doc":"S100YFOK","filed":"2026-06-22","research":{"ai":"AI","dc":"データセンター"},"terms":{"chip":"半導体関連"}},
+  "268A":{"issuer":"リガク・ホールディングス","doc":"S100XTB1","filed":"2026-03-24","research":{"ai":"生成AI","dc":"データセンター"},"terms":{"chip":"半導体製造"}},
+  "278A":{"issuer":"Terra Drone","doc":"S100XY8O","filed":"2026-04-30","terms":{"ai":"AI","power":"送配電","drone":"ドローン"}},
+  "254A":{"issuer":"AIフュージョンキャピタルグループ","doc":"S100YCG3","filed":"2026-06-29","terms":{"ai":"AI","chip":"半導体"}},
+  "402A":{"issuer":"アクセルスペースホールディングス","doc":"S100YYV1","filed":"2026-08-26","terms":{"ai":"AI","chip":"半導体","dc":"データセンター","optic":"光通信","space":"衛星の開発"}},
+  "543A":{"issuer":"ARCHION","doc":"S100YK16","filed":"2026-06-25","research":{"auto":"自動運転技術"},"terms":{}},
+  "319A":{"issuer":"技術承継機構","doc":"S100XV9V","filed":"2026-03-30","research":{"battery":"全固体電池"},"terms":{}},
+  "523A":{"issuer":"セイワホールディングス","doc":"S100YYKB","filed":"2026-08-25","research":{"robot":"産業用ロボット","dc":"データセンター"},"terms":{}},
+  "350A":{"issuer":"デジタルグリッド","doc":"S100ZAEK","filed":"2026-10-28","terms":{"ai":"AI","power":"送配電","battery":"系統用蓄電池"}},
+  "603A":{"issuer":"アイ・グリッド・ソリューションズ","doc":"S100Z3DI","filed":"2026-09-18","terms":{"ai":"AI","power":"送配電","battery":"蓄電池"}},
+  "285A":{"issuer":"キオクシアホールディングス","doc":"S100YJ18","filed":"2026-06-24","terms":{"ai":"AI","chip":"半導体","dc":"データセンター"}},
+  "485A":{"issuer":"パワーエックス","doc":"S100XSEW","filed":"2026-03-25","research":{"dc":"データセンター"},"terms":{"power":"電力系統","battery":"蓄電池"}},
+  "559A":{"issuer":"梅乃宿酒造","doc":"S100Z3LJ","filed":"2026-09-24","terms":{"robot":"ロボットの導入"}}
 }

@@ -40,6 +40,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           react: ['react', 'react-dom/client'],
+          survey: ['./src/themeSurvey.json'],
           themes: ['./src/themeCatalog.json', './src/themeMentions.json', './src/themeMatcher.js'],
           disclosures: ['./src/issuerSources.json', './src/dividendPolicies.json'],
         },

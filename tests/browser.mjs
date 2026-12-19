@@ -18,7 +18,7 @@ try {
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.setDefaultTimeout(12000)
-  await page.clock.setFixedTime(new Date('2026-12-18T02:00:00Z'))
+  await page.clock.setFixedTime(new Date('2026-12-19T02:00:00Z'))
   const expected = {
     '505A': ['2026-05-31', 32],
     '559A': ['2026-06-30', 21.44],
@@ -161,7 +161,7 @@ try {
   await click('閉じる')
   await click('条件を解除')
   const search = page.locator('input[aria-label="銘柄を検索"]').filter({ visible: true }).first()
-  const summary = buildThemes('2026-12-18')
+  const summary = buildThemes('2026-12-19')
   await search.fill('ロボット')
   assert.equal(await page.locator('.listing h2 .count').textContent(), summary.counts.robot + '銘柄')
   assert.equal(await page.locator('details.quicksearch[open]').count(), 0)
@@ -169,6 +169,10 @@ try {
   await search.fill('')
   await click('AI')
   await click('全テーマ')
+  await page
+    .locator('dialog .theme-filter')
+    .getByText(/一括調査/)
+    .waitFor()
   await page.locator('dialog').getByRole('button', { name: 'ロボット', exact: true }).click()
   await page.getByLabel('選んだすべてのテーマに該当').check()
   await page.getByLabel('テーマとの関わり方').selectOption('product')
@@ -183,6 +187,19 @@ try {
     .waitFor()
   await click('閉じる')
   await click('条件を解除')
+  for (const [code, pattern, urlPattern] of [
+    ['1301', /今回調べた資料では/, /^https:\/\/disclosure2dl\.edinet-fsa\.go\.jp\//],
+    ['627A', /上場時資料/, /^https:\/\/www\.jpx\.co\.jp\//],
+    ['620A', /AI-OCR/, /^https:\/\/www\.ohken\.co\.jp\//],
+  ]) {
+    await search.fill(code)
+    await page.locator('.mobileitem .ident').filter({ hasText: code }).first().click()
+    const panel = page.locator('dialog .theme-panel')
+    await panel.getByText(pattern).first().waitFor()
+    assert.match(await panel.locator('a').first().getAttribute('href'), urlPattern)
+    await fit()
+    await click('閉じる')
+  }
   await search.fill('6036')
   await page.locator('.mobileitem .ident').first().click()
   await policy.getByText('中期目標45%').waitFor()

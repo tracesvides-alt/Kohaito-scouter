@@ -1,5 +1,7 @@
 import catalog from './themeCatalog.json' with { type: 'json' }
 import filings from './themeMentions.json' with { type: 'json' }
+import survey from './themeSurvey.json' with { type: 'json' }
+import { annualEligible } from './dividends.js'
 import { directory } from './directory.js'
 import { themes, roles, validMention } from './themeMatcher.js'
 import { dateOk } from './dates.js'
@@ -29,56 +31,85 @@ const normalize = (q) => q.normalize('NFKC').toLowerCase().trim().replace(/^#/, 
 const queryMap = new Map([...names.map((key) => [normalize(themes[key]), key]), ...Object.entries(aliases)])
 export const themeQuery = (q) => queryMap.get(normalize(q))
 
+const bundled = { ...survey.rows, ...filings }
+const targetCount = [...directory.values()].filter(annualEligible).length
+const current = (date, day, days) =>
+  dateOk(date) && date <= day && Date.parse(day) - Date.parse(date) <= days * 86400000
+const reportUrl = (doc) => 'https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/' + doc + '.pdf'
+function validReport(data, day) {
+  return (
+    data && current(data.filed, day, 550) && typeof data.doc === 'string' && /^S[0-9A-Z]{7}$/.test(data.doc)
+  )
+}
+function onlyTerms(terms) {
+  if (!terms || typeof terms !== 'object') return {}
+  return Object.fromEntries(Object.entries(terms).filter(([key, word]) => validMention(key, word)))
+}
 export function fromReport(data, day) {
+  if (!validReport(data, day)) return null
+  const terms = onlyTerms(data.terms)
+  return Object.keys(terms).length ? { terms, doc: data.doc, filed: data.filed } : null
+}
+function surveySource(record, day) {
+  if (!record || !current(survey.asOf, day, 365)) return null
+  if (validReport(record, day)) return { url: reportUrl(record.doc), label: '有報PDF', filed: record.filed }
   if (
-    !data ||
-    !dateOk(data.filed) ||
-    data.filed > day ||
-    Date.parse(day) - Date.parse(data.filed) > 550 * 86400000 ||
-    typeof data.doc !== 'string' ||
-    !/^S[0-9A-Z]{7}$/.test(data.doc) ||
-    !data.terms ||
-    typeof data.terms !== 'object'
+    !['上場時資料', '発行者情報', '企業公表資料'].includes(record.label) ||
+    typeof record.url !== 'string' ||
+    !/^https:\/\/[a-z0-9.-]+\//i.test(record.url)
   )
     return null
-  const terms = Object.fromEntries(
-    Object.entries(data.terms).filter(([key, value]) => validMention(key, value)),
-  )
-  if (!Object.keys(terms).length) return null
-  return { terms, doc: data.doc, filed: data.filed }
+  return { url: record.url, label: record.label }
 }
-export function buildThemes(day, updates = {}, source = catalog, auto = filings) {
+
+export function buildThemes(day, updates = {}, source = catalog, auto = bundled) {
   const byCode = new Map()
   const counts = Object.fromEntries(names.map((id) => [id, 0]))
-  const checked = source.asOf <= day && Date.parse(day) - Date.parse(source.asOf) <= 365 * 86400000
+  const surveyed = new Map()
   const keys = new Set([...Object.keys(source.rows), ...Object.keys(auto), ...Object.keys(updates)])
   for (const code of keys) {
-    const issuer = directory.get(code)?.name
-    if (!issuer) continue
+    const stock = directory.get(code)
+    if (!annualEligible(stock)) continue
     const manual = source.rows[code]
-    const evidence = checked && manual?.issuer === issuer ? [...manual.evidence] : []
+    const checked = manual?.checked ?? source.asOf
+    const evidence = manual?.issuer === stock.name && current(checked, day, 365) ? [...manual.evidence] : []
     const direct = new Set(evidence.flatMap((item) => item.tags))
-    const base = auto[code]?.issuer === issuer ? fromReport(auto[code], day) : null
-    const incoming = fromReport(updates[code], day)
-    const doc = incoming && (!base || base.filed < incoming.filed) ? incoming : base
-    const extra = doc ? names.filter((key) => !direct.has(key) && doc.terms[key]) : []
-    if (extra.length)
+    const tags = new Set(direct)
+    const record = auto[code]?.issuer === stock.name ? auto[code] : null
+    const ref = surveySource(record, day)
+    if (ref) surveyed.set(code, ref)
+    function addTerms(link, terms, section) {
+      if (!terms) return
+      const clean = onlyTerms(terms)
+      const extra = names.filter((key) => !tags.has(key) && clean[key])
+      if (!extra.length) return
+      extra.forEach((key) => tags.add(key))
       evidence.push({
+        ...link,
         tags: extra,
         role: 'mention',
-        url: 'https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/' + doc.doc + '.pdf',
-        note:
-          '有報「事業の内容」に' +
-          extra.map((id) => '「' + doc.terms[id] + '」').join('、') +
-          'の記載があります。',
-        filed: doc.filed,
+        note: section + 'に' + extra.map((id) => '「' + clean[id] + '」').join('、') + 'の記載があります。',
       })
-    if (!evidence.length) continue
-    const tags = [...direct, ...extra]
+    }
+    const incoming = fromReport(updates[code], day)
+    if (incoming && (!ref?.filed || ref.filed < incoming.filed)) {
+      addTerms(
+        { url: reportUrl(incoming.doc), label: '有報PDF', filed: incoming.filed },
+        incoming.terms,
+        '有報「事業の内容」',
+      )
+    } else if (ref) {
+      addTerms(ref, record.terms, ref.filed ? '有報「事業の内容」' : ref.label)
+      if (ref.filed) addTerms(ref, record.research, '有報「研究開発活動」')
+      if (incoming && record.doc === incoming.doc && incoming.filed === record.filed) {
+        addTerms(ref, incoming.terms, '有報「事業の内容」')
+      }
+    }
+    if (!tags.size) continue
     for (const id of tags) counts[id]++
-    byCode.set(code, { tags, evidence, direct, checked: source.asOf })
+    byCode.set(code, { tags: [...tags], evidence, direct, checked })
   }
-  return { byCode, counts }
+  return { byCode, counts, surveyed, targetCount, surveyDate: survey.asOf }
 }
 export function matchesThemes(entry, filter) {
   const { tags = [], allTags = false, themeRole = '' } = filter

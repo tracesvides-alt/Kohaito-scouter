@@ -647,7 +647,7 @@ export function Explore({ favorites = false }) {
         )}
       </section>
       <div className="footnote">
-        ※は有報「事業の内容」から自動抽出したテーマです。タグなしは未確認を含みます。利回りは税引前。期末参考は当時の単体配当性向とPERから計算した概算です。「実」は決算実績、≈
+        ※は公表資料の関連語から自動抽出したテーマです。タグがない銘柄の調査状況は詳細で確認できます。利回りは税引前。期末参考は当時の単体配当性向とPERから計算した概算です。「実」は決算実績、≈
         は前期EPSを逆算した概算値。
         <button className="link" onClick={() => open('settings')}>
           データの出典・更新

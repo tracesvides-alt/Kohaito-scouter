@@ -727,8 +727,18 @@
           "role": "supply",
           "note": "生成AIの普及で通信量が増すデータセンター向けに、多数の光ファイバーを細いケーブルに収める技術を提供。",
           "url": "https://www.fujikura.co.jp/news/pressrelease/2026030913824swr_wtc.html"
+        },
+        {
+          "tags": [
+            "robot",
+            "chip"
+          ],
+          "role": "supply",
+          "note": "ロボットや半導体製造装置に使う小型・防水・多芯コネクターの品ぞろえを拡充。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGP3.pdf#page=36"
         }
-      ]
+      ],
+      "checked": "2026-12-19"
     },
     "5805": {
       "issuer": "SWCC",
@@ -2302,6 +2312,1375 @@
           "role": "product",
           "note": "工場で製品の外観やX線画像を調べるAI検査装置を提供。",
           "url": "https://vrain.co.jp/news/2026-1026/"
+        }
+      ]
+    },
+    "1432": {
+      "issuer": "動力",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "battery"
+          ],
+          "role": "product",
+          "note": "住宅向けに蓄電池やV2Hの設置を提案。",
+          "url": "https://www.doryoku.co.jp/storagebattery.html"
+        }
+      ]
+    },
+    "1773": {
+      "issuer": "ワイ・ティー・エル・コーポレーション・バーハッド",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "グループのジョホール州のデータセンターで、YTL AI Cloudの基盤を運営。",
+          "url": "https://www.ytl.com/wp-content/uploads/sites/5/2026/10/YTL_Corporation_Berhad_Annual_Report_2026.pdf#page=44"
+        }
+      ]
+    },
+    "3448": {
+      "issuer": "清鋼材",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "鋼材の加工設備としてアーク溶接ロボットを導入。",
+          "url": "https://www.suga-steel.com/honshasin"
+        }
+      ]
+    },
+    "4426": {
+      "issuer": "パスロジ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "security"
+          ],
+          "role": "product",
+          "note": "独自の認証技術を使い、企業・団体向けに認証セキュリティ製品を提供。",
+          "url": "https://www.passlogy.com/corporate"
+        }
+      ]
+    },
+    "5531": {
+      "issuer": "エヌバイテクノロジーズ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "機械学習を活用して不動産の仕入れを強化。",
+          "url": "https://www.nakayamafudousan.co.jp/company/dx/"
+        }
+      ]
+    },
+    "6596": {
+      "issuer": "筑波精工",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "chip"
+          ],
+          "role": "supply",
+          "note": "半導体の極薄ウエハにも対応する静電チャックを開発。",
+          "url": "https://tsukubaseiko.co.jp/feature/chucks-overview.html"
+        }
+      ]
+    },
+    "7098": {
+      "issuer": "エージェント",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "企業向けにAIの研修、導入の企画、システム開発を支援。",
+          "url": "https://agent-network.com/business/dxlearning/"
+        }
+      ]
+    },
+    "7355": {
+      "issuer": "一寸房",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "drone",
+            "space"
+          ],
+          "role": "use",
+          "note": "測量で衛星データを活用し、ドローンによる空撮から地形を3次元で復元。",
+          "url": "https://issun.jp/service/service05/"
+        }
+      ]
+    },
+    "9257": {
+      "issuer": "YCPホールディングス(グローバル)リミテッド JDR",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "顧客の業務効率化を支援するサービスにAIを活用。",
+          "url": "https://corporate.ycp.com/business/solutions-businesses/digital-transformation"
+        }
+      ]
+    },
+    "333A": {
+      "issuer": "テクノスマイル",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "chip",
+            "ai"
+          ],
+          "role": "product",
+          "note": "半導体分野の技術人材サービスと、AIを用いた製造業などのデジタル化支援を展開。",
+          "url": "https://www.technosmile.co.jp/technology"
+        }
+      ]
+    },
+    "620A": {
+      "issuer": "応研",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "「スマート大臣〈証憑保管〉」で、領収書や請求書をAI-OCRによりデータ化。",
+          "url": "https://www.ohken.co.jp/product/catalog/pdf/smartdaijin-shohyo.pdf#page=2"
+        }
+      ]
+    },
+    "616A": {
+      "issuer": "数理技研",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "product",
+          "note": "宇宙工学などに応用する数理計算の技術サービスとソフトウェア開発を提供。",
+          "url": "https://suri.co.jp/company/"
+        }
+      ]
+    },
+    "1835": {
+      "issuer": "東鉄工業",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIやデジタルツインを使い、施工業務の効率化を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YA1U.pdf"
+        }
+      ]
+    },
+    "2330": {
+      "issuer": "フォーサイド",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "生成AIを使った退院サマリー作成システムを提供。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTKS.pdf"
+        }
+      ]
+    },
+    "2687": {
+      "issuer": "シー・ヴイ・エス・ベイエリア",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "マンション居住者からの問い合わせに対応する生成AIチャットを提供。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y68C.pdf"
+        }
+      ]
+    },
+    "3092": {
+      "issuer": "ZOZO",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "research",
+          "note": "ファッション関連のデータを生かした独自のAIエージェントを開発中。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y951.pdf"
+        }
+      ]
+    },
+    "3815": {
+      "issuer": "メディア工房",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIを業務の内製化に活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZJ65.pdf"
+        }
+      ]
+    },
+    "3917": {
+      "issuer": "アイリッジ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "アプリ開発基盤「APPBOX」を生成AIの活用を前提に刷新。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YG4N.pdf"
+        }
+      ]
+    },
+    "4262": {
+      "issuer": "ニフティライフスタイル",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "生成AIを使ってレコメンド機能を強化。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YB8F.pdf"
+        }
+      ]
+    },
+    "4421": {
+      "issuer": "ディ・アイ・システム",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "research",
+          "note": "生成AIを活用する技術開発を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCIO.pdf"
+        }
+      ]
+    },
+    "4686": {
+      "issuer": "ジャストシステム",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "日本語入力サービスに生成AIを使う文章作成アシスタント「ATOK MiRA」を搭載。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHW4.pdf"
+        }
+      ]
+    },
+    "4716": {
+      "issuer": "日本オラクル",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "生成AIを使った業務効率化など、自治体のデジタル化を支援。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YY0V.pdf"
+        }
+      ]
+    },
+    "5033": {
+      "issuer": "ヌーラボ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "生成AIを使う「Backlog AIアシスタント」を2026年3月に公開。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YH55.pdf"
+        }
+      ]
+    },
+    "5132": {
+      "issuer": "pluszero",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "情報通信業などの大手企業にAIソリューションを提供。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XHEY.pdf"
+        }
+      ]
+    },
+    "5242": {
+      "issuer": "アイズ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIチャットボットを実装して業務を効率化。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU39.pdf"
+        }
+      ]
+    },
+    "1711": {
+      "issuer": "SDSホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "research",
+          "note": "省エネルギー型のコンテナデータセンターの構築に向けた取り組みを公表。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YM7I.pdf"
+        }
+      ]
+    },
+    "3683": {
+      "issuer": "サイバーリンクス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "use",
+          "note": "データセンターの設備増強に向けたサーバー機器などへの投資を開示。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU98.pdf"
+        }
+      ]
+    },
+    "4395": {
+      "issuer": "アクリート",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "サーバー関連事業でコンテナデータセンター事業者向けに販売。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUCA.pdf"
+        }
+      ]
+    },
+    "5018": {
+      "issuer": "MORESCO",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターで使うハードディスクの表面潤滑剤を販売。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y64F.pdf"
+        }
+      ]
+    },
+    "5186": {
+      "issuer": "ニッタ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "chip",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "半導体製造装置やデータセンター向けにチューブや継手を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGN5.pdf"
+        }
+      ]
+    },
+    "3569": {
+      "issuer": "セーレン",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "chip",
+            "optic"
+          ],
+          "role": "supply",
+          "note": "データセンター・半導体市場向けに光ファイバーのコネクター清掃用資材を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YH1G.pdf"
+        }
+      ]
+    },
+    "3097": {
+      "issuer": "物語コーポレーション",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "飲食店で配膳ロボットの導入台数を拡大。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z3ME.pdf"
+        }
+      ]
+    },
+    "5192": {
+      "issuer": "三ツ星ベルト",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "ロボット向けに伝動ベルトを供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJBU.pdf"
+        }
+      ]
+    },
+    "5195": {
+      "issuer": "バンドー化学",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "ロボット関連のデバイス事業を展開。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YEMC.pdf"
+        }
+      ]
+    },
+    "5216": {
+      "issuer": "倉元製作所",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "業務用支援ロボット事業の売上実績を開示。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU8N.pdf"
+        },
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "research",
+          "note": "ペロブスカイト太陽電池の設備を製造実証用のプラントとして位置付け。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU8N.pdf"
+        }
+      ]
+    },
+    "6522": {
+      "issuer": "アスタリスク",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "research",
+          "note": "配膳ロボット「AsReader HAKOBU」の実証運用を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z5F3.pdf"
+        }
+      ]
+    },
+    "4591": {
+      "issuer": "リボミック",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "quantum",
+            "ai"
+          ],
+          "role": "research",
+          "note": "量子計算と人工知能を組み合わせた創薬基盤の確立を目指すNEDOの委託事業に取り組む。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF0X.pdf"
+        }
+      ]
+    },
+    "3777": {
+      "issuer": "環境フレンドリーホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "product",
+          "note": "ペロブスカイト太陽電池事業で、設備新設の一部を見直し製品の導入実績を優先。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XV28.pdf"
+        }
+      ]
+    },
+    "265A": {
+      "issuer": "Hmcomm",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "space"
+          ],
+          "role": "research",
+          "note": "衛星データを使った漏水検知システムの実証・実装を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTZB.pdf"
+        }
+      ]
+    },
+    "3636": {
+      "issuer": "三菱総合研究所",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "chip",
+            "space"
+          ],
+          "role": "product",
+          "note": "民間企業向けにAI、半導体、人工衛星に関連する業務を受託。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZNAP.pdf"
+        }
+      ]
+    },
+    "5704": {
+      "issuer": "JMC",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "産業用ロボット向けに大型鋳造品の試作や補給部品の案件を受注。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSBE.pdf"
+        }
+      ]
+    },
+    "6145": {
+      "issuer": "NITTOKU",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "research",
+          "note": "ヒューマノイドの関節や指先に使う小型精密モーターを開発中。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YKQX.pdf"
+        }
+      ]
+    },
+    "6149": {
+      "issuer": "小田原エンジニアリング",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "産業用ロボットや工作機械向けに軸流ファンを供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XSNC.pdf"
+        }
+      ]
+    },
+    "6167": {
+      "issuer": "冨士ダイス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "国内の生産工程でロボット導入を含む自動化を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YEI1.pdf"
+        }
+      ]
+    },
+    "6436": {
+      "issuer": "アマノ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "清掃ロボットの機能強化とクラウドサービスの提案を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJFL.pdf"
+        }
+      ]
+    },
+    "6840": {
+      "issuer": "AKIBAホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "「ROBONARA」でサービスロボットの導入から保守までを支援。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YH7L.pdf"
+        }
+      ]
+    },
+    "5932": {
+      "issuer": "三協立山",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "research",
+          "note": "アイシン、山下設計と内窓に設置するペロブスカイト太陽電池ユニットを共同開発。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYN7.pdf"
+        }
+      ]
+    },
+    "6560": {
+      "issuer": "エル・ティー・エス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "space",
+            "ai"
+          ],
+          "role": "product",
+          "note": "グループ会社が人工衛星のデータと転移学習を組み合わせ、沿岸域の炭素吸収の可能性を推定するサービスを展開。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XRW4.pdf"
+        }
+      ]
+    },
+    "5471": {
+      "issuer": "大同特殊鋼",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターのハードディスク向けにステンレス鋼を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YNEC.pdf"
+        }
+      ]
+    },
+    "5991": {
+      "issuer": "日本発條",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンターの大容量ハードディスクに使うサスペンションを供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YD4O.pdf"
+        }
+      ]
+    },
+    "6340": {
+      "issuer": "澁谷工業",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "chip",
+            "optic"
+          ],
+          "role": "supply",
+          "note": "データセンターの光通信モジュール製造に使う接合装置を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z359.pdf"
+        }
+      ]
+    },
+    "6387": {
+      "issuer": "サムコ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "chip",
+            "optic"
+          ],
+          "role": "supply",
+          "note": "AIデータセンターの光通信関連で、半導体レーザー加工用の装置を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z9F4.pdf"
+        }
+      ]
+    },
+    "6989": {
+      "issuer": "北陸電気工業",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンター向けに抵抗器などを供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJZD.pdf"
+        }
+      ]
+    },
+    "6850": {
+      "issuer": "チノー",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンター向けの装置にセンサーや放射温度計を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJHF.pdf"
+        }
+      ]
+    },
+    "7167": {
+      "issuer": "めぶきフィナンシャルグループ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIと検索を組み合わせた仕組みを構築し、社内の業務効率化に活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YAVM.pdf"
+        }
+      ]
+    },
+    "7326": {
+      "issuer": "SBIインシュアランスグループ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "コールセンターに生成AIを使った対話型オペレーターを導入。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDWS.pdf"
+        }
+      ]
+    },
+    "7590": {
+      "issuer": "タカショー",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "空間提案向けに生成AIを使う「EXVIZ AI」を提供。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XYFO.pdf"
+        }
+      ]
+    },
+    "8013": {
+      "issuer": "ナイガイ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "レッグウェアの通販でSNSの販売促進に生成AIを活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y034.pdf"
+        }
+      ]
+    },
+    "8473": {
+      "issuer": "SBIホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "資産運用事業のリスク管理や業務効率化にAIエージェントを活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YK3R.pdf"
+        }
+      ]
+    },
+    "8601": {
+      "issuer": "大和証券グループ本社",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "生成AIを活用してシステム移行と検証を行うツールの展開を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCMP.pdf"
+        }
+      ]
+    },
+    "8795": {
+      "issuer": "T&Dホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "顧客ニーズの分析に生成AIを使うシステムを導入。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9UP.pdf"
+        }
+      ]
+    },
+    "9162": {
+      "issuer": "ブリーチ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "use",
+          "note": "生成AIを広告制作の効率化に活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z50D.pdf"
+        }
+      ]
+    },
+    "7609": {
+      "issuer": "ダイトロン",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "supply",
+          "note": "データセンター用通信デバイスなどの製造に使われる装置を販売。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XUE0.pdf"
+        }
+      ]
+    },
+    "8074": {
+      "issuer": "YUASA",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "chip",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "半導体やデータセンター向けの冷却装置などを製造する設備を取り扱う。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGZX.pdf"
+        },
+        {
+          "tags": [
+            "robot",
+            "ai"
+          ],
+          "role": "product",
+          "note": "無人搬送ロボットなど、省人化に向けたロボットやAIの活用を提案。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGZX.pdf"
+        }
+      ]
+    },
+    "8084": {
+      "issuer": "RYODEN",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "dc"
+          ],
+          "role": "supply",
+          "note": "国内でデータセンター向けのAIサーバー関連事業を展開。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGNM.pdf"
+        }
+      ]
+    },
+    "8226": {
+      "issuer": "理経",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "optic"
+          ],
+          "role": "supply",
+          "note": "データセンターで光ファイバーの接続に使う機能性接着剤を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YK3T.pdf"
+        }
+      ]
+    },
+    "8439": {
+      "issuer": "東京センチュリー",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc"
+          ],
+          "role": "product",
+          "note": "海外データセンターの資金調達を支援。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDRI.pdf"
+        }
+      ]
+    },
+    "7769": {
+      "issuer": "リズム",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "optic",
+            "ai"
+          ],
+          "role": "supply",
+          "note": "光ケーブル関連の部品やAI用データサーバー向け部品を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFZJ.pdf"
+        }
+      ]
+    },
+    "9021": {
+      "issuer": "西日本旅客鉄道",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "optic"
+          ],
+          "role": "research",
+          "note": "通信用の光ファイバーを振動センサーとして鉄道分野に応用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCFK.pdf"
+        }
+      ]
+    },
+    "9042": {
+      "issuer": "阪急阪神ホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "optic"
+          ],
+          "role": "product",
+          "note": "光ファイバーを使う高速インターネット接続サービスを提供。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCBL.pdf"
+        }
+      ]
+    },
+    "7562": {
+      "issuer": "安楽亭",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "グループの「しゃぶしゃぶどん亭」で配膳ロボットの導入を推進。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YEJV.pdf"
+        }
+      ]
+    },
+    "7607": {
+      "issuer": "進和",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "工場向けに自律走行型の搬送ロボットを使った自動化を提案。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZIOE.pdf"
+        }
+      ]
+    },
+    "8056": {
+      "issuer": "BIPROGY",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "製薬会社で協働ロボットを使い、商品を取り出す作業を自動化。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YFCP.pdf"
+        }
+      ]
+    },
+    "8218": {
+      "issuer": "コメリ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "大型店を中心に26店舗へ清掃ロボットを導入したと報告。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJBF.pdf"
+        }
+      ]
+    },
+    "8227": {
+      "issuer": "しまむら",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "店舗での作業効率を高めるために床清掃ロボットを活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y2PP.pdf"
+        }
+      ]
+    },
+    "9746": {
+      "issuer": "TKC",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai"
+          ],
+          "role": "product",
+          "note": "会計事務所向けにAIエージェントの提供を開始。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZN92.pdf"
+        }
+      ]
+    },
+    "3132": {
+      "issuer": "マクニカホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "ai"
+          ],
+          "role": "supply",
+          "note": "海外を中心にデータセンター向けAIサーバーを販売。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YGVR.pdf"
+        }
+      ]
+    },
+    "3156": {
+      "issuer": "レスター",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "ai"
+          ],
+          "role": "supply",
+          "note": "生成AI用途を含むデータセンター向け商材を販売。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJ4V.pdf"
+        }
+      ]
+    },
+    "5214": {
+      "issuer": "日本電気硝子",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "chip"
+          ],
+          "role": "supply",
+          "note": "電子デバイス事業で半導体・データセンター向け製品を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XU17.pdf"
+        }
+      ]
+    },
+    "6516": {
+      "issuer": "山洋電気",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "power"
+          ],
+          "role": "supply",
+          "note": "「SANUPS」でデータセンターのサーバー向けなどに電源機器を供給。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCEQ.pdf"
+        }
+      ]
+    },
+    "6619": {
+      "issuer": "ダブル・スコープ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "battery"
+          ],
+          "role": "supply",
+          "note": "データセンター向け電力貯蔵用電池への生産転換が進む米国で、顧客に蓄電用セパレーターの出荷を開始。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XZF3.pdf"
+        }
+      ]
+    },
+    "9682": {
+      "issuer": "DTS",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "dc",
+            "ai"
+          ],
+          "role": "supply",
+          "note": "データセンター向けに生成AIのインフラを構築・運用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCT4.pdf"
+        },
+        {
+          "tags": [
+            "quantum"
+          ],
+          "role": "supply",
+          "note": "理化学研究所が進める量子計算と高性能計算の連携基盤向けにスーパーコンピューターの構築を受注。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCT4.pdf"
+        }
+      ]
+    },
+    "9248": {
+      "issuer": "人・夢・技術グループ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "research",
+          "note": "特許を取得した橋梁点検ロボットの実用化に向けて技術を開発。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XBUH.pdf"
+        }
+      ]
+    },
+    "9326": {
+      "issuer": "関通ホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "倉庫に物流ロボットなどの自動化機器を導入。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y7I7.pdf"
+        }
+      ]
+    },
+    "9408": {
+      "issuer": "BSNメディアホールディングス",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "product",
+          "note": "製造現場に自動搬送ロボットを導入し、現場のコンサルティングも実施。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHOV.pdf"
+        }
+      ]
+    },
+    "9418": {
+      "issuer": "U-NEXT HOLDINGS",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "ai",
+            "robot"
+          ],
+          "role": "product",
+          "note": "配膳ロボットのAIセンサーカメラで、客席の飲み物の残量を検知するサービスを展開。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZK1E.pdf"
+        }
+      ]
+    },
+    "9663": {
+      "issuer": "ナガワ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "use",
+          "note": "工場での省人化のため全自動溶接ロボットを導入。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YBEF.pdf"
+        }
+      ]
+    },
+    "9729": {
+      "issuer": "トーカイ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot",
+            "ai"
+          ],
+          "role": "use",
+          "note": "清掃業務にAI清掃ロボットを活用。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YE2Y.pdf"
+        }
+      ]
+    },
+    "9902": {
+      "issuer": "日伝",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot"
+          ],
+          "role": "supply",
+          "note": "産業用機器の販売でロボット関連機器を取り扱う。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YCBD.pdf"
+        }
+      ]
+    },
+    "6227": {
+      "issuer": "AIメカテック",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "research",
+          "note": "ペロブスカイト太陽電池向けなどの微細加工システムの開発・拡販に注力。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z3FB.pdf"
+        }
+      ]
+    },
+    "6675": {
+      "issuer": "サクサ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "research",
+          "note": "ペロブスカイト太陽電池など、曲げられる電子デバイスの高性能化を目指す。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJLC.pdf"
+        }
+      ]
+    },
+    "8331": {
+      "issuer": "千葉銀行",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "solar"
+          ],
+          "role": "research",
+          "note": "水田でフィルム型ペロブスカイト太陽電池と営農の両立に向けた取り組みを開始。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDSE.pdf"
+        }
+      ]
+    },
+    "9233": {
+      "issuer": "アジア航測",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "space",
+            "ai"
+          ],
+          "role": "product",
+          "note": "3次元計測と衛星データ、AIによる解析を組み合わせたサービスを展開。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZNQ5.pdf"
+        }
+      ]
+    },
+    "6266": {
+      "issuer": "タツモ",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "tags": [
+            "robot",
+            "chip"
+          ],
+          "role": "product",
+          "note": "半導体の製造工程間でウエハーを運ぶロボットを開発・製造し、保守も担当。",
+          "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XS15.pdf#page=5"
         }
       ]
     }

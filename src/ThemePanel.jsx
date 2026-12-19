@@ -5,7 +5,7 @@ import { themes, roles, toggleTag } from './themes.js'
 
 export function ThemeFilter({ value: f, edit }) {
   const {
-    themeIndex: { byCode, counts },
+    themeIndex: { byCode, counts, surveyed, targetCount, surveyDate },
   } = useApp()
   return (
     <fieldset className="theme-filter">
@@ -52,36 +52,61 @@ export function ThemeFilter({ value: f, edit }) {
         </select>
       </label>
       <small>
-        テーマ付き {fmt(byCode.size)}銘柄。数字は全体の該当数で、重複を含みます。
+        {surveyDate}の一括調査　{fmt(surveyed.size)} / {fmt(targetCount)}銘柄
+        <br />
+        テーマ付き {fmt(byCode.size)}銘柄。テーマ別の件数には重複があります。
         {f.tags.length > 1 && !f.allTags ? '選んだテーマのどれかに該当する銘柄を表示します。' : ''}
-        ※は有報の関連語から自動抽出。未掲載の企業もあります。
+        ※は公表資料の関連語から自動抽出。
       </small>
     </fieldset>
   )
 }
 export function ThemePanel({ code }) {
-  const entry = useApp().themeIndex.byCode.get(code)
-  if (!entry) return null
+  const { byCode, surveyed, surveyDate } = useApp().themeIndex
+  const entry = byCode.get(code)
+  const ref = surveyed.get(code)
+  if (!entry)
+    return (
+      <section className="theme-panel" aria-label="先進テーマ">
+        <h3>先進テーマ</h3>
+        <div className="theme-source">
+          {ref ? (
+            <>
+              <p>今回調べた資料では、対象テーマとの関連を確認できませんでした。</p>
+              <a href={ref.url} target="_blank" rel="noreferrer">
+                {ref.label} ・ {surveyDate} 調査 <ExternalLink size={12} />
+              </a>
+            </>
+          ) : (
+            <p>調査資料が未登録、または確認期限を過ぎています。</p>
+          )}
+        </div>
+      </section>
+    )
   return (
     <section className="theme-panel" aria-label="先進テーマ">
       <h3>先進テーマ</h3>
-      {entry.evidence.map(({ role, tags, note, url, filed }, i) => (
+      {entry.evidence.map(({ role, tags, note, url, filed, label }, i) => (
         <div className="theme-source" key={i}>
           <div className="theme-line">
             {tags.map((key) => (
               <b key={key}>{themes[key]}</b>
             ))}
-            <small>{roles[role]}</small>
+            <small>{filed ? '有報に記載（自動）' : roles[role]}</small>
           </div>
           <p>{note}</p>
           <a href={url} target="_blank" rel="noreferrer">
-            {filed ? '有報PDF ・ ' + filed + ' 提出' : '公表資料 ・ ' + entry.checked + ' 確認'}{' '}
+            {filed
+              ? '有報PDF ・ ' + filed + ' 提出'
+              : label
+                ? label + ' ・ ' + surveyDate + ' 調査'
+                : '公表資料 ・ ' + entry.checked + ' 確認'}{' '}
             <ExternalLink size={12} />
           </a>
         </div>
       ))}
       <small>
-        {entry.tags.length > entry.direct.size ? '自動抽出は関連語の記載のみを示します。' : ''}
+        {entry.tags.length > entry.direct.size ? '※は資料中の記載から自動抽出しています。' : ''}
         売上比率や業績への影響は評価していません。スコアには加算しません。
       </small>
     </section>
