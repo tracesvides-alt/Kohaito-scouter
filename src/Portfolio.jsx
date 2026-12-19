@@ -1,7 +1,11 @@
+import { ThemeAllocation } from './ThemeAllocation.jsx'
 import { notes } from './companyNotes.js'
 import React, { useState, useMemo } from 'react'
 import {
   Plus,
+  Layers,
+  PieChart,
+  ArrowDown,
   Pencil,
   ShieldCheck,
   Scale,
@@ -433,6 +437,12 @@ function ActualDividend({ s }) {
   )
 }
 
+function jumpToAllocation(id) {
+  const section = document.getElementById(id)
+  section.focus({ preventScroll: true })
+  section.scrollIntoView({ block: 'start' })
+}
+
 export function Portfolio() {
   const { dividends, p, open, go, prefs } = useApp()
   const { sync } = dividends
@@ -457,7 +467,7 @@ export function Portfolio() {
       {!p.count ? (
         <div className="panel">
           <Empty label="最初の銘柄を登録" action={() => open('holding')}>
-            保有株を登録すると、年間の予想配当と業種の偏りを確認できます。
+            保有株を登録すると、年間の予想配当や業種・先進テーマの偏りを確認できます。
           </Empty>
         </div>
       ) : (
@@ -507,6 +517,18 @@ export function Portfolio() {
                 </button>
               </div>
             )}
+            <div className="allocation-links">
+              <button type="button" onClick={() => jumpToAllocation('theme-allocation')}>
+                <Layers size={17} />
+                テーマ別の構成
+                <ArrowDown size={14} />
+              </button>
+              <button type="button" onClick={() => jumpToAllocation('sector-allocation')}>
+                <PieChart size={17} />
+                業種別の構成
+                <ArrowDown size={14} />
+              </button>
+            </div>
           </div>
           <div className="panel padded">
             <div className="split">
@@ -598,7 +620,8 @@ export function Portfolio() {
               </div>
             )}
           </div>
-          <div className="panel padded">
+          <ThemeAllocation />
+          <div className="panel padded" id="sector-allocation" tabIndex={-1}>
             <div className="split alloc-head">
               <h2>業種別の構成</h2>
               <div className="switch">

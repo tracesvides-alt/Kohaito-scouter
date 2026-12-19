@@ -2733,3 +2733,128 @@ details.quicksearch {
 details.quicksearch summary { font-size: 12px; color: var(--primary); cursor: pointer; }
 details.quicksearch .split { margin-top: 8px; font-size:13px; }
 .theme-shortcuts button, .theme-options button { transition: none; }
+
+/* Portfolio themes overlap. Each bar uses the full portfolio as its scale. */
+.allocation-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.allocation-links button {
+  background: #f3f2ff;
+  color: #4b3fc5;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 8px 15px;
+  font-size: 13px;
+}
+.allocation-links button:first-child {
+  background: #eaf8f6;
+  color: #096b66;
+}
+.exposure, #sector-allocation { scroll-margin-top: 16px; }
+.exposure-settings, .exposure-base, .exposure-legend, .exposure-breakdown {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: #53627a;
+}
+.exposure-settings { justify-content: space-between; margin: 16px 0; }
+.exposure-settings select {
+  max-width: 100%;
+  width: auto;
+  font-size: 13px;
+  margin: 0;
+}
+.exposure-legend span { display: inline-flex; gap: 6px; align-items: center; }
+.exposure-legend i { width: 14px; height: 9px; border-radius: 3px; }
+.exposure-known { background: #0b827d; }
+.exposure-auto {
+  background: repeating-linear-gradient(120deg, #a1b4ce, #a1b4ce 3px, #c3d1e4 3px, #c3d1e4 5px);
+}
+.exposure-base {
+  padding: 12px 14px;
+  background: #f3f7fa;
+  border-radius: 10px;
+  color: #415067;
+  font-size: 13px;
+}
+.exposure-base strong { color: #096b66; }
+.exposure-help {
+  color: #596981;
+  font-size: 12px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+.exposure-row { border-top: 1px solid var(--line); }
+.exposure-toggle {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(160px, 24%) 1fr minmax(112px, auto) 18px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  text-align: left;
+  white-space: normal;
+}
+.exposure-label, .exposure-figures { display: grid; gap: 3px; }
+.exposure-label b, .exposure-figures b { font-size: 15px; }
+.exposure-figures { text-align: right; }
+.exposure-figures b, .exposure-name .exposure-role { color: #076e69; }
+.exposure-label small, .exposure-figures small, .exposure-name small { color: #596981; }
+.exposure-toggle svg, .exposure-member svg { color: #73839a; }
+.exposure-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.exposure-track {
+  display: flex;
+  overflow: hidden;
+  height: 10px;
+  background: #edf1f6;
+  border-radius: 6px;
+}
+.exposure-breakdown {
+  padding: 12px;
+  background: #eef8f6;
+  color: #285653;
+  border-radius: 10px;
+}
+.exposure-members {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0 0 0 14px;
+  border-left: 2px solid #dbe9ed;
+}
+.exposure-members li + li { border-top: 1px dashed var(--line); }
+.exposure-member {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 13px;
+  white-space: normal;
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+}
+.exposure-name { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.exposure-amount { max-width: 42%; font-weight: 600; text-align: right; }
+.exposure-others summary { color: var(--primary); font-weight: 600; padding: 10px 0; font-size: 13px; }
+@media (hover: hover) {
+  .exposure-toggle:hover b, button.exposure-member:hover b { color: var(--primary); }
+}
+@media (max-width: 760px) {
+  .allocation-links { gap: 7px; }
+  .allocation-links button { flex: 1; padding: 8px 3px; font-size: 12px; gap: 4px; }
+  .exposure-settings select { width: 100%; }
+  .exposure-settings { gap: 12px; }
+  .exposure-base { font-size: 12px; gap: 5px 12px; }
+  .exposure-toggle { grid-template-columns: minmax(0, 1fr) auto 17px; gap: 9px 7px; }
+  .exposure-track { grid-row: 2; grid-column: 1 / -1; height: 8px; }
+  .exposure-label b { font-size: 14px; overflow-wrap: anywhere; }
+  .exposure-figures small { font-size: 11px; }
+  .exposure-members { padding-left: 9px; }
+}
+@media (max-width: 375px) {
+  .allocation-links button svg:last-child { display: none; }
+}

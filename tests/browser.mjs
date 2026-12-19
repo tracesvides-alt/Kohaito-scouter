@@ -325,8 +325,79 @@ try {
   await page.waitForLoadState('networkidle')
   assert.equal(await refresh.count(), 0)
   await fit()
+  // A separate storage profile keeps the portfolio fixture independent from the recovery tests.
+  const holdingsPage = await browser.newPage({ viewport: { width: 340, height: 840 }, locale: 'ja-JP' })
+  holdingsPage.on('pageerror', (e) => errors.push(e.message))
+  holdingsPage.setDefaultTimeout(12000)
+  await holdingsPage.clock.setFixedTime(new Date('2026-12-19T02:00:00Z'))
+  await holdingsPage.route('**/*', (r) => {
+    const target = new URL(r.request().url())
+    if (target.origin !== new URL(url).origin) return r.abort()
+    if (target.pathname.startsWith('/api/')) return r.fulfill({ status: 503, json: {} })
+    return r.continue()
+  })
+  await holdingsPage.addInitScript(() => {
+    if (!location.protocol.startsWith('http') || localStorage.kohaito_v1) return
+    const hold = {}
+    for (const [code, name, sector, price, dps] of [
+      ['5803', 'フジクラ', '非鉄金属', 4000, 40],
+      ['1720', '東急建設', '建設業', 2000, 10],
+      ['8267', 'イオン', '小売業', 3000, 30],
+      ['1301', '極洋', '水産・農林業', 1000, 20],
+    ])
+      hold[code] = { qty: 100, entry: { name, sector, price, dps } }
+    localStorage.kohaito_v1 = JSON.stringify({ hold, favs: [] })
+  })
+  await holdingsPage.goto(url + '#portfolio', { waitUntil: 'networkidle', timeout: 40000 })
+  const jump = async (name, id) => {
+    await holdingsPage.getByRole('button', { name, exact: true }).click()
+    assert.equal(await holdingsPage.evaluate(() => document.activeElement.id), id)
+  }
+  await jump('テーマ別の構成', 'theme-allocation')
+  const panel = holdingsPage.getByRole('region', { name: 'テーマ別の構成' })
+  const ai = panel.locator('.exposure-row').filter({ hasText: /^AI/ })
+  const share = () => ai.locator('.exposure-figures b').innerText()
+  const changeMetric = (label) => panel.getByRole('button', { name: label, exact: true }).click()
+  const role = panel.getByLabel('保有銘柄のテーマとの関わり方')
+  const fits = async () =>
+    assert.ok(
+      await panel.evaluate(
+        (el) => el.scrollWidth <= el.clientWidth + 1 && document.body.scrollWidth <= innerWidth + 1,
+      ),
+    )
+  assert.equal(await share(), '90.0%')
+  await ai.locator('.exposure-toggle').click()
+  assert.match(await ai.locator('.exposure-breakdown').textContent(), /個別確認.*70.0%.*自動抽出.*20.0%/)
+  assert.equal(await ai.locator('.exposure-member').count(), 3)
+  await fits()
+  await ai.getByRole('button', { name: /フジクラ/ }).click()
+  await holdingsPage.getByRole('dialog').locator('.theme-panel').waitFor()
+  await holdingsPage.getByRole('button', { name: '閉じる', exact: true }).click()
+  await changeMetric('配当金')
+  assert.equal(await share(), '80.0%')
+  await changeMetric('銘柄数')
+  assert.equal(await share(), '75.0%')
+  await role.selectOption('reviewed')
+  assert.equal(await share(), '50.0%')
+  await role.selectOption('provider')
+  assert.equal(await share(), '25.0%')
+  await changeMetric('評価額')
+  assert.equal(await share(), '40.0%')
+  assert.equal(await ai.locator('.exposure-member').count(), 1)
+  await panel.locator('.exposure-others summary').click()
+  const reasons = await panel.locator('.exposure-others .exposure-members').innerText()
+  assert.ok(reasons.includes('関わり方の条件外') && reasons.includes('調査範囲で関連未確認'))
+  await role.selectOption('invest')
+  assert.equal(await panel.locator('.exposure-row').count(), 0)
+  await fits()
+  await holdingsPage.setViewportSize({ width: 1280, height: 900 })
+  await role.selectOption('')
+  assert.equal(await share(), '90.0%')
+  await fits()
+  await jump('業種別の構成', 'sector-allocation')
+  await holdingsPage.close()
   assert.deepEqual(errors, [])
-  console.log('Browser recovery, pagination, policy and update checks passed')
+  console.log('Browser recovery, pagination, policy, update and portfolio theme checks passed')
 } finally {
   await browser?.close()
   await server.close()
