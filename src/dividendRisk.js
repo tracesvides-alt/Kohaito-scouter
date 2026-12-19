@@ -141,7 +141,8 @@ function publishedCut(s, day) {
   return { from: f.priorActual, to: f.dps, period: f.period, published: f.published, url: f.url }
 }
 
-export function dividendRisk(s, day) {
+// Shared basis for risk warnings and per-holding dividend projections.
+export function dividendEvidence(s, day) {
   const a = !s.annual?.interim && recent(s.annual?.end, day) ? s.annual : null
   const current = !!(
     dateOk(s.forecastEnd) &&
@@ -153,12 +154,16 @@ export function dividendRisk(s, day) {
     Date.parse(s.forecastEnd) - Date.parse(day) <= 550 * 86400000
   )
   const dps = current && amount(s.dps) ? s.dps : null
-  const { history: h, comparable, blocked, year } = dividendSeries(s, a, current, day)
+  return { a, current, dps, verifiedCut: publishedCut(s, day), ...dividendSeries(s, a, current, day) }
+}
+
+export function dividendRisk(s, day) {
+  const { a, current, dps, verifiedCut, history: h, comparable, blocked, year } = dividendEvidence(s, day)
   const last = h.at(-1)
   const prev = h.at(-2)
   const actualCut = prev > 0 && last < prev ? { from: prev, to: last, year } : null
   const forecastCut =
-    publishedCut(s, day) ??
+    verifiedCut ??
     (comparable && last > 0 && dps != null && dps < last
       ? {
           from: last,

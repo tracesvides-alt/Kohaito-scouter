@@ -1,3 +1,4 @@
+import { growthRates, projectedHolding } from './incomeGrowth.js'
 import { validActual } from './dividends.js'
 import { monthNumber, validPayments } from './payments.js'
 
@@ -112,6 +113,7 @@ export function planIncome(positions, hold, ranking, day, supplement = false) {
       continue
     }
     if (pos.fallback) plan.added++
+    pos.rates = growthRates(row, day)
     pos.gross = dps * s.qty
     pos.net = pos.gross - dps * (s.qty - exempt) * taxRate
     const dest = settings.length ? plan : plan.unscheduled
@@ -161,6 +163,9 @@ export function validScenario(opts) {
     typeof opts?.free === 'boolean' &&
     (opts.custom == null || typeof opts.custom === 'boolean') &&
     typeof opts.reinvest === 'boolean' &&
+    (opts.growthMode == null || ['latest', 'three', 'manual'].includes(opts.growthMode)) &&
+    (opts.growthYears == null || integer(opts.growthYears, 1, opts.years)) &&
+    (opts.supplement == null || typeof opts.supplement === 'boolean') &&
     Object.entries(limits).every(([key, [a, b]]) =>
       (key === 'rate' || key === 'growth' ? between : integer)(opts[key], a, b),
     )
@@ -172,23 +177,50 @@ export function validScenario(opts) {
 export function simulateIncome(base, opts) {
   if (!validScenario(opts)) return null
   const after = opts.free ? 1 : 1 - taxRate
-  let gross = base ? base.gross : (opts.principal * opts.rate) / 100
-  let net = base ? base.net : gross * after
-  if (!safe(gross) || !between(net, 0, gross)) return null
+  const individual = base && ['latest', 'three'].includes(opts.growthMode)
+  if (individual && !Array.isArray(base.rows)) return null
+  // In individual mode the original holdings retain their tax mix and rates.
+  // Only the separate stream of new purchases follows the uniform growth input.
+  let poolGross = individual ? 0 : base ? base.gross : (opts.principal * opts.rate) / 100
+  let poolNet = individual ? 0 : base ? base.net : poolGross * after
+  if (!safe(poolGross) || !between(poolNet, 0, poolGross)) return null
   const rows = []
   let totalGross = 0,
     totalNet = 0,
     reinvested = 0
+  const duration = opts.growthYears ?? opts.years
   for (let year = 0; year <= opts.years; year++) {
+    let gross = poolGross,
+      net = poolNet
+    const breakdown = individual && year === opts.years ? [] : null
+    if (individual) {
+      for (const pos of base.rows) {
+        const holding = projectedHolding(pos, opts.growthMode, Math.min(year, duration))
+        if (holding.gross != null) {
+          gross += holding.gross
+          net += holding.net
+        }
+        if (breakdown) breakdown.push(holding)
+      }
+    }
     if (![gross, net, totalGross, totalNet, reinvested].every(safe)) return null
-    rows.push({ year, gross, net, totalGross, totalNet, reinvested, contributed: year * opts.monthly * 12 })
+    rows.push({
+      year,
+      gross,
+      net,
+      totalGross,
+      totalNet,
+      reinvested,
+      contributed: year * opts.monthly * 12,
+      ...(breakdown && { breakdown, purchases: { gross: poolGross, net: poolNet } }),
+    })
     totalGross += gross
     totalNet += net
     const additional = opts.reinvest ? net : 0
     reinvested += additional
     const dividend = ((opts.monthly * 12 + additional) * opts.rate) / 100
-    gross = gross * (1 + opts.growth / 100) + dividend
-    net = net * (1 + opts.growth / 100) + dividend * after
+    poolGross = poolGross * (1 + opts.growth / 100) + dividend
+    poolNet = poolNet * (1 + opts.growth / 100) + dividend * after
   }
   return rows
 }

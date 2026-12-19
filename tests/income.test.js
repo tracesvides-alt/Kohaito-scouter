@@ -206,3 +206,127 @@ test('backup restore validates new settings and rejects impossible inputs and nu
   const stale = { ...settings, hold: { 1234: { qty: 70, receipt } } }
   assert.throws(() => mergePreferences(settings, stale, { hold: { 1234: { qty: 50 } } }))
 })
+
+const company = {
+  code: '1234',
+  source: 'snapshot',
+  date: day,
+  forecastEnd: '2027-03-31',
+  year: 2026,
+  dps: 110,
+  history: [50, 70, 90, 100],
+}
+const mix = () =>
+  planIncome(
+    [
+      { code: '1234', qty: 10, dps: 100, dividendSource: '手入力' },
+      { code: '1235', qty: 20, dps: 100 },
+      { code: '1236', qty: 10, dps: 50 },
+      { code: '1237', qty: 10, dps: null },
+    ],
+    { 1234: { receipt: { exempt: 10, months: null } } },
+    new Map([
+      ['1234', company],
+      ['1235', { ...company, code: '1235', dps: 80, history: [80, 90, 95, 100] }],
+    ]),
+    day,
+  )
+const latestOpts = { ...defaults, growthMode: 'latest', growthYears: 2, years: 4 }
+test('each holding compounds separately including cuts, then plateaus; overrides change the base only', () => {
+  const base = mix()
+  const rows = simulateIncome(base, latestOpts)
+  near(rows[0].gross, 3500)
+  near(rows[1].gross, 3200)
+  near(rows[2].gross, 2990)
+  const last = rows.at(-1)
+  near(last.gross, 2990)
+  near(last.net, 1210 + 1780 * 0.79685)
+  near(last.totalGross, 3500 + 3200 + 2990 + 2990)
+  const [up, down, flat, missing] = last.breakdown
+  near(up.comparison.rate, 10)
+  assert.equal(up.comparison.fixed, true)
+  near(down.comparison.rate, -20)
+  near(up.gross, 1210)
+  near(down.gross, 1280)
+  assert.equal(flat.comparison, null)
+  assert.equal(flat.gross, 500)
+  assert.equal(missing.gross, null)
+  assert.equal(base.gross, 3500)
+  near(
+    simulateIncome(base, { ...latestOpts, growthMode: 'manual', growth: 5 }).at(-1).gross,
+    3500 * 1.05 ** 4,
+  )
+  near(simulateIncome(null, { ...latestOpts, growth: 5 }).at(-1).gross, 35000 * 1.05 ** 4)
+})
+test('three-year mode uses the unrounded historical CAGR; all years follows the chosen horizon', () => {
+  const last = simulateIncome(mix(), { ...latestOpts, growthMode: 'three', growthYears: null, years: 3 }).at(
+    -1,
+  )
+  near(last.gross, 1000 * 2 + 2000 * 1.25 + 500)
+  near(last.breakdown[0].comparison.rate, 100 * (2 ** (1 / 3) - 1))
+  assert.equal(last.breakdown[0].comparison.year, 2026)
+})
+test('new purchases and reinvested take-home dividends follow their own yield, tax and growth', () => {
+  const base = mix()
+  const rows = simulateIncome(
+    { rows: base.rows.slice(0, 1) },
+    {
+      ...latestOpts,
+      rate: 5,
+      monthly: 100,
+      growth: 4,
+      growthYears: 1,
+      years: 2,
+      reinvest: true,
+    },
+  )
+  near(rows[1].gross, 1210)
+  const net = 1100 + 110 * 0.79685
+  near(rows[1].net, net)
+  const purchases = 110 * 1.04 + 0.05 * (1200 + net)
+  near(rows[2].purchases.gross, purchases)
+  near(rows[2].gross, 1100 + purchases)
+  near(rows[2].net, 1100 + purchases * 0.79685)
+  near(rows[2].reinvested, 1000 + net)
+})
+test('fallback to consecutive annual actuals requires comparable amounts, dates and units', () => {
+  const annual = { year: 2026, end: '2026-03-31', history: [50, 60, 75, 90], last: 90 }
+  const rates = (extra) => run({}, null, false, { ...annual, ...extra }).rows[0].rates
+  near(rates().latest.rate, 20)
+  assert.equal(rates().latest.kind, '実績')
+  assert.equal(rates({ history: [50, 60, null, 90] }).latest, null)
+  assert.equal(rates({ history: [50, 60, 0, 90] }).latest, null)
+  assert.equal(rates({ history: [50, 60, 75, 0], last: 0 }).latest.rate, -100)
+  for (const patch of [{ review: true }, { checkUnits: true }, { interim: true }, { end: '2024-03-31' }]) {
+    assert.equal(rates(patch).latest, null)
+    assert.equal(rates(patch).three, null)
+  }
+  const p = run({ dps: null, actual: [annual.end, 90] }, null, true, annual)
+  assert.equal(p.added, 1)
+  near(simulateIncome(p, latestOpts).at(-1).gross, 9000 * 1.2 ** 2)
+})
+test('large adjusted increases remain uncapped, while overflow and invalid preferences are rejected', () => {
+  const p = planIncome([stock], {}, new Map([['1234', { ...company, dps: 220 }]]), day)
+  near(simulateIncome(p, latestOpts).at(-1).gross, 5000 * 2.2 ** 2)
+  assert.equal(simulateIncome(p, { ...latestOpts, growthYears: null, years: 40 }), null)
+  const settings = { ...empty, simulation: { ...latestOpts, supplement: true } }
+  assert.deepEqual(restore(backupText(settings)), settings)
+  for (const patch of [
+    { growthMode: 'bad' },
+    { growthYears: 0 },
+    { growthYears: 5 },
+    { growthYears: 1.2 },
+    { supplement: 1 },
+  ]) {
+    const simulation = { ...latestOpts, ...patch }
+    assert.equal(simulateIncome(p, simulation), null)
+    assert.throws(() => restore(backupText({ ...empty, simulation })))
+  }
+})
+
+test('a resumed dividend cannot be projected using last year’s complete cut', () => {
+  const base = planIncome([stock], {}, new Map([['1234', { ...company, history: [50, 70, 90, 0] }]]), day)
+  const last = simulateIncome(base, latestOpts).at(-1)
+  assert.equal(last.gross, 5000)
+  assert.equal(last.breakdown[0].comparison, null)
+})
