@@ -1,54 +1,57 @@
-import { cagr, change } from './finance.js'
-import { holdingDividend } from './dividends.js'
-import { dividendEvidence } from './dividendRisk.js'
+import { cagr } from './finance.js'
 
-// The user's DPS sets their starting income. Derive the growth rate from
-// company data only, never from the difference between an override and a filing.
-function companyData(row, day) {
-  const filing = holdingDividend(row, null, null, day).disclosure
-  if (!filing) return row
-  const [year, month] = filing.period.split('-').map(Number)
+export const growthPeriods = [10, 5, 3]
+
+// Share one set of historical rates between stock details and the simulator.
+// Never compare a forecast or a user-entered amount with an annual result.
+export function dividendGrowth(row, years) {
+  if (!row) return null
+  const a = row.annual
+  let history = row.history
+  let year = row.year
+  let reported = row.reportedHistory
+  // A short feed can have a longer annual series for the same period. Require
+  // every overlapping amount to match, and never splice differing share units.
+  if (!history?.length || history.length <= years) {
+    if (!a || a.interim || a.review || a.checkUnits || !(a.history?.length > years)) return null
+    if (history?.length) {
+      const end = row.dates?.at(-1) ?? row.forecastEnd
+      if (
+        year !== a.year ||
+        !end ||
+        end.slice(4, 7) !== a.end?.slice(4, 7) ||
+        !history.every((v, i) => v === a.history.at(i - history.length))
+      )
+        return null
+    }
+    history = a.history
+    year = a.year
+    reported = true
+  }
+  if (reported && (a?.review || a?.interim)) return null
+  const rate = cagr(history, years)
+  if (!Number.isFinite(rate)) return null
   return {
-    ...row,
-    forecastEnd: new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10),
-    dividendDate: filing.published,
-    dps: filing.dps,
-    forecastIssue: undefined,
+    rate,
+    years,
+    year,
+    from: history.at(-years - 1),
+    to: history.at(-1),
+    fixed: !reported && row.source === 'snapshot',
+    checkUnits: !!(reported && a?.checkUnits),
   }
 }
 
-function comparison(from, to, year, kind, rate = change(to, from), years = 1) {
-  return Number.isFinite(rate) ? { rate, from, to, year, kind, years } : null
-}
-
-export function growthRates(row, day) {
-  if (!row) return { latest: null, three: null, blocked: false }
-  const data = companyData(row, day)
-  const { history, year, comparable, dps, verifiedCut, blocked, current } = dividendEvidence(data, day)
-  const fixedHistory =
-    current &&
-    data.source === 'snapshot' &&
-    !data.reportedHistory &&
-    data.year === Number(data.forecastEnd.slice(0, 4)) - 1 &&
-    data.history?.length > 0
-  const last = history.at(-1)
-  const three = comparison(history.at(-4), last, year, '3年実績', cagr(history, 3), 3)
-  let latest = null
-  if (verifiedCut)
-    latest = comparison(verifiedCut.from, verifiedCut.to, Number(verifiedCut.period.slice(0, 4)), '予想')
-  else if (comparable && dps != null && last != null) {
-    // A resumed dividend has no meaningful growth rate relative to a zero base.
-    if (last > 0) latest = comparison(last, dps, year + 1, '予想')
-  } else if (history.at(-2) > 0) latest = comparison(history.at(-2), last, year, '実績')
-  if (fixedHistory) {
-    if (latest && !verifiedCut) latest.fixed = true
-    if (three) three.fixed = true
+export function longestGrowth(row) {
+  for (const years of growthPeriods) {
+    const comparison = dividendGrowth(row, years)
+    if (comparison) return comparison
   }
-  return { latest, three, blocked }
+  return null
 }
 
-export function projectedHolding(pos, mode, years) {
-  const comparison = pos.gross > 0 ? pos.rates?.[mode] : null
+export function projectedHolding(pos, years) {
+  const comparison = pos.comparison
   const factor = comparison ? (1 + comparison.rate / 100) ** years : 1
   return {
     pos,

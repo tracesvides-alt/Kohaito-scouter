@@ -141,8 +141,7 @@ function publishedCut(s, day) {
   return { from: f.priorActual, to: f.dps, period: f.period, published: f.published, url: f.url }
 }
 
-// Shared basis for risk warnings and per-holding dividend projections.
-export function dividendEvidence(s, day) {
+function dividendEvidence(s, day) {
   const a = !s.annual?.interim && recent(s.annual?.end, day) ? s.annual : null
   const current = !!(
     dateOk(s.forecastEnd) &&

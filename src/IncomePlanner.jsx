@@ -8,7 +8,16 @@ import {
   Target,
 } from 'lucide-react'
 import { useApp, Dialog, fmt, signed, yenInt } from './ui.jsx'
-import { defaults, limits, planIncome, simulateIncome, validReceipt, validScenario } from './income.js'
+import { growthPeriods } from './incomeGrowth.js'
+import {
+  defaults,
+  limits,
+  planIncome,
+  simulateIncome,
+  simulationGrowthMode,
+  validReceipt,
+  validScenario,
+} from './income.js'
 
 export function IncomeButtons() {
   const { open } = useApp()
@@ -459,25 +468,31 @@ function Projection({ rows, field, goal, reinvest }) {
   )
 }
 
-const initialMode = (saved) => saved?.growthMode ?? (saved?.growth && !saved.custom ? 'manual' : 'latest')
-
-function GrowthBreakdown({ last, field, opts }) {
+function GrowthBreakdown({ last, field }) {
   const positions = last.breakdown
   const applied = positions.filter((r) => r.comparison)
   const flat = positions.filter((r) => !r.comparison && r.pos.gross > 0).length
-  const years = opts.growthYears ?? opts.years
+  const years = last.year
+  const counts = growthPeriods
+    .map((n) => [n, applied.filter((r) => r.comparison.years === n).length])
+    .filter(([, count]) => count)
   const high = applied.find((r) => r.comparison.rate >= 30)
   return (
     <div className="income-growth">
       <details>
         <summary>
-          銘柄別の内訳　増配率を反映 {applied.length}銘柄{flat > 0 && ' ・ 据え置き ' + flat + '銘柄'}
+          銘柄別の内訳
+          <span className="growth-counts">
+            {counts.map(([n, count]) => (
+              <span key={n}>
+                {n}年 {count}銘柄
+              </span>
+            ))}
+            {flat > 0 && <span>データなし {flat}銘柄</span>}
+          </span>
         </summary>
         <div className="pay-caption">
-          {opts.growthMode === 'latest'
-            ? '今期予想と前期実績を比較し、比較できなければ直近2期の実績を使用します。'
-            : '連続4期の配当実績から3年間の年平均増配率を計算します。'}
-          手入力の配当は開始額にのみ使います。計算には丸める前の増配率を使います。
+          年率は実績の1株配当から計算し、丸める前の値を使います。手入力の配当は開始額にのみ反映します。
         </div>
         <div className="growth-legend">
           <span>銘柄・年率の根拠</span>
@@ -488,7 +503,13 @@ function GrowthBreakdown({ last, field, opts }) {
             <div>
               <b>{pos.s.name}</b>
               <span className={c?.rate > 0 ? 'up' : c?.rate < 0 ? 'down' : ''}>
-                {c ? signed(c.rate, 2) : pos.gross == null ? '対象外' : pos.gross === 0 ? '無配' : '0%で試算'}
+                {c
+                  ? c.years + '年増配率 ' + signed(c.rate, 2)
+                  : pos.gross == null
+                    ? '対象外'
+                    : pos.gross === 0
+                      ? '無配'
+                      : '0%で試算'}
               </span>
             </div>
             <div>
@@ -499,17 +520,12 @@ function GrowthBreakdown({ last, field, opts }) {
             </div>
             {c ? (
               <small>
-                1株配当　{c.year - c.years}年 {fmt(c.from, 2)}円 → {c.year}年
-                {c.kind === '予想' ? '予想' : '実績'} {fmt(c.to, 2)}円{c.fixed && '（固定例を使用）'}
+                1株配当　{c.year ? c.year - c.years + '年' : c.years + '年前'} {fmt(c.from)}円 →{' '}
+                {c.year ? c.year + '年' : '直近'}実績 {fmt(c.to)}円{c.fixed && '（固定例を使用）'}
+                {c.checkUnits && '（株式分割等の影響に注意）'}
               </small>
             ) : (
-              pos.gross > 0 && (
-                <small>
-                  {pos.rates?.blocked
-                    ? '株式分割や決算期の確認が必要です。'
-                    : '比較できる連続した配当データが不足しています。'}
-                </small>
-              )
+              pos.gross > 0 && <small>10年・5年・3年の増配率がないため、現在の年額で据え置きます。</small>
             )}
           </div>
         ))}
@@ -538,8 +554,7 @@ function Simulator({ plan, field, coverage, settings, supplement }) {
   const resultRef = useRef(null)
   const [values, set] = useState(() => base.prefs.simulation ?? defaults)
   const [busy, busySet] = useState(false)
-  const [mode, setMode] = useState(() => initialMode(base.prefs.simulation))
-  const [duration, setDuration] = useState(base.prefs.simulation?.growthYears ?? null)
+  const [mode, setMode] = useState(() => simulationGrowthMode(base.prefs.simulation))
   const individual = useHold && mode !== 'manual'
   const change = (k, v) => {
     setSaved(null)
@@ -553,7 +568,6 @@ function Simulator({ plan, field, coverage, settings, supplement }) {
   )
   opts.custom = !useHold
   opts.growthMode = mode
-  opts.growthYears = duration <= opts.years ? duration : null
   opts.supplement = supplement
   if (
     useHold &&
@@ -625,44 +639,21 @@ function Simulator({ plan, field, coverage, settings, supplement }) {
             value={mode}
             choose={setMode}
             options={[
-              ['latest', '直近の増配率'],
-              ['three', '3年平均'],
+              ['longest', '自動（長期優先）'],
               ['manual', '一律入力'],
             ]}
           />
           {individual && (
             <>
-              <div className="fields">
+              <div className="growth-horizon">
                 {input('years')}
-                <label>
-                  増配率の適用期間
-                  <select
-                    aria-label="増配率の適用期間"
-                    value={opts.growthYears ?? ''}
-                    onChange={(e) => setDuration(e.target.value ? Number(e.target.value) : null)}
-                  >
-                    <option value="">全期間</option>
-                    {Array.from(
-                      {
-                        length:
-                          Number.isInteger(opts.years) && opts.years > 0 && opts.years <= limits.years[1]
-                            ? opts.years
-                            : 0,
-                      },
-                      (_, i) => (
-                        <option key={i} value={i + 1}>
-                          {i + 1}年間
-                        </option>
-                      ),
-                    )}
-                  </select>
-                </label>
+                <div>
+                  <b>10年 → 5年 → 3年</b>
+                  <span>すべて未掲載なら年0%</span>
+                </div>
               </div>
               <p className="subtle">
-                {mode === 'latest'
-                  ? '今期予想の前期比を優先し、なければ実績の前年比を使います。'
-                  : '過去3年間の年平均増配率を使います。'}
-                減配も反映し、率が不明な銘柄と適用期間後の配当は据え置きます。
+                銘柄ごとに最も長い期間の年平均増配率を選び、運用期間中ずっと同じ率で計算します。マイナスの年率も反映します。
               </p>
             </>
           )}
@@ -671,7 +662,7 @@ function Simulator({ plan, field, coverage, settings, supplement }) {
       <div className="pay-result" ref={resultRef}>
         {rows ? (
           <>
-            {individual && <GrowthBreakdown last={rows.at(-1)} field={field} opts={opts} />}
+            {individual && <GrowthBreakdown last={rows.at(-1)} field={field} />}
             <Projection rows={rows} field={field} goal={opts.goal} reinvest={opts.reinvest} />
           </>
         ) : (
@@ -691,8 +682,7 @@ function Simulator({ plan, field, coverage, settings, supplement }) {
           onClick={() => {
             setSaved(null)
             set(defaults)
-            setMode('latest')
-            setDuration(null)
+            setMode('longest')
           }}
         >
           初期値に戻す
@@ -758,7 +748,7 @@ function Simulator({ plan, field, coverage, settings, supplement }) {
         <summary>計算の前提と保存内容</summary>
         <p>
           {individual &&
-            '保有銘柄ごとに年間配当を指定年数だけ複利で計算し、合算します。追加購入分には買付分の増配率を運用終了まで使用します。'}
+            '保有銘柄ごとに年間配当を全期間にわたって複利で計算し、合算します。追加購入分には買付分の増配率を運用終了まで使用します。'}
           年初に見込んだ配当をその年に受け取り、増配と購入を反映した翌年の年額を「○年後」に表示します。累計はその時点までに受け取った配当の合計です。月平均は年間配当を12で割った値です。
         </p>
         <p>
@@ -777,7 +767,7 @@ export function IncomeDialog({ simulation, close }) {
   const { p, prefs, ranking, day, open } = useApp()
   const [field, show] = useState('gross')
   const [supplement, include] = useState(
-    () => simulation && (prefs.simulation?.supplement ?? initialMode(prefs.simulation) !== 'manual'),
+    () => simulation && (prefs.simulation?.supplement ?? simulationGrowthMode(prefs.simulation) !== 'manual'),
   )
   const [selected, select] = useState(null)
   const [list, setList] = useState(false)

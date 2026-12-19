@@ -41,7 +41,8 @@ import {
   signed,
   tone,
 } from './ui.jsx'
-import { sectors, objectives, categories, weights, cagr, yieldOnCost } from './finance.js'
+import { dividendGrowth, growthPeriods } from './incomeGrowth.js'
+import { sectors, objectives, categories, weights, yieldOnCost } from './finance.js'
 
 const tabs = ['総合', '高配当', '連続増配', '成長株の押し目']
 const cols = {
@@ -916,10 +917,9 @@ export function Detail({ s, close }) {
           ],
           ['予想増配率', signed(s.hike)],
           ['予想配当性向', pct(s.payout, 1)],
-          ...[3, 5, 10].map((y) => [
-            y + '年増配率（年率）',
-            s.reportedHistory && a?.review ? '—' : signed(cagr(s.history, y)),
-          ]),
+          ...[...growthPeriods]
+            .reverse()
+            .map((y) => [y + '年増配率（年率）', signed(dividendGrowth(s, y)?.rate)]),
           ['予想PER', s.pe ? fmt(s.pe) + '倍' : '—'],
           ['予想EPS', money(s.eps)],
           ['予想EPS成長率', (s.estimated ? '概算 ' : '') + signed(s.epsYoY)],

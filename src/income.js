@@ -1,4 +1,4 @@
-import { growthRates, projectedHolding } from './incomeGrowth.js'
+import { longestGrowth, projectedHolding } from './incomeGrowth.js'
 import { validActual } from './dividends.js'
 import { monthNumber, validPayments } from './payments.js'
 
@@ -104,6 +104,7 @@ export function planIncome(positions, hold, ranking, day, supplement = false) {
       settings,
       fiscal,
       fallback: s.dps == null && dps != null,
+      comparison: null,
       gross: null,
       net: null,
     }
@@ -113,7 +114,7 @@ export function planIncome(positions, hold, ranking, day, supplement = false) {
       continue
     }
     if (pos.fallback) plan.added++
-    pos.rates = growthRates(row, day)
+    if (dps > 0) pos.comparison = longestGrowth(row)
     pos.gross = dps * s.qty
     pos.net = pos.gross - dps * (s.qty - exempt) * taxRate
     const dest = settings.length ? plan : plan.unscheduled
@@ -163,7 +164,7 @@ export function validScenario(opts) {
     typeof opts?.free === 'boolean' &&
     (opts.custom == null || typeof opts.custom === 'boolean') &&
     typeof opts.reinvest === 'boolean' &&
-    (opts.growthMode == null || ['latest', 'three', 'manual'].includes(opts.growthMode)) &&
+    (opts.growthMode == null || ['longest', 'manual', 'latest', 'three'].includes(opts.growthMode)) &&
     (opts.growthYears == null || integer(opts.growthYears, 1, opts.years)) &&
     (opts.supplement == null || typeof opts.supplement === 'boolean') &&
     Object.entries(limits).every(([key, [a, b]]) =>
@@ -172,12 +173,20 @@ export function validScenario(opts) {
   )
 }
 
+// Previously saved auto modes now use the longest rate for the full horizon.
+// Retain explicitly chosen uniform rates, including pre-mode backups.
+export function simulationGrowthMode(opts) {
+  return opts?.growthMode === 'manual' || (opts?.growthMode == null && opts?.growth && !opts?.custom)
+    ? 'manual'
+    : 'longest'
+}
+
 // Annual run rates, in yen. Each year receives the opening run rate. Only
 // after receipt do growth and year-end purchases affect the next run rate.
 export function simulateIncome(base, opts) {
   if (!validScenario(opts)) return null
   const after = opts.free ? 1 : 1 - taxRate
-  const individual = base && ['latest', 'three'].includes(opts.growthMode)
+  const individual = base && simulationGrowthMode(opts) === 'longest'
   if (individual && !Array.isArray(base.rows)) return null
   // In individual mode the original holdings retain their tax mix and rates.
   // Only the separate stream of new purchases follows the uniform growth input.
@@ -188,14 +197,13 @@ export function simulateIncome(base, opts) {
   let totalGross = 0,
     totalNet = 0,
     reinvested = 0
-  const duration = opts.growthYears ?? opts.years
   for (let year = 0; year <= opts.years; year++) {
     let gross = poolGross,
       net = poolNet
     const breakdown = individual && year === opts.years ? [] : null
     if (individual) {
       for (const pos of base.rows) {
-        const holding = projectedHolding(pos, opts.growthMode, Math.min(year, duration))
+        const holding = projectedHolding(pos, year)
         if (holding.gross != null) {
           gross += holding.gross
           net += holding.net

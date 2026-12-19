@@ -116,8 +116,10 @@
 /* Per-holding growth assumptions and projected income */
 .income-view .growth-controls { margin-top:12px; }
 .growth-controls h3 { font-size:14px; margin:8px 0; }
-.income-view .growth-controls .fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.growth-controls .fields select { font-size:15px; min-height:46px; }
+.growth-horizon { display:grid; grid-template-columns: minmax(0,1fr) auto; align-items:center; gap:14px; }
+.growth-horizon > div { display:grid; gap:4px; color:#576582; font-size:12px; padding:10px 12px; border-radius:10px; background:#f5f5ff; }
+.growth-horizon b { color:#5046bd; font-size:14px; }
+.growth-counts { display:inline-flex; gap:4px 10px; flex-wrap:wrap; margin-left:8px; font-weight:500; color:#576582; }
 .income-view .growth-controls p { line-height:1.65; margin:7px 0 8px; }
 .income-growth { font-size:12px; }
 .income-growth summary { padding:9px 0; color:var(--primary); font-weight:650; }
@@ -132,6 +134,8 @@
 .growth-warning { background:#fff5e5; color:#885211; line-height:1.6; padding:8px 10px; border-radius:9px; }
 @media(max-width:390px) {
   .income-view .growth-controls .switch button { font-size:12px; }
-  .income-view .growth-controls .fields {gap:8px;}
+  .growth-horizon {gap:8px;}
+  .growth-horizon > div {padding:9px 7px; font-size:11px;}
+  .growth-horizon b { font-size:13px; }
   .growth-line > div+div { flex-wrap:wrap; gap:3px; }
 }
