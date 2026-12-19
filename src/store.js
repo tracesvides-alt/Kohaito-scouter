@@ -1,3 +1,4 @@
+import { validReceipt, validScenario } from './income.js'
 import { csvProblem } from './importReview.js'
 import { dateOk, tokyoDay } from './dates.js'
 import { directory } from './directory.js'
@@ -6,6 +7,7 @@ import { sectors } from './finance.js'
 export const namespace = 'kohaito_v1'
 export const empty = {
   hold: {},
+  simulation: null,
   favs: [],
   targets: {},
   budget: 300000,
@@ -248,6 +250,7 @@ export function restore(text, codes, defaults = empty) {
     } else if (codes && !codes.has(c)) throw Error('先に ' + c + ' の銘柄データを追加してください。')
     if (
       (!pattern.test(c) && !/^[0-9][A-Z0-9]{4}$/.test(c)) ||
+      (p.receipt != null && !validReceipt(p.receipt, p.qty)) ||
       !Number.isInteger(p.qty) ||
       p.qty < 1 ||
       p.qty > 1e8 ||
@@ -257,6 +260,7 @@ export function restore(text, codes, defaults = empty) {
   }
   const next = { ...defaults, ...s }
   if (
+    (next.simulation != null && !validScenario(next.simulation)) ||
     !record(next.targets) ||
     !s.favs.every(symbol) ||
     !Object.entries(next.targets).every(([c, v]) => symbol(c) && Number.isFinite(v) && v > 0 && v <= 100) ||

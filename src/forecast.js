@@ -1,3 +1,4 @@
+import { zenithPayments } from './payments.js'
 import { dateOk } from './dates.js'
 
 // Only the requesting investor's own credentials are used. Never put keys in URLs.
@@ -48,6 +49,8 @@ export function parseZenith(rows, code, day) {
     published: new Date(r.announcementDate).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }),
   }
   if (!validForecast(f, day)) throw Error('予想額か決算期を確認できません')
+  const payments = zenithPayments(rows, f, day)
+  if (payments) f.payments = payments
   return f
 }
 export function parseJQuants(row, code, day) {

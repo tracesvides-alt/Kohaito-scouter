@@ -1,3 +1,4 @@
+import { IncomeButtons } from './IncomePlanner.jsx'
 import { PortfolioRisk } from './DividendRisk.jsx'
 import { CompareToggle } from './Compare.jsx'
 import { ThemeAllocation } from './ThemeAllocation.jsx'
@@ -105,6 +106,8 @@ export function Holding({ code, close, initialQuery = '' }) {
       if (!entry.name) return setError('銘柄名を入力してください')
       position.entry = entry
     }
+    if (old?.receipt && selected === c)
+      position.receipt = { ...old.receipt, exempt: Math.min(old.receipt.exempt, position.qty) }
     save(c, position)
   }
   const back = () => {
@@ -471,6 +474,9 @@ export function Portfolio() {
           <Empty label="最初の銘柄を登録" action={() => open('holding')}>
             保有株を登録すると、年間の予想配当や業種・先進テーマの偏りを確認できます。
           </Empty>
+          <div className="empty-income">
+            <IncomeButtons />
+          </div>
         </div>
       ) : (
         <>
@@ -502,6 +508,7 @@ export function Portfolio() {
                 {p.missingPrice > 0 && <div>株価がない{p.missingPrice}銘柄は評価額に含めていません。</div>}
               </div>
             )}
+            <IncomeButtons />
             {sync.codes.length > 0 && (
               <div className="forecast-strip">
                 <div aria-live="polite">

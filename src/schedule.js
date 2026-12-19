@@ -81,12 +81,7 @@ async function finance(state, api, list, watched, day) {
   if (state.scan !== day) {
     // A bulk calendar catches revisions, withdrawals and changes of fiscal period.
     const calendar = await pages(api, 'dividends-calendar', shiftDay(day, -8), shiftDay(day, 420))
-    const rows = zenithRows(
-      list,
-      state.prices,
-      calendar.filter((r) => r.dividendType === 'annual'),
-      day,
-    )
+    const rows = zenithRows(list, state.prices, calendar, day)
     const covered = rows.filter((r) => r.dps != null).length
     const prev = state.finance || {}
     const previousCoverage = Object.values(prev).filter((r) => r.dps != null && r.forecastEnd >= day).length
@@ -120,7 +115,8 @@ async function finance(state, api, list, watched, day) {
         old.dps !== fresh.dps ||
         old.special !== fresh.special ||
         changes.has(c)
-      next[c] = changed ? fresh : old
+      // A change to payment dates alone does not require another earnings request.
+      next[c] = changed ? fresh : fresh.payments ? { ...old, payments: fresh.payments } : old
       if ((changed || oldQueue.has(c)) && fresh.forecastEnd && fresh.dps != null) queue.push(c)
     }
     const priority = (c) =>

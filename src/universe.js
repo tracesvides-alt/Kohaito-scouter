@@ -183,6 +183,7 @@ export function zenithRows(list, prices, disclosures, day) {
       monthChange: price.monthChange,
       forecastEnd: f?.period ?? null,
       dividendDate: f?.published ?? null,
+      ...(f?.payments && { payments: f.payments }),
       dps: f?.dps ?? null,
       history: hist,
       year: f ? Number(f.period.slice(0, 4)) - 1 : null,
@@ -235,6 +236,7 @@ export async function zenithMarket({ day, request, progress, list = domestic, pr
   checkCoverage(new Set(Object.keys(prices).filter((c) => usableQuote(prices[c].date, day))), list)
   // Ex-dividend dates precede fiscal year end. Include four completed years and the next annual forecast.
   const end = shiftDay(day, -1500)
+  const paymentStart = shiftDay(day, -300)
   for (let to = shiftDay(day, 420); to >= end; to = shiftDay(to, -90)) {
     const from = shiftDay(to, -89)
     let offset = 0
@@ -245,7 +247,8 @@ export async function zenithMarket({ day, request, progress, list = domestic, pr
         path,
         '年間配当・増配履歴 ' + from.slice(0, 7) + ' 〜 ' + to.slice(0, 7),
       )
-      for (const r of page.rows) if (r.dividendType === 'annual') disclosures.push(r)
+      for (const r of page.rows)
+        if (r.dividendType === 'annual' || r.periodEndDate >= paymentStart) disclosures.push(r)
       if (!page.more) break
       if (!Number.isSafeInteger(page.next) || page.next <= offset || page.next > 50000)
         throw Error('配当データの続きを取得できません。')

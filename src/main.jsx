@@ -29,6 +29,8 @@ import { AppContext } from './ui.jsx'
 import './style.css'
 import './compare.css'
 import './risk.css'
+import { IncomeDialog } from './IncomePlanner.jsx'
+import './income.css'
 
 const nav = [
   ['home', '銘柄を探す', Search],
@@ -142,6 +144,7 @@ function App() {
     .map((s) => s.code + '-' + s.date + '-' + s.price + '-' + s.dps)
     .join(',')
   const ctx = {
+    day,
     themeIndex,
     rememberThemes,
     ranking,
@@ -284,6 +287,9 @@ function App() {
           close={modal.query?.compareTab != null ? () => open('compare', null, modal.query) : close}
           s={ranking.byCode.get(modal.code)}
         />
+      )}
+      {(modal?.type === 'calendar' || modal?.type === 'simulation') && (
+        <IncomeDialog simulation={modal.type === 'simulation'} close={close} />
       )}
       {modal?.type === 'schedule' && <ScheduleDialog close={close} />}
       {modal?.type === 'policies' && <PolicyDialog close={close} />}

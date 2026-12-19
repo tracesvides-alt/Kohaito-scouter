@@ -1,0 +1,114 @@
+.empty-income { padding: 0 18px 20px; }
+.income-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.income-buttons button {
+  background: linear-gradient(110deg,#e1f6f2,#f1fbf9);
+  border:1px solid #cceae6; color:#056c66; padding:15px 16px; border-radius:13px; text-align:left;
+  gap:12px; justify-content:flex-start; font-size:15px; white-space:normal;
+}
+.income-buttons button+button { background:linear-gradient(110deg,#eeeaff,#f6f5ff); border-color:#dfdbff; color:#4e3ec7; }
+.income-buttons button:hover { border-color:currentColor; }
+.income-buttons button svg:last-child { margin-left:auto; }
+.income-buttons small { display:block; font-size:12px; font-weight:500; margin-top:3px; color:#576686; }
+.income-view { color:#202c49; overflow-wrap:anywhere; }
+.income-view [hidden] { display:none; }
+.income-view .switch { width:100%; margin:0 0 12px; }
+.income-view .switch button { flex:1; padding:8px 2px; font-size:13px; }
+.income-view .link { font-size:12px; }
+.income-view .full { white-space:normal; }
+.pay-coverage { color:#5b6882; font-size:12px; margin:6px 0 12px; line-height:1.7; }
+.pay-toolbar { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:14px 0 10px; font-size:13px; flex-wrap:wrap; }
+.pay-toolbar h3 { font-size:15px; }
+.pay-toolbar small {font-size:12px; }
+.pay-summary { display:grid; grid-template-columns:1.2fr 1fr; padding:15px; background:#eaf8f5; color:#075e59; border-radius:12px; gap:9px; }
+.pay-summary small { font-size:12px; display:block; margin-bottom:3px; }
+.pay-summary b { font-size:21px; letter-spacing:-.03em; }
+.pay-summary div+div { border-left:1px solid #c9e2de; padding-left:16px; }
+.month-grid,.month-pick { display:grid; gap:8px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.month-grid button, .month-pick button {
+  border:1px solid var(--line); border-radius:10px; white-space:normal; min-width:0;
+  color:#596780; padding:10px 12px; font-size:13px; font-weight:500;
+}
+.month-grid button { align-items:stretch; flex-direction:column; text-align:left; gap:3px; }
+.month-grid button b { font-size:15px; color:#1e2d49; }
+.month-grid small { color:#076a63; font-size:10px; margin-left:2px; }
+.month-scale { background:#e5f1f1; margin-top:4px; height:4px; border-radius:6px; }
+.month-scale i { display:block; height:100%; background:#18a396; border-radius:6px; }
+.month-grid button[aria-pressed="true"],.month-pick button[aria-pressed="true"] {
+  border-color:#0b887d; box-shadow:inset 0 0 0 1px #0b887d; color:#096b64; background:#edfaf7;
+}
+.month-grid button[aria-pressed="true"] b, .month-title b { color:#057267; }
+.month-grid button:hover,.month-pick button:hover { border-color:#0b887d; }
+.month-title { margin:18px 0 4px; font-size:16px; }
+.pay-stock {
+  display:flex; text-align:left; justify-content:space-between; width:100%; font-size:14px;
+  white-space:normal; border-bottom:1px solid var(--line); padding:12px 0; gap:7px;
+}
+.pay-stock>span:first-of-type { flex:1; }
+.pay-stock>span+span { max-width:45%; text-align:right; }
+.pay-stock small { display:block; font-size:11.5px; font-weight:500; color:#5e6c86; margin-top:4px; }
+.pay-stock svg { color:var(--muted); }
+.pay-settings,.pay-save { margin:14px 0 3px; }
+.pay-notes { margin:14px 0; font-size:13px; }
+.pay-notes summary { font-weight:600; color:var(--primary); padding:6px 0; }
+.pay-notes p { color:#57637c; line-height:1.7; }
+.income-view label.pay-check { display:flex; flex-direction:row; align-items:center; gap:7px; margin:10px 0; cursor:pointer; font-size:13px; }
+.income-view .pay-check input { margin:0; width:17px; height:17px; flex-shrink:0; accent-color: var(--primary); }
+.pay-back { margin-bottom:12px; }
+.month-pick { grid-template-columns: repeat(6,minmax(0,1fr)); gap:6px; }
+.month-pick button { padding:9px 0; }
+.income-view label.weight-row { display:grid; grid-template-columns:48px minmax(0,1fr) 65px; align-items:center; gap:8px; margin:7px 0; }
+.weight-row span { text-align:right; }
+.pay-free { margin-top:16px; }
+.pay-plot { background:linear-gradient(115deg,#f4f2ff,#f8f8ff); border:1px solid #e4e0fa; color:#5140ce; padding:14px 16px; border-radius:12px; margin-top:14px; }
+.pay-plot .pay-toolbar { margin:0; color:#555f83; }
+.pay-plot .pay-toolbar:first-child {font-weight:600; margin-bottom:4px; }
+.pay-plot > b { font-size:25px; letter-spacing:-.03em; margin-right:10px; }
+.pay-plot > span { font-size:13px; display:inline-block; }
+.pay-plot svg { display:block; width:100%; height:auto; margin:6px 0; }
+.pay-goal { display:flex; align-items:center; gap:7px; color:#0b7165; font-size:13px; margin:12px 0; }
+.pay-goal svg { flex-shrink:0; }
+.pay-total { grid-template-columns:1fr 1fr; background:#f5f7fb; color:#425470; padding:12px; }
+.pay-total b { font-size:16px; }
+.pay-total div+div { border-color:var(--line); }
+.pay-notes table { width:100%; table-layout:fixed; min-width:0; margin-top:10px; font-size:12px; }
+.pay-notes td,.pay-notes th { padding:8px 3px; text-align:right; white-space:normal; position:static; width:auto; height:auto; }
+.pay-notes tr>:first-child { text-align:left; width:17%; }
+.pay-inputs { margin:12px 0; }
+.income-view input:not([type=checkbox]) { min-width:0; width:100%; font-size:16px; }
+.income-view input:invalid { border-color: #cc6354; }
+@media(max-width:560px) {
+  .income-buttons {gap:8px;}
+  .income-buttons button { padding:12px 9px; gap:6px; font-size:13px; flex-direction:column; align-items:flex-start; letter-spacing:-.03em; }
+  .income-buttons button svg:first-child {width:21px; height:21px;}
+  .income-buttons button svg:last-child { display:none; }
+  .income-buttons small { font-size:11px; }
+  .income-view .fields {grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px;}
+  .income-view label {font-size:12px;}
+  .pay-summary {padding:12px 10px;}
+  .pay-summary b {font-size:18px;}
+  .pay-total b {font-size:14px;}
+  .pay-summary small {font-size:11px;}
+  .pay-summary div+div {padding-left:10px;}
+  .month-grid {grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;}
+  .month-grid button {padding:7px 8px; font-size:12px;}
+  .month-grid button b {font-size:13px;}
+  .month-pick {grid-template-columns:repeat(4,minmax(0,1fr));}
+  .pay-plot { padding:12px; }
+  .pay-plot > b {font-size:22px;}
+  .pay-notes td,.pay-notes th {font-size:11px;}
+  .income-view .pay-toolbar {font-size:12px;}
+}
+.income-view .pay-sign { margin:0 0 12px; }
+.income-view .pay-caption {color:#5b6882; font-size:11.5px; margin-bottom:8px;}
+.pay-result {scroll-margin-top:80px;}
+.pay-preview {
+  width:100%; padding:11px 10px; border:1px solid #d6d0f8; border-radius:9px; background:#f5f3ff;
+  color:#503ec1; font-size:12px; justify-content:space-between; flex-wrap:wrap;
+  white-space:normal; position:sticky; top:64px; z-index:1;
+}
+.pay-preview b { font-size:14px; }
+@media(max-width:370px) {
+  .income-buttons button { font-size:12px; padding:10px 6px; }
+  .pay-preview { font-size:11px; padding:8px 6px; gap:4px; }
+  .pay-preview b {font-size:12px;}
+}
